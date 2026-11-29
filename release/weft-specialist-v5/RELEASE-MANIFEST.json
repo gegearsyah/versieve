@@ -47,7 +47,7 @@
       "gate1WithinCoverage": { "f1": 0.9564, "bar": 0.90, "verdict": "pass" },
       "gate2HeldoutShape": { "f1": 0.8160, "bar": 0.75, "stretch": 0.90, "verdict": "pass the bar; stretch not reached" },
       "gate3Conformal": { "coverageAtAlpha005": 0.2187, "falseMergeRateAmongAnswered": 0.1137, "verdict": "certificate holds and fails closed; the ~60% coverage target is not met" },
-      "gate4OodTripwire": { "heldoutFlagRate": 0.0612, "verdict": "not met; the base-embedding tripwire does not see org-profile or style shift" },
+      "gate4OodTripwire": { "heldoutFlagRate": 0.0612, "verdict": "not met; the base-embedding tripwire does not see org-profile or style shift; retired as a gate by the founder ruling of 2026-11-29 (gate 2 is the binding generalist gate, the tripwire stays a corpus-level sanity check; diagnosis note section 4)" },
       "gate5Bm25Saturation": { "strataHead": 0.9145, "strataBm25": 0.8101, "complianceHead": 0.9167, "complianceBm25": 0.3929, "verdict": "pass; BM25 keeps partial competence on strata and collapses on compliance" },
       "gate6NonKnowledge": { "falseLinkRateAtGate1Threshold": 0.0, "verdict": "pass" }
     }
@@ -83,8 +83,8 @@
     "gate": "issue-59-founder-gates",
     "status": "measured",
     "measured": {
-      "gate1": "pass", "gate2": "pass the bar; stretch not reached", "gate3": "not met as a coverage target; certificate holds",
-      "gate4": "not met; tripwire is profile-blind", "gate5": "pass", "gate6": "pass",
+      "gate1": "pass", "gate2": "pass the bar; stretch not reached (binding generalist gate per the 2026-11-29 founder ruling)", "gate3": "not met as a coverage target; certificate holds",
+      "gate4": "not met; tripwire is profile-blind; retired as a gate by the founder ruling (corpus-level sanity check only)", "gate5": "pass", "gate6": "pass",
       "recordedIn": "docs/research-notes/2026-11-29-w5-v5-stage-close.md (sections 7 and 7b)"
     }
   }

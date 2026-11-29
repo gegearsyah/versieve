@@ -56,7 +56,7 @@ same convention as the W1 harness.
 | 1. Within-coverage pairwise F1 | >= 0.90 | 0.9564 (threshold 0.5004) | pass |
 | 2. Held-out profile raw F1 (university-campus, never trained) | >= 0.75 (stretch 0.90) | 0.8160 | pass the bar; the stretch was not reached |
 | 3. Accepted-pairs at ~60% coverage via abstention | >= 0.90 F1 | coverage 0.219 at alpha 0.05; certificate holds, fails closed | not met as a coverage target (thin, same score geometry as the W4 export) |
-| 4. OOD tripwire flags out-of-coverage | must flag | entry-level flag statistic 0.061 on the heldout (0.05 on coverage by construction); per-document flag rate 0.0 | not met; three measured instrument defects (entry-level semantics, a sign-quantized shipped bank, a profile-blind frozen base); see the diagnosis note |
+| 4. OOD tripwire flags out-of-coverage | must flag | entry-level flag statistic 0.061 on the heldout (0.05 on coverage by construction); per-document flag rate 0.0 | not met; three measured instrument defects (entry-level semantics, a sign-quantized shipped bank, a profile-blind frozen base); retired as a gate by the founder ruling of 2026-11-29, which makes gate 2 the binding generalist gate and the tripwire a corpus-level sanity check (diagnosis note section 4) |
 | 5. BM25 must not saturate the paraphrase-hard bucket | must not saturate | strata bucket: head 0.9145 vs BM25 0.8101; compliance bucket: head 0.9167 vs BM25 0.3929 | pass (BM25 keeps partial competence on strata, collapses on compliance) |
 | 6. Non-knowledge must not link | 0 false links | false-link rate 0.0 at the gate 1 threshold (means 0.105 and 0.223) | pass |
 
@@ -98,6 +98,10 @@ Stated honestly, each one measured:
    Out-of-profile routing belongs to the low-margin review hooks, which stay
    an open seam. Full measurements:
    `docs/research-notes/2026-11-29-w5-v5-gate34-why-not-met.md`.
+   Founder ruling 2026-11-29: the tripwire gate is retired; gate 2 is the
+   binding generalist gate, the tripwire survives as a corpus-level sanity
+   check for genuinely foreign input (defects to be fixed), and no
+   confidence monitor is built.
 3. **The held-out stretch was not reached.** 0.8160 against the 0.90
    stretch; no claim extends to it.
 4. **Private-unit separation is the weakest in the set.** 0.7546 within-unit

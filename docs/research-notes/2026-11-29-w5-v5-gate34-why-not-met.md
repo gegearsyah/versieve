@@ -173,3 +173,38 @@ base whose geometry does not encode org profile — while the actual profile
 signal measurably exists one layer up, at the head. Both fixes are
 instrument work, and the two-sided abstain rule is the only one of them
 that changes a gate number.
+
+## 4. Founder ruling, 2026-11-29: gate 4 retires, gate 2 is the binding
+generalist gate (option B prime)
+
+The founder ruled after reading sections 1 through 3 and pushing one level
+further than the diagnosis note's recommendation: Weft is visioned as a
+generalist theme-linking product ("whether this knowledge makes sense, not
+whether it trained with it"), eventually for use beyond company-internal
+estates. The ruled reading of the measurements:
+
+- The question "does this knowledge connect to that knowledge" is what the
+  head answers, and gate 2 measures exactly that on knowledge the model was
+  never trained on. Gate 2 (raw F1 on the never-trained profile, bar 0.75,
+  stretch 0.90) is the binding generalist gate from this ruling forward.
+- Gate 4 (the tripwire must flag out-of-coverage profiles) retires as a
+  gate. The profile-detection mindset belongs to a specialist framing the
+  product is not taking; the honest path to a stronger generalist number is
+  data breadth, not detection machinery.
+- The tripwire stays as a sanity check for genuinely foreign input only
+  (another language, garbage, corrupted text), with its two defects fixed
+  (issue #77 items 1 and 2); no confidence monitor is built.
+- The instrument repairs that survive the ruling are issue #77 items 1
+  through 3: the bank packing fix, the per-document statistics, and the
+  two-sided abstain rule with its own certificate. Item 4 (the gate
+  redefinition proposal) is resolved by this ruling.
+- The measured caveats travel with the ruling: gate 2's evidence is one
+  sibling profile (same generator, same language, same formats) at 0.8160,
+  the stretch was not reached, and the corpus is synthetic; breadth claims
+  grow only as more diverse profiles are added to the corpus.
+
+Recorded as ruled, decidedBy founder, 2026-11-29. The hierarchy lane's
+sequencing (2026-11-29-theme-hierarchy-idea-capture.md section 5) is
+unchanged by this ruling: the graph-aware versus stitched A/B is the next
+lane, and its spec now has a floor to beat: the stitched v5 numbers in the
+stage note.
