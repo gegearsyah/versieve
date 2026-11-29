@@ -107,6 +107,10 @@ framing: the tree claims the theme, everything else is stitched normally.
    receipts remain honest historical records of the buggy pipeline (they
    disclose the npz source); any future build changes meaning. This needs
    a founder ruling because it changes what a committed artifact means.
+   Ruled and applied the same day: the founder approved running the
+   corrected arm locally, the fix landed with the full tree suite green
+   (7 of 7), and text-space embeddings for all three profiles are built
+   with it.
 2. The corrected third arm, one kernel after the 2026-12-05 quota refresh:
    same parent-rung label rule (the string-tree parent rung is a usable
    theme partition, or equivalently the corpus theme field directly),

@@ -100,7 +100,7 @@ def load_universe(pair_file: Path, corpus_file: Path):
         corpus = json.load(fh)
     docs_by_id = {d["id"]: d for d in corpus.get("docs", [])}
     known_themes = len({d["theme"] for d in corpus.get("docs", []) if d.get("theme")})
-    keys, themes, identities = [], [], []
+    keys, texts, themes, identities = [], [], [], []
     seen, doc_ids = set(), set()
     with pair_file.open(encoding="utf-8") as fh:
         for line in fh:
@@ -119,11 +119,12 @@ def load_universe(pair_file: Path, corpus_file: Path):
                     continue
                 seen.add(key)
                 keys.append(key)
+                texts.append(text)
                 themes.append(docs_by_id[doc_id].get("theme"))
                 identities.append(docs_by_id[doc_id].get("identities", []))
     if not keys:
         raise PairFileUnavailable(f"pair file yielded no texts: {pair_file}")
-    return {"keys": keys, "themes": themes, "identities": identities,
+    return {"keys": keys, "texts": texts, "themes": themes, "identities": identities,
             "docIds": sorted(doc_ids), "knownThemes": known_themes,
             "pairFile": str(pair_file), "corpusFile": str(corpus_file)}
 
@@ -207,7 +208,8 @@ def load_matrix(args, universe):
     device = detect_device()
     tokenizer = AutoTokenizer.from_pretrained(str(snap), local_files_only=True)
     base = AutoModel.from_pretrained(str(snap), local_files_only=True).to(device)
-    matrix = raw_mean_pool(base, tokenizer, keys, device, MAX_LENGTH, BATCH_SIZE)
+    # The tree must cluster the document texts; the docKey strings only name the rows.
+    matrix = raw_mean_pool(base, tokenizer, universe["texts"], device, MAX_LENGTH, BATCH_SIZE)
     if args.save_embeddings:
         save = Path(args.save_embeddings)
         save.parent.mkdir(parents=True, exist_ok=True)
