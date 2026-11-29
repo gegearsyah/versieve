@@ -3242,6 +3242,576 @@
         "W2 pairs carry no evidence-span labels, so the evidence head is trained with a token-similarity proxy; no evidence-F1 is claimed.",
         "Threshold selection is in-sample on the evaluation pairs for both sides (W1 convention, disclosed)."
       ]
+    },
+    {
+      "runId": "37cbf0b46a372c81a3711d4d679b962e48bb72e97d9ff687a19f84faa2a9d97c",
+      "ticket": "W5-v5",
+      "status": "ran",
+      "createdAt": "2026-11-29T01:58:29.374582+00:00",
+      "seeds": {
+        "python": 20261130,
+        "numpy": 20261130,
+        "torch": 20261130,
+        "evaluation": 20261130,
+        "resampleSeed": 20261130
+      },
+      "baseEncoder": {
+        "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+        "digest": "39e4ffe8bc341674b2500d49df210eeca22eed21150b04805dcfe6a4be96de5b",
+        "license": "Apache-2.0",
+        "licenseVerifiedFrom": "results/weft-baselines.json entry 2 (W1), model digest recorded there",
+        "parameterCount": 23156610,
+        "initialization": "fine-tuned from local open-encoder weights, never from scratch"
+      },
+      "trainingData": {
+        "trainPath": "results/weft-training-pairs-fullscale-live-v5/train.jsonl",
+        "trainSha256": "a3a79cdadbbd4b7f5a3360742feee5fcdbca2de8206c1b448fdf9768145216f0",
+        "trainRawSha256": "a3a79cdadbbd4b7f5a3360742feee5fcdbca2de8206c1b448fdf9768145216f0",
+        "receiptPath": "results/weft-training-pairs-fullscale-live-v5/receipt.json",
+        "receiptSha256": null,
+        "lineEndings": "LF-normalized digest (matches the W2 receipt on a CRLF checkout)",
+        "pairCount": 145883,
+        "scale": "live-v5-fullscale",
+        "byPairType": {
+          "compliance-near-requirement-negative": 99,
+          "identity-disjoint-same-theme-positive": 28433,
+          "identity-disjoint-theme-different-negative": 57587,
+          "identity-masked-positive": 166,
+          "identity-matched-theme-different-negative": 57814,
+          "non-knowledge-negative": 129,
+          "non-knowledge-vs-knowledge-negative": 137,
+          "private-unit-cross-negative": 61,
+          "private-unit-positive": 46,
+          "source-disjoint-compliance-positive": 40,
+          "source-disjoint-near-topic-negative": 463,
+          "source-disjoint-same-theme-positive": 908
+        }
+      },
+      "hyperparameters": {
+        "epochs": 20,
+        "batchSize": 16,
+        "learningRateBase": 0.0,
+        "learningRateHeads": 0.001,
+        "weightDecay": 0.01,
+        "gradClip": 1.0,
+        "maxLength": 128,
+        "optimizer": "AdamW",
+        "temperature": 0.07,
+        "positiveWeight": 1.5,
+        "hardNegativeTopK": 3,
+        "hubPower": 0.5,
+        "lossWeights": {
+          "linkBce": 1.0,
+          "crossclrContrastive": 0.5,
+          "evidenceProxy": 0.2
+        },
+        "themeDim": 128,
+        "headHidden": 256,
+        "anchorSetMax": 4,
+        "architecture": "MiniLM-L6 encoder + anchor-set pooling + link-logit MLP + theme projection + token evidence head",
+        "excludedByTicket": "identity adversary, set-conditioning term, triangle term"
+      },
+      "environment": {
+        "device": "cuda",
+        "cudaAvailable": true,
+        "cudaVersion": "13.0",
+        "gpuCount": 2,
+        "gpuNames": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "python": "3.13.16",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "kaggle": true,
+        "computeDisclosure": "GPU run on 2 x Tesla T4; Kaggle recipe uses 2x Tesla T4"
+      },
+      "training": {
+        "epochsRun": 20,
+        "lossHistory": [
+          {
+            "epoch": 1,
+            "loss": 1.3225544721736857,
+            "linkBce": 0.11852189408524261,
+            "crossclr": 0.671179683070039,
+            "evidence": 4.342213623576811
+          },
+          {
+            "epoch": 2,
+            "loss": 1.2440893074546189,
+            "linkBce": 0.05704164063253173,
+            "crossclr": 0.6515277913986884,
+            "evidence": 4.306418796286524
+          },
+          {
+            "epoch": 3,
+            "loss": 1.2227717438761918,
+            "linkBce": 0.03970581633277201,
+            "crossclr": 0.6444104892047544,
+            "evidence": 4.304303355807392
+          },
+          {
+            "epoch": 4,
+            "loss": 1.2057612277190217,
+            "linkBce": 0.027913244040213173,
+            "crossclr": 0.6390292144345787,
+            "evidence": 4.291666823506301
+          },
+          {
+            "epoch": 5,
+            "loss": 1.2022616079832777,
+            "linkBce": 0.022595193040269357,
+            "crossclr": 0.6420618853795553,
+            "evidence": 4.2931773017699655
+          },
+          {
+            "epoch": 6,
+            "loss": 1.2045858282800372,
+            "linkBce": 0.01961995425494652,
+            "crossclr": 0.6467217854129693,
+            "evidence": 4.30802484877644
+          },
+          {
+            "epoch": 7,
+            "loss": 1.201041378311232,
+            "linkBce": 0.016531618931717427,
+            "crossclr": 0.6430244577772439,
+            "evidence": 4.314987596268511
+          },
+          {
+            "epoch": 8,
+            "loss": 1.1949242554139687,
+            "linkBce": 0.015495676033543954,
+            "crossclr": 0.6396559435357321,
+            "evidence": 4.29800297588131
+          },
+          {
+            "epoch": 9,
+            "loss": 1.1933589488480538,
+            "linkBce": 0.013525720313250927,
+            "crossclr": 0.6397770948630666,
+            "evidence": 4.299723346428031
+          },
+          {
+            "epoch": 10,
+            "loss": 1.1924443904745448,
+            "linkBce": 0.01259752541364908,
+            "crossclr": 0.6419092767764338,
+            "evidence": 4.294461076404397
+          },
+          {
+            "epoch": 11,
+            "loss": 1.187000581526473,
+            "linkBce": 0.011571884165976142,
+            "crossclr": 0.6308968372752135,
+            "evidence": 4.2999013348280375
+          },
+          {
+            "epoch": 12,
+            "loss": 1.1946794339355977,
+            "linkBce": 0.012509487124308822,
+            "crossclr": 0.6443125758041129,
+            "evidence": 4.300068239084023
+          },
+          {
+            "epoch": 13,
+            "loss": 1.1906031086057198,
+            "linkBce": 0.011453687626835851,
+            "crossclr": 0.6389521537626461,
+            "evidence": 4.298366660934756
+          },
+          {
+            "epoch": 14,
+            "loss": 1.1905901342363456,
+            "linkBce": 0.01132232549413464,
+            "crossclr": 0.639512520703176,
+            "evidence": 4.297557685082067
+          },
+          {
+            "epoch": 15,
+            "loss": 1.1877605799230577,
+            "linkBce": 0.010859618651834133,
+            "crossclr": 0.633872914462561,
+            "evidence": 4.29982246218746
+          },
+          {
+            "epoch": 16,
+            "loss": 1.184051550931909,
+            "linkBce": 0.009931632419005855,
+            "crossclr": 0.6362579834217058,
+            "evidence": 4.279954575397646
+          },
+          {
+            "epoch": 17,
+            "loss": 1.1927639448752658,
+            "linkBce": 0.011576709998856237,
+            "crossclr": 0.641853144196461,
+            "evidence": 4.3013032569041165
+          },
+          {
+            "epoch": 18,
+            "loss": 1.1882242612691718,
+            "linkBce": 0.009743265702906337,
+            "crossclr": 0.640213881381016,
+            "evidence": 4.291870216351115
+          },
+          {
+            "epoch": 19,
+            "loss": 1.189318260324008,
+            "linkBce": 0.00925378656476536,
+            "crossclr": 0.6369681769074323,
+            "evidence": 4.307901871892177
+          },
+          {
+            "epoch": 20,
+            "loss": 1.1873615276008747,
+            "linkBce": 0.00971117464008025,
+            "crossclr": 0.6370918034527964,
+            "evidence": 4.295522199597149
+          }
+        ],
+        "wallSeconds": 24171.659541892,
+        "parameters": 23156610
+      },
+      "evaluation": {
+        "harness": {
+          "path": "scripts/run-weft-baseline-shootout.py",
+          "scriptDigest": "2ddd95d73b93bc12d06adf09eb1cab742f6c3bd2084ac883335e247c14782ddc",
+          "estateVersion": "weft-synthetic-v1",
+          "estateSeed": 20261130,
+          "estateSha256": "1438beb90a31dadee6af60bc5e990f2fcb5fae7fa4bad240c2182312cb47b1c0",
+          "documents": 240,
+          "pairs": 28680,
+          "thresholdSelection": "in-sample max-F1 sweep on the evaluation pairs (disclosed, same as W1)"
+        },
+        "specialist": {
+          "threshold": 0.9999975562095642,
+          "pairwise": {
+            "precision": 0.23014018691588786,
+            "recall": 0.1824074074074074,
+            "f1": 0.20351239669421486,
+            "truePositivePairs": 197,
+            "falsePositivePairs": 659,
+            "falseNegativePairs": 883,
+            "truthPositivePairs": 1080,
+            "predictedPositivePairs": 856
+          },
+          "pairwiseF1CI95": [
+            0.18018967334035826,
+            0.22654690618762474
+          ],
+          "falseMerge": {
+            "count": 659,
+            "rate": 0.7698598130841121,
+            "predictedPositivePairs": 856
+          },
+          "abstainAtTargetError": [
+            {
+              "alpha": 0.05,
+              "coverage": 0.0,
+              "achievedFalseMergeRate": 0.0,
+              "threshold": null,
+              "predictedPositivePairs": 0,
+              "truePositivePairs": 0
+            },
+            {
+              "alpha": 0.1,
+              "coverage": 0.0,
+              "achievedFalseMergeRate": 0.0,
+              "threshold": null,
+              "predictedPositivePairs": 0,
+              "truePositivePairs": 0
+            }
+          ],
+          "buckets": {
+            "cross_department": {
+              "precision": 0.24387096774193548,
+              "recall": 0.18313953488372092,
+              "f1": 0.2091864969562811,
+              "truePositivePairs": 189,
+              "falsePositivePairs": 586,
+              "falseNegativePairs": 843,
+              "truthPositivePairs": 1032,
+              "predictedPositivePairs": 775
+            },
+            "cross_modality": {
+              "precision": 0.24964539007092199,
+              "recall": 0.18333333333333332,
+              "f1": 0.21141141141141143,
+              "truePositivePairs": 176,
+              "falsePositivePairs": 529,
+              "falseNegativePairs": 784,
+              "truthPositivePairs": 960,
+              "predictedPositivePairs": 705
+            },
+            "identity_overlap": {
+              "precision": 0.3409090909090909,
+              "recall": 0.20833333333333334,
+              "f1": 0.25862068965517243,
+              "truePositivePairs": 30,
+              "falsePositivePairs": 58,
+              "falseNegativePairs": 114,
+              "truthPositivePairs": 144,
+              "predictedPositivePairs": 88
+            },
+            "identity_disjoint": {
+              "precision": 0.21744791666666666,
+              "recall": 0.17841880341880342,
+              "f1": 0.1960093896713615,
+              "truePositivePairs": 167,
+              "falsePositivePairs": 601,
+              "falseNegativePairs": 769,
+              "truthPositivePairs": 936,
+              "predictedPositivePairs": 768
+            }
+          },
+          "splits": {
+            "leave_one_department_out": {
+              "Engineering": {
+                "precision": 0.1346938775510204,
+                "recall": 0.125,
+                "f1": 0.12966601178781925,
+                "truePositivePairs": 33,
+                "falsePositivePairs": 212,
+                "falseNegativePairs": 231,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 245
+              },
+              "Finance": {
+                "precision": 0.27586206896551724,
+                "recall": 0.21212121212121213,
+                "f1": 0.2398286937901499,
+                "truePositivePairs": 56,
+                "falsePositivePairs": 147,
+                "falseNegativePairs": 208,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 203
+              },
+              "Legal": {
+                "precision": 0.29,
+                "recall": 0.2196969696969697,
+                "f1": 0.25,
+                "truePositivePairs": 58,
+                "falsePositivePairs": 142,
+                "falseNegativePairs": 206,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 200
+              },
+              "Operations": {
+                "precision": 0.21830985915492956,
+                "recall": 0.11742424242424243,
+                "f1": 0.1527093596059113,
+                "truePositivePairs": 31,
+                "falsePositivePairs": 111,
+                "falseNegativePairs": 233,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 142
+              },
+              "People": {
+                "precision": 0.21296296296296297,
+                "recall": 0.17424242424242425,
+                "f1": 0.19166666666666668,
+                "truePositivePairs": 46,
+                "falsePositivePairs": 170,
+                "falseNegativePairs": 218,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 216
+              },
+              "Research": {
+                "precision": 0.23873873873873874,
+                "recall": 0.20075757575757575,
+                "f1": 0.21810699588477367,
+                "truePositivePairs": 53,
+                "falsePositivePairs": 169,
+                "falseNegativePairs": 211,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 222
+              },
+              "Sales": {
+                "precision": 0.2535211267605634,
+                "recall": 0.20454545454545456,
+                "f1": 0.22641509433962265,
+                "truePositivePairs": 54,
+                "falsePositivePairs": 159,
+                "falseNegativePairs": 210,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 213
+              },
+              "Support": {
+                "precision": 0.2894736842105263,
+                "recall": 0.20833333333333334,
+                "f1": 0.2422907488986784,
+                "truePositivePairs": 55,
+                "falsePositivePairs": 135,
+                "falseNegativePairs": 209,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 190
+              }
+            },
+            "leave_one_modality_out": {
+              "email": {
+                "precision": 0.24773413897280966,
+                "recall": 0.20098039215686275,
+                "f1": 0.2219215155615697,
+                "truePositivePairs": 82,
+                "falsePositivePairs": 249,
+                "falseNegativePairs": 326,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 331
+              },
+              "memo": {
+                "precision": 0.2640845070422535,
+                "recall": 0.18382352941176472,
+                "f1": 0.21676300578034682,
+                "truePositivePairs": 75,
+                "falsePositivePairs": 209,
+                "falseNegativePairs": 333,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 284
+              },
+              "slide": {
+                "precision": 0.21173469387755103,
+                "recall": 0.2034313725490196,
+                "f1": 0.20750000000000005,
+                "truePositivePairs": 83,
+                "falsePositivePairs": 309,
+                "falseNegativePairs": 325,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 392
+              },
+              "ticket": {
+                "precision": 0.25301204819277107,
+                "recall": 0.15441176470588236,
+                "f1": 0.1917808219178082,
+                "truePositivePairs": 63,
+                "falsePositivePairs": 186,
+                "falseNegativePairs": 345,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 249
+              },
+              "transcript": {
+                "precision": 0.22950819672131148,
+                "recall": 0.1715686274509804,
+                "f1": 0.19635343618513323,
+                "truePositivePairs": 70,
+                "falsePositivePairs": 235,
+                "falseNegativePairs": 338,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 305
+              }
+            }
+          },
+          "evaluatedPairs": 28680,
+          "bCubed": {
+            "precision": 0.5985576923076917,
+            "recall": 0.44833333333333214,
+            "f1": 0.5126672381593842
+          },
+          "conllStyle": {
+            "precision": 0.07700810611643331,
+            "recall": 0.387037037037037,
+            "f1": 0.12845728334357714,
+            "truePositivePairs": 418,
+            "falsePositivePairs": 5010,
+            "falseNegativePairs": 662,
+            "truthPositivePairs": 1080,
+            "predictedPositivePairs": 5428
+          },
+          "blastRadius": {
+            "maxThemesPerCluster": 20,
+            "meanThemesPerCluster": 1.1570247933884297,
+            "maxClusterSize": 104,
+            "contaminatedClusters": 1,
+            "contaminatedDocuments": 104
+          },
+          "identityDisjointCrossDepartment": {
+            "precision": 0.22910662824207492,
+            "recall": 0.17905405405405406,
+            "f1": 0.20101137800252844,
+            "truePositivePairs": 159,
+            "falsePositivePairs": 535,
+            "falseNegativePairs": 729,
+            "truthPositivePairs": 888,
+            "predictedPositivePairs": 694
+          },
+          "identityDisjointCrossDepartmentPairs": 23256
+        },
+        "staticBaseline": {
+          "modelId": "minishlab/potion-base-32M",
+          "modelDigest": "816f4bbccbffd2f47476868a0bb16069df5c39c1b7a56939cd97f8f0f62fe1a2",
+          "license": "MIT",
+          "threshold": 0.6172101835730813,
+          "identityDisjoint": {
+            "precision": 1.0,
+            "recall": 0.9957264957264957,
+            "f1": 0.9978586723768736,
+            "truePositivePairs": 932,
+            "falsePositivePairs": 0,
+            "falseNegativePairs": 4,
+            "truthPositivePairs": 936,
+            "predictedPositivePairs": 932
+          },
+          "identityDisjointCrossDepartment": {
+            "precision": 1.0,
+            "recall": 0.9966216216216216,
+            "f1": 0.9983079526226735,
+            "truePositivePairs": 885,
+            "falsePositivePairs": 0,
+            "falseNegativePairs": 3,
+            "truthPositivePairs": 888,
+            "predictedPositivePairs": 885
+          }
+        },
+        "gate": {
+          "metric": "identity_disjoint_cross_department_pairwise_f1",
+          "specialist": 0.20101137800252844,
+          "baseline": 0.9983079526226735,
+          "delta": -0.797296574620145,
+          "status": "at_risk_negative_result",
+          "releaseGate": "story 36 (release stays at risk while the delta is not positive)",
+          "thresholdSelection": "in-sample max-F1 sweep, identical for both sides (W1 harness)"
+        },
+        "evidencePointersSample": {
+          "pairIndex": 0,
+          "side": "candidate",
+          "spans": [
+            {
+              "text": "onboard",
+              "start": 7,
+              "end": 14
+            },
+            {
+              "text": "onboard",
+              "start": 44,
+              "end": 51
+            },
+            {
+              "text": "onboard",
+              "start": 121,
+              "end": 128
+            }
+          ]
+        },
+        "latency": {
+          "encodeMsPerDocument": 0.3012614333329111,
+          "pairScoringMsPerPair": 0.00696013479786748
+        }
+      },
+      "artifact": {
+        "path": "models/weft-specialist",
+        "bytes": 93377835,
+        "fileCount": 4,
+        "sha256": "0b1302f9c5505014a5506173a29cb7e00cec0341c867e2d58def7c140ba475e3",
+        "unquantized": true,
+        "note": "Quantization-aware export is W5; this artifact is the un-quantized specialist."
+      },
+      "notes": [
+        "Bare specialist only: no identity adversary, no set-conditioning term, no triangle term.",
+        "Anchors are one chunk per pair in this run; the interface accepts up to four.",
+        "W2 pairs carry no evidence-span labels, so the evidence head is trained with a token-similarity proxy; no evidence-F1 is claimed.",
+        "Threshold selection is in-sample on the evaluation pairs for both sides (W1 convention, disclosed)."
+      ]
     }
   ]
 }

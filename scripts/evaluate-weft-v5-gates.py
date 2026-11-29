@@ -230,14 +230,41 @@ def main() -> int:
         for r in rows:
             bm25_scores.append(bm25.score(len(bm25_scores), offset + len(bm25_scores)))
         bm25_scores = np.array(bm25_scores)
+
+        # Specialty classes are single-label by construction, so their gate
+        # metric is bucket-level: the positives of one type scored against the
+        # negatives of its paired type, through the same sweep.
+        buckets = {}
+        for name, pos_type, neg_type in [
+            ("strata-paraphrase", "source-disjoint-same-theme-positive", "source-disjoint-near-topic-negative"),
+            ("compliance-control", "source-disjoint-compliance-positive", "compliance-near-requirement-negative"),
+        ]:
+            pm = np.array([r["pairType"] == pos_type for r in rows])
+            nm = np.array([r["pairType"] == neg_type for r in rows])
+            m = pm | nm
+            bl = labels[m]
+            buckets[name] = {
+                "positivesType": pos_type, "negativesType": neg_type, "pairs": int(m.sum()),
+                "linkHead": sweep(bl, scores[m]),
+                "bm25": sweep(bl, bm25_scores[m]),
+            }
+
         bm25_per_type = {}
         for pt in sorted({r["pairType"] for r in rows}):
             m = np.array([r["pairType"] == pt for r in rows])
             bm25_per_type[pt] = sweep(labels[m], bm25_scores[m])
 
-        # Gate 6: non-knowledge buckets must not link. Mean link scores carry
-        # the story even when a bucket holds one label only.
+        # Gate 6: non-knowledge buckets must not link. Every non-knowledge pair
+        # is a negative, so the gate is the false-link rate at gate 1's own
+        # operating threshold (in-sample sweep, disclosed) plus the mean scores.
         gate6 = {pt: per_type[pt] for pt in per_type if pt.startswith("non-knowledge")}
+        gate1_threshold = gate1.get("threshold")
+        if gate1_threshold is not None:
+            for pt, m in [(pt, np.array([r["pairType"] == pt for r in rows]))
+                          for pt in sorted(gate6)]:
+                gate6[pt]["falseLinkRateAtGate1Threshold"] = float(
+                    (scores[m] >= gate1_threshold).mean())
+                gate6[pt]["gate1Threshold"] = float(gate1_threshold)
 
         result = {
             "kind": "weft-v5-gate-evaluation",
@@ -252,6 +279,7 @@ def main() -> int:
                 "modelId": f"in-repo BM25 (k1={K1}, b={B}), symmetrized by the mean",
                 "perPairType": bm25_per_type,
             },
+            "hardBuckets": buckets,
             "gate6NonKnowledge": gate6,
         }
 

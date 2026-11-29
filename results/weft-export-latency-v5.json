@@ -1,0 +1,320 @@
+{
+  "kind": "weft-export-latency",
+  "schemaVersion": 1,
+  "appendOnly": true,
+  "entries": [
+    {
+      "runId": "0d64f2e492c9ac73866202acfd0a9a6e01f2d8b493b4f538c4e3c3b98aef14d4",
+      "ticket": "W5",
+      "status": "ran",
+      "createdAt": "2026-11-29T04:07:05.320443+00:00",
+      "seeds": {
+        "run": 20261130,
+        "conformalSplit": 20261130,
+        "kmeans": 20261130,
+        "fakeQuant": 20261130
+      },
+      "bitWidth": 2,
+      "quality": {
+        "threshold": 0.0978197380900383,
+        "precision": 0.32843313015417713,
+        "recall": 0.6971080669710806,
+        "f1": 0.44650255910309533,
+        "pairCount": 6593,
+        "masked": null
+      },
+      "qat": {
+        "epochs": 3,
+        "headLr": 0.001,
+        "fakeQuantImplementation": "in-script-perchannel-symmetric",
+        "headsQuant": "int8"
+      },
+      "conformal": [
+        {
+          "alpha": 0.05,
+          "certified": true,
+          "threshold": 0.47674864530563354,
+          "coverage": 0.10130421595389748,
+          "falseMergeRate": 0.4311377245508982
+        },
+        {
+          "alpha": 0.1,
+          "certified": true,
+          "threshold": 0.3948272466659546,
+          "coverage": 0.17440097057931453,
+          "falseMergeRate": 0.5478260869565217
+        }
+      ],
+      "ood": {
+        "k": 1024,
+        "bankBytes": 397324,
+        "threshold": 0.13381706178188324,
+        "evalPassRate": 0.95,
+        "oodFlagRate": 0.0612401893127884
+      },
+      "embedding": null,
+      "artifact": {
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "quantized": true,
+        "level": null,
+        "qualityOnly": true,
+        "sizeCapBytes": 31457280,
+        "withinCap": null,
+        "note": "no runtime executes this bit width; quality-only row"
+      },
+      "latency": {
+        "device": "cuda",
+        "encodeMsPerDoc": 0.47233500502694714,
+        "pairScoringMsPerPair": 0.9472250417115733,
+        "peakRssMb": null,
+        "peakRssSource": null,
+        "method": "batched amortized; encodeMsPerDoc is one doc encode, pairScoringMsPerPair is the full pair forward (both encodes plus the link head), matching the exported pair graph",
+        "computeDisclosure": "GPU run on 1 x NVIDIA GeForce RTX 4070 Laptop GPU"
+      },
+      "notes": [
+        "no runtime executes this bit width; quality-only row",
+        "fake-quant implementation in-script-perchannel-symmetric; the base is frozen (learningRateBase 0.0), so quantization is a one-shot weight transform",
+        "head retrain wall seconds 2003.1; epochs run 3",
+        "trainJsonlSha256 a3a79cdadbbd4b7f5a3360742feee5fcdbca2de8206c1b448fdf9768145216f0",
+        "evalJsonlSha256 eef7e4b1c0be242e8531157c31af170dea4d99dd8a1ac6d816e7640c25d6b0c9",
+        "heads stay int8 in every runtime artifact; the ONNX graph encodes both docs per pair"
+      ]
+    },
+    {
+      "runId": "c6f19b19c9d7d4eee206e9dee834b3e44a9573b6ae876ad65337a26b4f08a6c8",
+      "ticket": "W5",
+      "status": "ran",
+      "createdAt": "2026-11-29T04:39:35.894104+00:00",
+      "seeds": {
+        "run": 20261130,
+        "conformalSplit": 20261130,
+        "kmeans": 20261130,
+        "fakeQuant": 20261130
+      },
+      "bitWidth": 3,
+      "quality": {
+        "threshold": 0.5002054572105408,
+        "precision": 0.9364069952305246,
+        "recall": 0.8964992389649924,
+        "f1": 0.9160186625194401,
+        "pairCount": 6593,
+        "masked": null
+      },
+      "qat": {
+        "epochs": 3,
+        "headLr": 0.001,
+        "fakeQuantImplementation": "in-script-perchannel-symmetric",
+        "headsQuant": "int8"
+      },
+      "conformal": [
+        {
+          "alpha": 0.05,
+          "certified": true,
+          "threshold": 0.5,
+          "coverage": 0.2356687898089172,
+          "falseMergeRate": 0.19433719433719435
+        },
+        {
+          "alpha": 0.1,
+          "certified": true,
+          "threshold": 0.4999912977218628,
+          "coverage": 0.28662420382165604,
+          "falseMergeRate": 0.33121693121693124
+        }
+      ],
+      "ood": {
+        "k": 1024,
+        "bankBytes": 397324,
+        "threshold": 0.13381706178188324,
+        "evalPassRate": 0.95,
+        "oodFlagRate": 0.0612401893127884
+      },
+      "embedding": null,
+      "artifact": {
+        "path": null,
+        "bytes": null,
+        "sha256": null,
+        "quantized": true,
+        "level": null,
+        "qualityOnly": true,
+        "sizeCapBytes": 31457280,
+        "withinCap": null,
+        "note": "no runtime executes this bit width; quality-only row"
+      },
+      "latency": {
+        "device": "cuda",
+        "encodeMsPerDoc": 0.4684349045218273,
+        "pairScoringMsPerPair": 0.9682737752159128,
+        "peakRssMb": null,
+        "peakRssSource": null,
+        "method": "batched amortized; encodeMsPerDoc is one doc encode, pairScoringMsPerPair is the full pair forward (both encodes plus the link head), matching the exported pair graph",
+        "computeDisclosure": "GPU run on 1 x NVIDIA GeForce RTX 4070 Laptop GPU"
+      },
+      "notes": [
+        "no runtime executes this bit width; quality-only row",
+        "fake-quant implementation in-script-perchannel-symmetric; the base is frozen (learningRateBase 0.0), so quantization is a one-shot weight transform",
+        "head retrain wall seconds 1932.1; epochs run 3",
+        "trainJsonlSha256 a3a79cdadbbd4b7f5a3360742feee5fcdbca2de8206c1b448fdf9768145216f0",
+        "evalJsonlSha256 eef7e4b1c0be242e8531157c31af170dea4d99dd8a1ac6d816e7640c25d6b0c9",
+        "heads stay int8 in every runtime artifact; the ONNX graph encodes both docs per pair"
+      ]
+    },
+    {
+      "runId": "ea4eb76a6e26ad8524c095aabc7f9fd239e718c0ee00d014e49194434c66965c",
+      "ticket": "W5",
+      "status": "ran",
+      "createdAt": "2026-11-29T05:12:18.572965+00:00",
+      "seeds": {
+        "run": 20261130,
+        "conformalSplit": 20261130,
+        "kmeans": 20261130,
+        "fakeQuant": 20261130
+      },
+      "bitWidth": 4,
+      "quality": {
+        "threshold": 0.5001822710037231,
+        "precision": 0.94609375,
+        "recall": 0.921613394216134,
+        "f1": 0.9336931380107941,
+        "pairCount": 6593,
+        "masked": null
+      },
+      "qat": {
+        "epochs": 3,
+        "headLr": 0.001,
+        "fakeQuantImplementation": "in-script-perchannel-symmetric",
+        "headsQuant": "int8"
+      },
+      "conformal": [
+        {
+          "alpha": 0.05,
+          "certified": true,
+          "threshold": 0.5000000596046448,
+          "coverage": 0.21868365180467092,
+          "falseMergeRate": 0.11373092926490985
+        },
+        {
+          "alpha": 0.1,
+          "certified": true,
+          "threshold": 0.4999998211860657,
+          "coverage": 0.2978465271458902,
+          "falseMergeRate": 0.34521384928716903
+        }
+      ],
+      "ood": {
+        "k": 1024,
+        "bankBytes": 397324,
+        "threshold": 0.13381706178188324,
+        "evalPassRate": 0.95,
+        "oodFlagRate": 0.0612401893127884
+      },
+      "embedding": {
+        "implementation": "int8 per-row scale; each gathered row dequantizes through a Cast plus a scale Mul",
+        "beforeF1": 0.9879518072289156,
+        "afterF1": 0.9879518072289156,
+        "deltaF1": 0.0,
+        "pairCount": 200,
+        "initializer": "base.embeddings.word_embeddings.weight",
+        "rows": 30522,
+        "cols": 384,
+        "scalesPerRow": 30522,
+        "int8Bytes": 11720448,
+        "scalesBytes": 122088
+      },
+      "artifact": {
+        "path": "models/weft-specialist-quantized-v5/weft-int4.onnx",
+        "bytes": 20442972,
+        "sha256": "1bd0cdf03d9c6939c65b589541aed20480ed49e295666ec65b4bd932dade6349",
+        "quantized": true,
+        "level": "int4-matmulnbits",
+        "qualityOnly": false,
+        "opCounts": {
+          "matmulNBits": 78,
+          "matmulInteger": 0,
+          "matmul": 24,
+          "gather": 40,
+          "dequantizeLinear": 0
+        },
+        "sizeCapBytes": 31457280,
+        "withinCap": true
+      },
+      "latency": {
+        "device": "cuda",
+        "encodeMsPerDoc": 0.4716643819119781,
+        "pairScoringMsPerPair": 0.978482132559326,
+        "peakRssMb": null,
+        "peakRssSource": null,
+        "method": "batched amortized; encodeMsPerDoc is one doc encode, pairScoringMsPerPair is the full pair forward (both encodes plus the link head), matching the exported pair graph",
+        "computeDisclosure": "GPU run on 1 x NVIDIA GeForce RTX 4070 Laptop GPU"
+      },
+      "notes": [
+        "4-bit artifact (MatMulNBits); the tokenizer JSON, the int8 OOD bank, the OOD threshold, and the manifest travel in the onnx metadata; tokenization happens outside the graph",
+        "token-embedding int8 per-row: in-sample f1 0.9880 with the fp32 table (int4 matmuls), 0.9880 after the embedding int8 step, delta +0.0000 measured on the same 200 pairs",
+        "fake-quant implementation in-script-perchannel-symmetric; the base is frozen (learningRateBase 0.0), so quantization is a one-shot weight transform",
+        "head retrain wall seconds 1935.1; epochs run 3",
+        "trainJsonlSha256 a3a79cdadbbd4b7f5a3360742feee5fcdbca2de8206c1b448fdf9768145216f0",
+        "evalJsonlSha256 eef7e4b1c0be242e8531157c31af170dea4d99dd8a1ac6d816e7640c25d6b0c9",
+        "heads stay int8 in every runtime artifact; the ONNX graph encodes both docs per pair"
+      ]
+    },
+    {
+      "runId": "822ef9e719dea7bac05cd178382dc457a6df20adcf1177c4bc3b16885377e408",
+      "ticket": "W5",
+      "status": "ran",
+      "createdAt": "2026-11-29T05:12:39.520894+00:00",
+      "seeds": {
+        "run": 20261130
+      },
+      "bitWidth": 8,
+      "quality": {
+        "threshold": 0.5000578165054321,
+        "precision": 0.9345864661654135,
+        "recall": 0.9459665144596652,
+        "f1": 0.9402420574886535,
+        "pairCount": 6593,
+        "masked": null
+      },
+      "qat": null,
+      "conformal": null,
+      "ood": {
+        "k": null,
+        "bankBytes": null,
+        "threshold": null,
+        "evalPassRate": null,
+        "oodFlagRate": null
+      },
+      "artifact": {
+        "path": "models/weft-specialist-quantized-v5/weft-int8-reference.onnx",
+        "bytes": 23627830,
+        "sha256": "a65941c2e8736982ba367b2f3c5ac1deb4befd0602c95baae5335fa3d20eb9d7",
+        "quantized": true,
+        "level": "int8-dynamic",
+        "qualityOnly": false,
+        "opCounts": {
+          "matmulNBits": 0,
+          "matmulInteger": 78,
+          "matmul": 24,
+          "gather": 38,
+          "dequantizeLinear": 6
+        },
+        "sizeCapBytes": 31457280,
+        "withinCap": true
+      },
+      "latency": {
+        "device": "cuda",
+        "encodeMsPerDoc": 0.47780886431687963,
+        "pairScoringMsPerPair": 0.9601846200455815,
+        "peakRssMb": null,
+        "peakRssSource": null,
+        "method": "batched amortized; encodeMsPerDoc is one doc encode, pairScoringMsPerPair is the full pair forward (both encodes plus the link head), matching the exported pair graph",
+        "computeDisclosure": "GPU run on 1 x NVIDIA GeForce RTX 4070 Laptop GPU"
+      },
+      "notes": [
+        "int8-dynamic reference upper bound exported from the fp32 W4-v4 state; no QAT rows apply to this entry",
+        "no quantization metadata travels in this artifact; the 4-bit artifact carries the metadata"
+      ]
+    }
+  ]
+}

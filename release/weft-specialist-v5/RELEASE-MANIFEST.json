@@ -1,0 +1,90 @@
+{
+  "kind": "weft-release-manifest",
+  "schemaVersion": 1,
+  "model": {
+    "name": "weft-specialist-v5",
+    "card": "release/weft-specialist-v5/MODEL_CARD.md",
+    "architecture": "all-MiniLM-L6-v2 frozen base plus int8 link, theme, and evidence heads, retrained on the v5 extended corpus (issue #59); the exported artifacts carry the tokenized pair graph, the int8 per-row word-embedding table, MatMulNBits int4 matmuls (int4 artifact), and the metadata props with the tokenizer JSON, the OOD bank, and the v5 sha-256 manifest pins",
+    "fp32Source": {
+      "path": "models/weft-specialist/model.pt",
+      "sha256": "82594ec2b4cec3b4079d948340e8837c9a723c0a809e48c110390c12bb1f1d1f",
+      "trainingLedger": "results/weft-specialist-training.json",
+      "trainingLedgerEntryTicket": "W5-v5",
+      "trainingRun": "Kaggle kernel w5-v5-fullscale-specialist-train version 3, 2x Tesla T4, frozen base, 20 epochs, seed 20261130"
+    },
+    "weightsInRepo": false,
+    "weightsInRepoNote": "Trained weights stay on disk under a gitignored path by standing rule; the digests and sizes below pin the artifacts, and the reproduction recipe regenerates them."
+  },
+  "artifacts": [
+    {
+      "id": "weft-int4-v5",
+      "level": "int4-matmulnbits",
+      "path": "models/weft-specialist-quantized-v5/weft-int4.onnx",
+      "sha256": "1bd0cdf03d9c6939c65b589541aed20480ed49e295666ec65b4bd932dade6349",
+      "bytes": 20442972,
+      "withinCapBytes": 31457280,
+      "withinCap": true,
+      "sourceLedger": "results/weft-export-latency-v5.json",
+      "qualityOnEval": { "f1": 0.9337, "pairCount": 6593, "evalSet": "results/weft-training-pairs-fullscale-live-v5/eval.jsonl" },
+      "inlinedMetadata": "tokenizer JSON, int8 k-means OOD bank (k=1024), OOD threshold, manifest with v5 sha pins (model.pt, train jsonl, eval jsonl)"
+    },
+    {
+      "id": "weft-int8-reference-v5",
+      "level": "int8-dynamic",
+      "path": "models/weft-specialist-quantized-v5/weft-int8-reference.onnx",
+      "sha256": "a65941c2e8736982ba367b2f3c5ac1deb4befd0602c95baae5335fa3d20eb9d7",
+      "bytes": 23627830,
+      "withinCapBytes": 31457280,
+      "withinCap": true,
+      "sourceLedger": "results/weft-export-latency-v5.json",
+      "qualityOnEval": { "f1": 0.9402, "pairCount": 6593, "evalSet": "results/weft-training-pairs-fullscale-live-v5/eval.jsonl" }
+    }
+  ],
+  "gateReceipt": {
+    "path": "results/weft-v5-gate-evaluation.json",
+    "sha256": "71f34a676c5c77240ee21aaf195d1483f3931542632e20470ace0044abe2f7c8",
+    "summary": {
+      "gate1WithinCoverage": { "f1": 0.9564, "bar": 0.90, "verdict": "pass" },
+      "gate2HeldoutShape": { "f1": 0.8160, "bar": 0.75, "stretch": 0.90, "verdict": "pass the bar; stretch not reached" },
+      "gate3Conformal": { "coverageAtAlpha005": 0.2187, "falseMergeRateAmongAnswered": 0.1137, "verdict": "certificate holds and fails closed; the ~60% coverage target is not met" },
+      "gate4OodTripwire": { "heldoutFlagRate": 0.0612, "verdict": "not met; the base-embedding tripwire does not see org-profile or style shift" },
+      "gate5Bm25Saturation": { "strataHead": 0.9145, "strataBm25": 0.8101, "complianceHead": 0.9167, "complianceBm25": 0.3929, "verdict": "pass; BM25 keeps partial competence on strata and collapses on compliance" },
+      "gate6NonKnowledge": { "falseLinkRateAtGate1Threshold": 0.0, "verdict": "pass" }
+    }
+  },
+  "receipts": {
+    "merge": { "path": "results/weft-training-pairs-fullscale-live-v5/merge-receipt.json", "sha256": "8b55aef092a7b7feadbbef3efd533f54d12e331a5ede19d0d856ccb78d472b6b", "counts": { "train": 145883, "eval": 6593, "heldout": 2200 } },
+    "erasure": [
+      { "path": "results/weft-private-unit-erasure-regional-logistics-1-receipt.json", "sha256": "5ac9c4ebf7888841ed1a0e3417857250075929298e88caebbc71ede87c41ab47" },
+      { "path": "results/weft-private-unit-erasure-regional-logistics-2-receipt.json", "sha256": "35cb2a0c249b86f5c7dc24233f8072709b5998735918375c807fca96f548f14c" },
+      { "path": "results/weft-private-unit-erasure-hospital-network-1-receipt.json", "sha256": "047dfdb71cab72f99853698b10c170f631c5760a5e9ed4da215efb094f9ee95d" },
+      { "path": "results/weft-private-unit-erasure-hospital-network-2-receipt.json", "sha256": "598cae7625d112567ff6caa9cdff4c8ece62ed351f3d2dbdda0eeda30abb3f55" },
+      { "path": "results/weft-private-unit-erasure-municipal-office-1-receipt.json", "sha256": "f2ac2b45ec2727ad930c51af730438c5116d3374a28662c55657c7fa827429f0" },
+      { "path": "results/weft-private-unit-erasure-municipal-office-2-receipt.json", "sha256": "ce468c216efaca12f77dbd8f4d0bd100a1ada413ee76ab6e2ff0dba07f7ca816" }
+    ],
+    "exportLedger": { "path": "results/weft-export-latency-v5.json", "sha256": "ec78c380b26e2b6f95c08a77b1c14b360f5eedeef50cd6930223cee4c9404284", "note": "append-only; digest is as of this release cut" },
+    "stageNote": "docs/research-notes/2026-11-29-w5-v5-stage-close.md"
+  },
+  "reproduction": {
+    "pipelineNote": "docs/research-notes/2026-11-29-w5-v5-next-agent-handoff.md (section 3 carries the full nine-step pipeline, quantization included)",
+    "dataSpend": { "calls": 1009, "tokens": 1083558, "estimate": "roughly $9 to $11 at the observed mistral-medium rates" },
+    "kaggleNotebookPattern": "w5-v5-fullscale-specialist-train version 3, GPU run on 2x Tesla T4, seed 20261130; the kernel clones the branch (train.jsonl ships gzipped, 74MB) and snapshot_downloads the base models on Kaggle's pipe",
+    "failClosedTest": "node --test test/weft-export-failclosed.test.js",
+    "claimAudit": { "script": "scripts/run-weft-claim-audit.mjs", "ledger": "results/weft-claim-audit.json", "note": "Append-only, content-addressed by runId; re-running with an unchanged card is a no-op." }
+  },
+  "licenceGate": {
+    "rule": "Only sources with status green in results/weft-licence-audit.json may enter the public training recipe; no green, no release.",
+    "auditLedger": "results/weft-licence-audit.json",
+    "releasedCorpus": "Project-generated synthetic estates with permissively-licensed open-weight teacher outputs only; unchanged from the v1 release.",
+    "v1ManifestPointer": "release/weft-specialist-v1/RELEASE-MANIFEST.json (the licence and citation machinery, unchanged by this retrain)"
+  },
+  "releaseGate": {
+    "gate": "issue-59-founder-gates",
+    "status": "measured",
+    "measured": {
+      "gate1": "pass", "gate2": "pass the bar; stretch not reached", "gate3": "not met as a coverage target; certificate holds",
+      "gate4": "not met; tripwire is profile-blind", "gate5": "pass", "gate6": "pass",
+      "recordedIn": "docs/research-notes/2026-11-29-w5-v5-stage-close.md (sections 7 and 7b)"
+    }
+  }
+}
