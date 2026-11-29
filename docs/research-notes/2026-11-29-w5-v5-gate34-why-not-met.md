@@ -208,3 +208,13 @@ sequencing (2026-11-29-theme-hierarchy-idea-capture.md section 5) is
 unchanged by this ruling: the graph-aware versus stitched A/B is the next
 lane, and its spec now has a floor to beat: the stitched v5 numbers in the
 stage note.
+
+Addendum, same day, the founder's own framing of why the retired mindset
+was never Weft's job: any "was the model trained with this kind of
+document" rule belongs to a bigger downstream generalist model that is
+genuinely trained on the data this product produces (the graph-grounded
+standalone-knowledge training data Versieve's pipeline is the point of).
+Weft links knowledge; it never detects, claims, or gates its own
+trained-with-ness. That property lives one product layer downstream, in
+the generalist that consumes the extracted corpus, and it is not work in
+this repo's scope.
