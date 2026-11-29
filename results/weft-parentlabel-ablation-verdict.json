@@ -1,0 +1,147 @@
+{
+  "kind": "weft-parentlabel-ablation-verdict",
+  "schemaVersion": 1,
+  "question": "does rebuilding the graph-aware arm with the parent-rung label rule (same parent cluster = positive, cross-parent = negative, hard negatives mined from the cross-parent tail at cosine >= 0.55, no sibling pool) beat the stitched pair compilation under the same fixed decision rule the original A/B lost under",
+  "ablationBasis": "the post-mortem audit (docs/research-notes/2026-11-30-graphaware-postmortem-audit.md): sibling negatives were same-theme pairs labeled against the ground truth, and the true hard-negative pool (cross-parent, cosine >= 0.55) was never mined; this ablation fixes both, founder-approved",
+  "run": {
+    "environment": "Kaggle, 2 x Tesla T4, one kernel, one arm",
+    "kernelSlug": "weft-parent-label-ablation",
+    "recipe": "identical to both v2 arms: frozen MiniLM-L6 base (lr-base 0), heads only, 10 epochs, batch 16, AdamW lr 0.001, seed 20261130 for training and sampling",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "python": "3.13.16",
+    "wallSeconds": {
+      "parentlabel": 11997.884793501
+    },
+    "stitchedBaseline": "not retrained: the v2 committed receipt is the reference (quota disclosure below); the recipe is identical by ledger record"
+  },
+  "instruments": {
+    "eval": "results/weft-training-pairs-fullscale-live-v5/eval.jsonl (6593 pairs)",
+    "heldout": "results/weft-training-pairs-fullscale-live-v5/heldout-eval.jsonl (2200 pairs)",
+    "thresholdSelection": "in-sample max-F1 sweep, disclosed, identical convention both arms",
+    "verdictReadFrom": "the shared ground-truth eval and heldout sets, which the tree never sees; training-pair labels are only ever a means"
+  },
+  "decisionRule": {
+    "fixedBeforeRun": "same rule as the original A/B, fixed before the run: the parent-label arm wins only if it beats stitched by at least 0.01 on gate 2 (heldout raw F1, primary) or the strata bucket (secondary), while gate 1 regresses by no more than 0.005 and gate 6 false links stay at 0.0; deltas under 0.01 are single-seed noise and are claimed in neither direction",
+    "clauses": [
+      {
+        "clause": "gate2HeldoutRawF1 delta >= 0.01 (primary)",
+        "stitched": 0.8260869565217391,
+        "parentlabel": 0.7392996108949417,
+        "delta": -0.08678734562679746,
+        "passes": false
+      },
+      {
+        "clause": "strataParaphraseF1 delta >= 0.01 (secondary)",
+        "stitched": 0.9039735099337748,
+        "parentlabel": 0.8100558659217877,
+        "delta": -0.0939176440119871,
+        "passes": false
+      },
+      {
+        "clause": "gate1WithinCoverageF1 regression <= 0.005",
+        "stitched": 0.9602415702063413,
+        "parentlabel": 0.9158974358974359,
+        "delta": -0.04434413430890538,
+        "passes": false
+      },
+      {
+        "clause": "gate6FalseLinkRate == 0.0",
+        "stitched": 0.0,
+        "parentlabel": 0.43137254901960786,
+        "delta": 0.43137254901960786,
+        "passes": false
+      }
+    ]
+  },
+  "arms": {
+    "stitched": {
+      "ticket": "AB-stitched-10ep",
+      "runId": "94da06d808d1e0589850246531863a169241766b93840c69b8b793efa7abbdd8",
+      "source": "v2 kernel, committed receipt; not retrained for this ablation",
+      "gate1WithinCoverageF1": 0.9602415702063413,
+      "gate2HeldoutRawF1": 0.8260869565217391,
+      "strataParaphraseF1": 0.9039735099337748,
+      "complianceControlF1": 0.8421052631578947,
+      "gate6FalseLinkRate": 0.0
+    },
+    "graphawareOriginal": {
+      "ticket": "AB-graphaware-10ep",
+      "runId": "dba7257635f57ebb23d05911d97213ec424c08edd124e921b6a24e2833d2eb69",
+      "source": "v2 kernel, committed receipt; the arm this ablation rebuilds",
+      "gate1WithinCoverageF1": 0.8399382398353062,
+      "gate2HeldoutRawF1": 0.6652763295099061,
+      "strataParaphraseF1": 0.8100558659217877,
+      "complianceControlF1": 0.6363636363636364,
+      "gate6FalseLinkRate": 0.21568627450980393
+    },
+    "parentlabel": {
+      "ticket": "AB2-parentlabel-10ep",
+      "runId": "88b494c22b87e26e42d7dedab91db7c233fdf5064857ecdd03e020a293e5c3d0",
+      "pairCount": 144000,
+      "trainSha256": "2055da7863074543b9aa0e0ff217f388a9d21ccad607f0d831f4d29b199f7d1c",
+      "modelSha256": "9df2c9c70b7d6b70c264c21f3a5cc6bc187624ec28eaf2f6b0107c5421452b8c",
+      "midbandNegativeShare": {
+        "eval": {
+          "pairs": 6593,
+          "positives": 1314,
+          "negatives": 5279,
+          "midBandNegativeShare": 0.191324114415609,
+          "negativesUnder050": 4743,
+          "negatives050to055": 293
+        },
+        "heldout": {
+          "pairs": 2200,
+          "positives": 453,
+          "negatives": 1747,
+          "midBandNegativeShare": 0.22495706926159129,
+          "negativesUnder050": 1505,
+          "negatives050to055": 95
+        }
+      },
+      "gate1WithinCoverageF1": 0.9158974358974359,
+      "gate2HeldoutRawF1": 0.7392996108949417,
+      "strataParaphraseF1": 0.8100558659217877,
+      "complianceControlF1": 0.5333333333333333,
+      "gate6FalseLinkRate": 0.43137254901960786
+    }
+  },
+  "verdict": "parent-label-does-not-win",
+  "consequence": "the tree lane stays closed, now with a second arm measured under the same fixed rule: the sibling relabel recovered part of the gap against the original graph-aware arm but the parent-label arm still fails all four clauses against stitched, and its gate 6 false-link rate worsened to 0.4314",
+  "noiseStatement": "one run per arm is the budget; the losing margins (gate 2 -0.0868, strata -0.0939, gate 1 -0.0443, gate 6 +0.4314) sit above the 0.01 single-seed noise bar, so the negative verdict does not rest on a noise-scale delta; the partial recovery over the original arm (gate 2 +0.0740, gate 1 +0.0760) also sits above it and is real",
+  "mechanicallyVerified": [
+    "all gate numbers come from the committed per-arm gate receipts over the shared instruments; the parent-label receipt is the kernel output, byte-identical to results/weft-gate-eval-ab2-parentlabel.json",
+    "the parent-label arm trained the full 10 epochs in one kernel (ledger wall time 3.33 h), recipe identical by ledger record to both v2 arms",
+    "the model digest in the gate receipt matches the model artifact recorded in the ledger entry, and the downloaded model bytes match that digest",
+    "the parent-label arm over-links the eval hard-negative instruments: mean negative score on source-disjoint-near-topic is 0.9566 (stitched 0.3235, original graph-aware 0.8697), on compliance-near-requirement 0.9962 (stitched 0.1119, original graph-aware 0.9187), and its gate 6 false-link rate is 0.4314 (original 0.2157)",
+    "the same-theme positive types recover versus the original graph-aware arm: mean positive score on identity-disjoint-same-theme rises from 0.834 to 0.8875 and on source-disjoint-same-theme from 0.580 to 0.7113, still below stitched 0.937 and 0.864",
+    "the post-compile theme-truth audit of the parent-label pairs measured positives themeAgree 1.000, cross-cluster negatives 0.000, near-topic hard negatives 0.000-0.002 on all three profiles, so the relabel itself was clean; the loss is not a labeling error"
+  ],
+  "interpretationNotClaimed": [
+    "the audit's sibling-poison thesis was directionally right: removing the same-theme negatives recovered about half the gate-2 gap (0.6653 to 0.7393) and most of the gate-1 gap (0.8399 to 0.9159), so those labels were real poison, not noise",
+    "the remaining loss tracks a ceiling the tree cannot cross: its hard negatives are cross-parent pairs bounded by the frozen encoder's own geometry (sampled band 0.55 to about 0.61), while the eval's near-topic negatives sit at cosine about 0.64 and compliance-near-requirement at about 0.75, above the mined band, where the training distribution holds only positives; the model links what lives in that gap, which is the measured 0.9566 and 0.9962 on those instruments",
+    "the stitched arm's teacher-labeled negatives include pairs at exactly that geometry, so its boundary is taught where the eval probes it; a tree compiled from the frozen encoder cannot manufacture cross-theme pairs the encoder itself never produces",
+    "these are readings of the measured score movements and the committed compile receipts, not a measured cause; the claim this run licenses is narrow: under this label rule, on this corpus, with this frozen encoder, the tree lane loses"
+  ],
+  "disclosures": [
+    "cross-host comparison: the stitched numbers come from the v2 kernel host (kernel weft-ab-graphaware-vs-stitched), the parent-label numbers from a later kernel on a fresh session of the same instance type and image; the stitched arm was not retrained because the weekly GPU budget no longer covers a second training run",
+    "10 epochs is a disclosed deviation from the 20-epoch release recipe; all arms in this comparison get it identically and this verdict is an arm-vs-arm claim, never an arm-vs-release claim",
+    "single seed (20261130), one run per arm, per the spec budget",
+    "thresholds on the instruments are in-sample max-F1 sweeps, disclosed, identical for both arms",
+    "the mid-band diagnostic is reported, never gated: parent-label eval mid-band negative share 0.1913, heldout 0.2250, versus stitched 0.4137 and 0.4276; a lower share is not claimed as a win, it is a distributional observation"
+  ],
+  "receipts": {
+    "gateStitched": "results/weft-gate-eval-ab-stitched.json",
+    "gateGraphawareOriginal": "results/weft-gate-eval-ab-graphaware.json",
+    "gateParentlabel": "results/weft-gate-eval-ab2-parentlabel.json",
+    "midbandDiagnostic": "results/weft-ab2-midband-diagnostic.json",
+    "ledgerEntry": "results/weft-specialist-training.json (ticket AB2-parentlabel-10ep)",
+    "compileReceipt": "results/weft-training-pairs-parentlabel-v5/receipt.json",
+    "perProfileCompileReceipts": [
+      "results/weft-training-pairs-parentlabel-v5-regional-logistics/receipt.json",
+      "results/weft-training-pairs-parentlabel-v5-hospital-network/receipt.json",
+      "results/weft-training-pairs-parentlabel-v5-municipal-office/receipt.json"
+    ],
+    "kernelLog": "results/tmp-kaggle/ab2-kernel-log.tmp.txt (session scratch; the decision table is in the log)"
+  }
+}

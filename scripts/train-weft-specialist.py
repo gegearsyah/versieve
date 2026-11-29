@@ -667,17 +667,20 @@ def run_training(args) -> dict:
     except Exception as exc:  # noqa: BLE001
         raise TrainingRuntimeUnavailable(f"torch/transformers unavailable: {type(exc).__name__}: {exc}") from exc
 
-    if args.device == "cuda" and not torch.cuda.is_available():
+    # A Windows torch build can report cuda.is_available() True with zero visible
+    # devices, so the fail-closed guard must key on the count, not the flag alone.
+    cuda_usable = torch.cuda.is_available() and torch.cuda.device_count() > 0
+    if args.device == "cuda" and not cuda_usable:
         raise TrainingRuntimeUnavailable(
             "CUDA runtime absent; the default path fails closed. Use --device cpu only for "
             "an explicit small-scale run.")
     if args.device == "auto":
-        if not torch.cuda.is_available():
+        if not cuda_usable:
             raise TrainingRuntimeUnavailable(
                 "no CUDA device available; run on the Kaggle 2x T4 recipe, or pass --device cpu "
                 "for an explicit recorded small-scale run")
         args.device = "cuda"
-    device = torch.device(args.device if args.device == "cpu" or torch.cuda.is_available() else "cpu")
+    device = torch.device(args.device if args.device == "cpu" or cuda_usable else "cpu")
 
     train_path = Path(args.train_data)
     receipt_path = train_path.with_name("receipt.json")

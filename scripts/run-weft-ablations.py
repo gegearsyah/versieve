@@ -786,11 +786,14 @@ def run(args) -> dict:
         raise AblationRuntimeUnavailable(
             f"torch unavailable: {type(exc).__name__}: {exc}") from exc
 
-    if args.device == "cuda" and not torch.cuda.is_available():
+    # A Windows torch build can report cuda.is_available() True with zero visible
+    # devices, so the fail-closed guard must key on the count, not the flag alone.
+    cuda_usable = torch.cuda.is_available() and torch.cuda.device_count() > 0
+    if args.device == "cuda" and not cuda_usable:
         raise AblationRuntimeUnavailable(
             "CUDA runtime absent; use --device cpu only for an explicit fixture-scale run.")
     if args.device == "auto":
-        if not torch.cuda.is_available():
+        if not cuda_usable:
             raise AblationRuntimeUnavailable(
                 "no CUDA device available; run on the Kaggle 2x T4 recipe, or pass "
                 "--device cpu for an explicit recorded fixture-scale run")
