@@ -9,6 +9,16 @@ the theme-truth corpus files, and the frozen-encoder embeddings (doc-doc
 cosine recorded in every Arm A row; eval-instrument cosines computed fresh
 with the same `raw_mean_pool` encoding as the tree build).
 
+> Correction, later the same day: the "frozen-encoder embeddings" this note
+> relies on are docId-string embeddings, not document-text embeddings, due to
+> a bug in the tree builder. The sibling-cosine and pool measurements in
+> sections 2 and 4 were taken in string space and are void as statements
+> about document geometry. See
+> `2026-11-30-string-space-tree-bug.md` for the corrected measurements and
+> the corrected reading of both arms. The recommendation-menu item 4 killed
+> in section 4 was killed on string-space numbers and is reopened by the
+> corrected note.
+
 ## 1. The tree itself was not the problem
 
 Per profile, the parent rung (0.75, average linkage) produces 10-11 clusters,

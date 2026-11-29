@@ -13,6 +13,16 @@ now rests on two measured arms instead of one. The receipt is
 audit it answers are in
 `2026-11-30-graphaware-postmortem-audit.md`.
 
+> Correction, later the same day: the operational verdict recorded here
+> stands, but the mechanistic interpretation does not. The "hard-negative
+> ceiling at 0.61" and the cross-parent pool counts came from docId-string
+> embeddings (a tree-builder bug), not document texts. In text space the
+> ceiling does not exist: the corpus holds about 185k cross-theme pairs per
+> profile in the eval's 0.62-0.75 band, and this arm's negatives landed at
+> text cosine mean 0.278, never teaching the band the eval probes. See
+> `2026-11-30-string-space-tree-bug.md`.
+
+
 ## 1. What ran
 
 One Kaggle kernel (`weft-parent-label-ablation`), one machine (2 x Tesla T4),
