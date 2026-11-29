@@ -1,0 +1,75 @@
+{
+  "kind": "weft-graphaware-pairs-receipt-v1",
+  "profile": "municipal-office",
+  "seed": 20261130,
+  "labelRule": "parent",
+  "targets": {
+    "total": 48000,
+    "positives": 9737,
+    "negatives": 38263,
+    "positiveRate": 0.202854,
+    "identityOverlapSharePositive": 0.004683,
+    "identityOverlapShareNegative": 0.501062
+  },
+  "achieved": {
+    "total": 48000,
+    "positives": 9737,
+    "negatives": 38263,
+    "positiveRate": 0.202854,
+    "identityOverlapSharePositive": 0.004724,
+    "identityOverlapShareNegative": 0.501058
+  },
+  "negatives": {
+    "easyTarget": 19131,
+    "hardTarget": 19132,
+    "easyAchieved": 19131,
+    "hardAchieved": 19132,
+    "easyFillFromHardShortfall": 0,
+    "hardShortfallStrata": {
+      "1": 0,
+      "0": 0
+    },
+    "hardPoolCosineThreshold": 0.55,
+    "easyPairCount": 19131,
+    "hardPairCount": 19132,
+    "easyCosineStats": {
+      "mean": 0.354043,
+      "p10": 0.222761,
+      "median": 0.364431,
+      "p90": 0.467712
+    },
+    "hardCosineStats": {
+      "mean": 0.578961,
+      "p10": 0.554513,
+      "median": 0.574502,
+      "p90": 0.608671
+    },
+    "droppedFloorCandidates": null,
+    "hardPoolAvailable": null,
+    "floorNote": "the sibling pool and the parent merge floor are finest-rule mechanisms; under the parent rule no pair is dropped for a floor, and droppedFloorCandidates and hardPoolAvailable are null because the cross-parent negative pools are drawn by seeded rejection sampling rather than materialized in full"
+  },
+  "positives": {
+    "positivePoolCount": 3107489,
+    "excludedSameDoc": 1747,
+    "eligibleClusters": 10,
+    "clustersSpanned": 10,
+    "spannedPct": 1.0,
+    "spanMechanism": "force-include pass: each eligible parent cluster contributes one seeded random positive whenever the per-stratum quota arithmetic allows; clusters whose only candidates land in an exhausted stratum stay uncovered and the residual shortfall is disclosed",
+    "strataShortfall": {},
+    "pairCosineStats": {
+      "mean": 0.912912,
+      "p10": 0.860118,
+      "median": 0.91964,
+      "p90": 0.956587
+    }
+  },
+  "pairTypeCounts": {
+    "graphaware-cocluster-positive": 9737,
+    "graphaware-cross-cluster-negative": 19131,
+    "graphaware-near-topic-negative": 19132
+  },
+  "maskedIdentityStitched": 44,
+  "maskedIdentityNote": "the stitched reference carries 44 identity-masked-positive rows; masked identities have no Arm A analog, so none are fabricated and the count is disclosed",
+  "labelCircularity": "Arm A's training labels are tree-derived: under the parent label rule the labels come from the parent rung of the theme tree, and the tree is built by the frozen encoder. Training-pair labels are only ever a means; the verdict is read entirely off the shared ground-truth eval and heldout sets, which the tree never sees.",
+  "comparisonNote": "Scale matched to the stitched arm within the receipt's disclosed deltas; the stitched set's specialty pairs (about 1,883 rows across strata, compliance, non-knowledge, private-unit classes) are stitched-compiler products and are not mirrored in Arm A; disclosed."
+}

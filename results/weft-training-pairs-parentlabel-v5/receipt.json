@@ -1,0 +1,112 @@
+{
+  "kind": "weft-parentlabel-pairs-merged-receipt-v1",
+  "labelRule": "parent",
+  "ablationBasis": "the post-mortem audit of the measured-negative A/B (docs/research-notes/2026-11-30-graphaware-postmortem-audit.md): sibling negatives were same-theme pairs labeled against the ground truth, and the true hard-negative pool (cross-parent, cosine >= 0.55) was never mined; this compilation fixes both, founder-approved",
+  "profiles": [
+    "regional-logistics",
+    "hospital-network",
+    "municipal-office"
+  ],
+  "mergeOrder": [
+    "regional-logistics",
+    "hospital-network",
+    "municipal-office"
+  ],
+  "perProfilePairCounts": {
+    "regional-logistics": 48000,
+    "hospital-network": 48000,
+    "municipal-office": 48000
+  },
+  "totalPairs": 144000,
+  "stitchedTotal": 145883,
+  "totalDeltaPct": 0.012908,
+  "trainSha256": "2055da7863074543b9aa0e0ff217f388a9d21ccad607f0d831f4d29b199f7d1c",
+  "labelCircularity": "Arm A's training labels are tree-derived: under the parent label rule the labels come from the parent rung of the theme tree, and the tree is built by the frozen encoder. Training-pair labels are only ever a means; the verdict is read entirely off the shared ground-truth eval and heldout sets, which the tree never sees.",
+  "linkage": {
+    "chosen": "average",
+    "selection": "cli-override",
+    "rule": "fewer single-document clusters at the operative finest level, tie to complete",
+    "candidates": {
+      "complete": {
+        "levels": [
+          {
+            "threshold": 0.9,
+            "distanceThreshold": 0.09999999999999998,
+            "clusterCount": 499,
+            "singleDocClusters": 108,
+            "sizeMin": 1,
+            "sizeMedian": 7,
+            "sizeMax": 350
+          },
+          {
+            "threshold": 0.75,
+            "distanceThreshold": 0.25,
+            "clusterCount": 36,
+            "singleDocClusters": 3,
+            "sizeMin": 1,
+            "sizeMedian": 77.0,
+            "sizeMax": 800
+          },
+          {
+            "threshold": 0.6,
+            "distanceThreshold": 0.4,
+            "clusterCount": 11,
+            "singleDocClusters": 0,
+            "sizeMin": 3,
+            "sizeMedian": 782,
+            "sizeMax": 802
+          }
+        ],
+        "stoppedAt": "ladder end reached without a no-merge rung"
+      },
+      "average": {
+        "levels": [
+          {
+            "threshold": 0.9,
+            "distanceThreshold": 0.09999999999999998,
+            "clusterCount": 235,
+            "singleDocClusters": 117,
+            "sizeMin": 1,
+            "sizeMedian": 2,
+            "sizeMax": 795
+          },
+          {
+            "threshold": 0.75,
+            "distanceThreshold": 0.25,
+            "clusterCount": 11,
+            "singleDocClusters": 1,
+            "sizeMin": 1,
+            "sizeMedian": 782,
+            "sizeMax": 802
+          },
+          {
+            "threshold": 0.6,
+            "distanceThreshold": 0.4,
+            "clusterCount": 10,
+            "singleDocClusters": 0,
+            "sizeMin": 746,
+            "sizeMedian": 783.5,
+            "sizeMax": 802
+          }
+        ],
+        "stoppedAt": "ladder end reached without a no-merge rung"
+      }
+    }
+  },
+  "hardPoolDisclosure": {
+    "threshold": 0.55,
+    "definition": "near-topic hard negatives are cross-parent pairs with doc-doc cosine >= 0.55, rejection-sampled from the frozen-encoder geometry; the audit measured 2.2-2.4 percent of cross-parent pairs in this band, thousands per profile",
+    "deliveredPerProfile": {
+      "regional-logistics": 19132,
+      "hospital-network": 19132,
+      "municipal-office": 19132
+    },
+    "easyHardSplit": "50/50 by the spec target, no shortfall on any profile"
+  },
+  "siblingPool": "none under the parent rule: same-parent pairs are positives by definition and the finest rung is not used for labels",
+  "notes": [
+    "merged file order is deterministic: the three profiles concatenated in the listed order; the trainer reshuffles per epoch with a seeded permutation",
+    "per-profile receipts and tree receipts are the authoritative record; this file only accounts the merge",
+    "post-merge theme-truth audit: positives themeAgree 1.000, cross-cluster negatives 0.000, near-topic negatives 0.000-0.002 on all three profiles"
+  ]
+}

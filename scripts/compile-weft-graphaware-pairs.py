@@ -16,6 +16,7 @@ Usage:
   python scripts/compile-weft-graphaware-pairs.py --mode plan --profile regional-logistics
   python scripts/compile-weft-graphaware-pairs.py --profile regional-logistics
   python scripts/compile-weft-graphaware-pairs.py --profile <name> --tree <p> --embeddings <p> --corpus <p> --stitched <p>
+  python scripts/compile-weft-graphaware-pairs.py --profile <name> --label-rule parent
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ TREE_KIND = "weft-theme-tree-v5"
 RECEIPT_KIND = "weft-graphaware-pairs-receipt-v1"
 DEFAULT_SEED = 20261130
 HARD_SHARE = 0.5
+HARD_NEGATIVE_COSINE = 0.55
 SPAN_FLOOR = 0.8
 POSITIVE_POOL_SEED_OFFSET = 101
 SIBLING_POOL_SEED_OFFSET = 202
@@ -51,6 +53,16 @@ LABEL_CIRCULARITY = (
     "Training-pair labels are only ever a means; the verdict is read entirely off the shared ground-truth eval and "
     "heldout sets, which the tree never sees."
 )
+LABEL_CIRCULARITY_PARENT = (
+    "Arm A's training labels are tree-derived: under the parent label rule the labels come from the parent rung "
+    "of the theme tree, and the tree is built by the frozen encoder. Training-pair labels are only ever a means; "
+    "the verdict is read entirely off the shared ground-truth eval and heldout sets, which the tree never sees."
+)
+FLOOR_NOTE_PARENT = (
+    "the sibling pool and the parent merge floor are finest-rule mechanisms; under the parent rule no pair is "
+    "dropped for a floor, and droppedFloorCandidates and hardPoolAvailable are null because the cross-parent "
+    "negative pools are drawn by seeded rejection sampling rather than materialized in full"
+)
 COMPARISON_NOTE = (
     "Scale matched to the stitched arm within the receipt's disclosed deltas; the stitched set's specialty pairs "
     "(about 1,883 rows across strata, compliance, non-knowledge, private-unit classes) are stitched-compiler products "
@@ -58,6 +70,11 @@ COMPARISON_NOTE = (
 )
 FORCE_SPAN_MECHANISM = (
     "force-include pass: each eligible finest cluster contributes one seeded random positive whenever the "
+    "per-stratum quota arithmetic allows; clusters whose only candidates land in an exhausted stratum stay "
+    "uncovered and the residual shortfall is disclosed"
+)
+FORCE_SPAN_MECHANISM_PARENT = (
+    "force-include pass: each eligible parent cluster contributes one seeded random positive whenever the "
     "per-stratum quota arithmetic allows; clusters whose only candidates land in an exhausted stratum stay "
     "uncovered and the residual shortfall is disclosed"
 )
@@ -305,6 +322,9 @@ class World:
 
     def __init__(self, args):
         self.profile = args.profile
+        # declared is None when the flag is absent, so the default-path receipt stays byte-identical
+        self.label_rule_declared = args.label_rule
+        self.label_rule = args.label_rule or "finest"
         tree, self.finest_i, self.parent_i, self.floor = load_tree(args.tree, args.profile)
         self.doc_keys, self.finest_clusters, self.parent_clusters = universe_from_tree(tree, self.finest_i, self.parent_i)
         self.stitched = load_stitched(args.stitched, args.stitched_merged)
@@ -354,11 +374,16 @@ class Pools:
         self.world = world
         n = len(world.doc_keys)
         self.excludedSameDoc = 0
-        # positive pool: co-clustered at the operative finest level
+        # positives co-cluster at the label rung: the operative finest level by default, the parent rung under --label-rule parent
+        parent_rule = world.label_rule == "parent"
+        self.parent_rule = parent_rule
+        self.rung = world.parent if parent_rule else world.finest
+        clusters = world.parent_clusters if parent_rule else world.finest_clusters
+        self.nClusters = len(clusters)
         pos_i, pos_j, pos_tag = [], [], []
         self.clusterRows = []
-        for ci in range(len(world.finest_clusters)):
-            members = np.flatnonzero(world.finest == ci)
+        for ci in range(len(clusters)):
+            members = np.flatnonzero(self.rung == ci)
             start = len(pos_i)
             if members.size >= 2:
                 r, c = np.triu_indices(members.size, k=1)
@@ -377,6 +402,12 @@ class Pools:
         self.pos_strata = (world.table[world.doc_codes[self.pos_i], world.doc_codes[self.pos_j]].astype(np.int64)
                            if self.pos_i.size else np.empty(0, dtype=np.int64))
         self.pos_cos = self._cos(self.pos_i, self.pos_j)
+        if parent_rule:
+            # the sibling pool and its floor only make sense at the finest cut; the parent rule
+            # mines hard negatives from the cross-parent cosine tail by rejection sampling instead
+            self.droppedFloorCandidates = None
+            self.hardPoolAvailable = None
+            return
         # hard pool: sibling pairs across finest clusters sharing a parent
         sib_i, sib_j, sib_parent = [], [], []
         for pi in range(len(world.parent_clusters)):
@@ -411,7 +442,7 @@ class Pools:
             self.hard_cos = np.empty(0, dtype=np.float32)
             self.hard_strata = np.empty(0, dtype=np.int64)
         self.hardPoolAvailable = int(self.hard_i.size)
-        self.nFinest = len(world.finest_clusters)
+        self.nFinest = self.nClusters
 
     def _cos(self, i_arr: np.ndarray, j_arr: np.ndarray) -> np.ndarray:
         if i_arr.size == 0:
@@ -457,6 +488,73 @@ class Pools:
             f"combined negative pools cannot reach the target negatives; unresolved stratum needs "
             f"{ {k: v for k, v in pending.items() if v > 0} } after {EASY_BATCH_LIMIT} rejection-sampling batches")
 
+    def _reject_band(self, need: dict, rng, used: set, hard_band: bool):
+        # seeded rejection draw of cross-parent pairs inside one cosine band; the parent-rule
+        # hard band is a thin tail, so enumerating the full cross-parent pool would waste the quota pass
+        w = self.world
+        n = len(w.doc_keys)
+        chosen = []
+        pending = dict(need)
+        for _ in range(EASY_BATCH_LIMIT):
+            if pending[STRATUM_OVERLAP] <= 0 and pending[STRATUM_DISJOINT] <= 0:
+                break
+            a = rng.integers(0, n, EASY_BATCH)
+            b = rng.integers(0, n, EASY_BATCH)
+            lo, hi = np.minimum(a, b), np.maximum(a, b)
+            ok = (lo != hi) & (w.parent[lo] != w.parent[hi]) & (w.doc_codes[lo] != w.doc_codes[hi])
+            lo, hi = lo[ok], hi[ok]
+            strata = w.table[w.doc_codes[lo], w.doc_codes[hi]]
+            if lo.size:
+                cos = np.einsum("ij,ij->i", w.matrix[lo], w.matrix[hi]).astype(np.float32)
+                band = cos >= HARD_NEGATIVE_COSINE if hard_band else cos < HARD_NEGATIVE_COSINE
+            else:
+                band = np.empty(0, dtype=bool)
+            for stratum in (STRATUM_OVERLAP, STRATUM_DISJOINT):
+                if pending[stratum] <= 0:
+                    continue
+                for p in np.flatnonzero(band & (strata == stratum)):
+                    if pending[stratum] <= 0:
+                        break
+                    pair = (int(lo[p]), int(hi[p]))
+                    if pair in used:
+                        continue
+                    used.add(pair)
+                    chosen.append(pair)
+                    pending[stratum] -= 1
+        taken = {s: need[s] - pending[s] if need[s] > 0 else 0 for s in (STRATUM_OVERLAP, STRATUM_DISJOINT)}
+        shortfall = {s: max(0, pending[s]) if need[s] > 0 else 0 for s in (STRATUM_OVERLAP, STRATUM_DISJOINT)}
+        return chosen, taken, shortfall
+
+    def parent_negatives(self, rng, negatives: int, neg_overlap_need: int):
+        # parent rule: no sibling pool; hard negatives are the cross-parent tail at or above the cut
+        hard_target = round_half_up(negatives * HARD_SHARE)
+        easy_target = negatives - hard_target
+        hard_need = [
+            (STRATUM_OVERLAP, round_half_up(hard_target * (neg_overlap_need / negatives))),
+            (STRATUM_DISJOINT, 0),
+        ]
+        hard_need[1] = (STRATUM_DISJOINT, hard_target - hard_need[0][1])
+        used = set()
+        hard_chosen, hard_taken, hard_shortfall = self._reject_band(
+            {s: q for s, q in hard_need}, rng, used, True)
+        easy_need = {
+            STRATUM_OVERLAP: max(0, neg_overlap_need - hard_taken[STRATUM_OVERLAP]),
+            STRATUM_DISJOINT: max(0, (negatives - neg_overlap_need) - hard_taken[STRATUM_DISJOINT]),
+        }
+        easy_chosen, _, easy_shortfall = self._reject_band(easy_need, rng, used, False)
+        if easy_shortfall[STRATUM_OVERLAP] or easy_shortfall[STRATUM_DISJOINT]:
+            raise QuotaUnavailable(
+                f"cross-parent easy pool cannot reach the target negatives; unresolved stratum needs "
+                f"{ {str(k): v for k, v in easy_shortfall.items()} } after {EASY_BATCH_LIMIT} rejection-sampling batches")
+        return hard_chosen, easy_chosen, {
+            "easyTarget": easy_target,
+            "hardTarget": hard_target,
+            "easyAchieved": len(easy_chosen),
+            "hardAchieved": len(hard_chosen),
+            "easyFillFromHardShortfall": hard_target - len(hard_chosen),
+            "hardShortfallStrata": {str(k): v for k, v in hard_shortfall.items()},
+        }
+
 
 # ---------------------------------------------------------------------------
 # Sampling
@@ -493,7 +591,7 @@ def sample_positives(pool: Pools, target: int, need: dict, rng):
     chosen = []
     taken = {STRATUM_OVERLAP: 0, STRATUM_DISJOINT: 0}
     covered = set()
-    for ci in range(pool.nFinest):
+    for ci in range(pool.nClusters):
         if len(chosen) >= target:
             break
         rows = pool.clusterRows[ci]
@@ -508,8 +606,8 @@ def sample_positives(pool: Pools, target: int, need: dict, rng):
         free[pick] = False
         need[stratum] -= 1
         taken[stratum] += 1
-        covered.add(int(pool.world.finest[pool.pos_i[pick]]))
-        covered.add(int(pool.world.finest[pool.pos_j[pick]]))
+        covered.add(int(pool.rung[pool.pos_i[pick]]))
+        covered.add(int(pool.rung[pool.pos_j[pick]]))
     fill, fillTaken, shortfall = quota_take(
         pool.pos_strata,
         [(s, need[s]) for s in (STRATUM_OVERLAP, STRATUM_DISJOINT)],
@@ -518,9 +616,9 @@ def sample_positives(pool: Pools, target: int, need: dict, rng):
     )
     chosen.extend(fill)
     overlaps = {s: taken[s] + fillTaken[s] for s in taken}
-    eligible = {ci for ci in range(pool.nFinest) if pool.clusterRows[ci].size > 0}
-    spanned = ({int(pool.world.finest[pool.pos_i[p]]) for p in chosen}
-               | {int(pool.world.finest[pool.pos_j[p]]) for p in chosen}) & eligible
+    eligible = {ci for ci in range(pool.nClusters) if pool.clusterRows[ci].size > 0}
+    spanned = ({int(pool.rung[pool.pos_i[p]]) for p in chosen}
+               | {int(pool.rung[pool.pos_j[p]]) for p in chosen}) & eligible
     return chosen, overlaps, shortfall, len(spanned)
 
 
@@ -558,6 +656,17 @@ def sample_negatives(pool: Pools, rng, negatives: int, neg_overlap_need: int):
 
 def share(numerator: int, denominator: int) -> float:
     return round(numerator / denominator, 6) if denominator else 0.0
+
+
+def cos_stats(cos: np.ndarray) -> dict:
+    if cos.size == 0:
+        return {"mean": None, "p10": None, "median": None, "p90": None}
+    return {
+        "mean": round(float(cos.mean()), 6),
+        "p10": round(float(np.percentile(cos, 10)), 6),
+        "median": round(float(np.median(cos)), 6),
+        "p90": round(float(np.percentile(cos, 90)), 6),
+    }
 
 
 def build_row(world: World, i: int, j: int, pair_type: str, label: str, parent_cluster, cosine: float):
@@ -604,17 +713,27 @@ def compile_pairs(world: World, pools: Pools):
     need[STRATUM_DISJOINT] = target_positives - need[STRATUM_OVERLAP]
     pos_chosen, pos_taken, pos_shortfall, spanned = sample_positives(pools, target_positives, need, pos_rng)
     neg_overlap_need = round_half_up(target_negatives * targets["negOverlapShare"])
-    hard_chosen, easy_chosen, neg_stats = sample_negatives(pools, sib_rng, target_negatives, neg_overlap_need)
+    if pools.parent_rule:
+        hard_chosen, easy_chosen, neg_stats = pools.parent_negatives(sib_rng, target_negatives, neg_overlap_need)
+        hard_arr = np.asarray(hard_chosen, dtype=np.int64) if hard_chosen else np.empty((0, 2), dtype=np.int64)
+        hard_cos = pools._cos(hard_arr[:, 0], hard_arr[:, 1]) if hard_chosen else np.empty(0, dtype=np.float32)
+    else:
+        hard_chosen, easy_chosen, neg_stats = sample_negatives(pools, sib_rng, target_negatives, neg_overlap_need)
 
     rows = []
     for p in pos_chosen:
         i, j = int(pools.pos_i[p]), int(pools.pos_j[p])
         rows.append(build_row(world, i, j, "graphaware-cocluster-positive", "positive",
                               int(world.parent[i]), float(pools.pos_cos[p])))
-    for p in hard_chosen:
-        i, j = int(pools.hard_i[p]), int(pools.hard_j[p])
-        rows.append(build_row(world, i, j, "graphaware-sibling-negative", "negative",
-                              int(pools.hard_parent[p]), float(pools.hard_cos[p])))
+    if pools.parent_rule:
+        for slot, (i, j) in enumerate(hard_chosen):
+            rows.append(build_row(world, int(i), int(j), "graphaware-near-topic-negative", "negative",
+                                  None, float(hard_cos[slot])))
+    else:
+        for p in hard_chosen:
+            i, j = int(pools.hard_i[p]), int(pools.hard_j[p])
+            rows.append(build_row(world, i, j, "graphaware-sibling-negative", "negative",
+                                  int(pools.hard_parent[p]), float(pools.hard_cos[p])))
     easy_arr = np.asarray(easy_chosen, dtype=np.int64) if easy_chosen else np.empty((0, 2), dtype=np.int64)
     easy_cos = pools._cos(easy_arr[:, 0], easy_arr[:, 1]) if easy_chosen else np.empty(0, dtype=np.float32)
     for slot, (i, j) in enumerate(easy_chosen):
@@ -625,7 +744,7 @@ def compile_pairs(world: World, pools: Pools):
     positives = [r for r in rows if r["label"] == "positive"]
     negatives = [r for r in rows if r["label"] == "negative"]
     pair_counts = {"graphaware-cocluster-positive": 0, "graphaware-cross-cluster-negative": 0,
-                   "graphaware-sibling-negative": 0}
+                   "graphaware-near-topic-negative" if pools.parent_rule else "graphaware-sibling-negative": 0}
     for r in rows:
         pair_counts[r["pairType"]] += 1
     receipt_positives = {
@@ -633,13 +752,27 @@ def compile_pairs(world: World, pools: Pools):
         "eligibleClusters": sum(1 for rowsOf in pools.clusterRows if rowsOf.size > 0),
         "clustersSpanned": spanned,
         "spannedPct": round(spanned / max(1, sum(1 for rowsOf in pools.clusterRows if rowsOf.size > 0)), 6),
-        "spanMechanism": FORCE_SPAN_MECHANISM,
+        "spanMechanism": FORCE_SPAN_MECHANISM_PARENT if pools.parent_rule else FORCE_SPAN_MECHANISM,
         "strataShortfall": {str(k): v for k, v in pos_shortfall.items()},
     }
+    if pools.parent_rule:
+        receipt_positives["pairCosineStats"] = cos_stats(
+            np.asarray([pools.pos_cos[p] for p in pos_chosen], dtype=np.float32))
+        neg_stats.update({
+            "hardPoolCosineThreshold": HARD_NEGATIVE_COSINE,
+            "easyPairCount": len(easy_chosen),
+            "hardPairCount": len(hard_chosen),
+            "easyCosineStats": cos_stats(easy_cos),
+            "hardCosineStats": cos_stats(hard_cos),
+            "droppedFloorCandidates": None,
+            "hardPoolAvailable": None,
+            "floorNote": FLOOR_NOTE_PARENT,
+        })
     receipt = {
         "kind": RECEIPT_KIND,
         "profile": world.profile,
         "seed": world.seed,
+        **({"labelRule": world.label_rule_declared} if world.label_rule_declared else {}),
         "targets": {
             "total": targets["total"],
             "positives": targets["positives"],
@@ -665,7 +798,7 @@ def compile_pairs(world: World, pools: Pools):
         "maskedIdentityNote": (
             f"the stitched reference carries {world.stitched['maskedCount']} identity-masked-positive rows; "
             "masked identities have no Arm A analog, so none are fabricated and the count is disclosed"),
-        "labelCircularity": LABEL_CIRCULARITY,
+        "labelCircularity": LABEL_CIRCULARITY_PARENT if pools.parent_rule else LABEL_CIRCULARITY,
         "comparisonNote": COMPARISON_NOTE,
     }
     return rows, receipt
@@ -708,6 +841,7 @@ def main(argv=None) -> int:
     parser.add_argument("--stitched-merged")
     parser.add_argument("--out-dir")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--label-rule", choices=("finest", "parent"))
     parser.add_argument("--mode", choices=("compile", "plan"), default="compile")
     args = parser.parse_args(argv)
     resolve_paths(args)
@@ -716,7 +850,7 @@ def main(argv=None) -> int:
         pools = Pools(world)
         if args.mode == "plan":
             targets = world.targets()
-            print(json.dumps({
+            payload = {
                 "mode": "plan",
                 "profile": world.profile,
                 "seed": world.seed,
@@ -731,7 +865,11 @@ def main(argv=None) -> int:
                 "droppedFloorCandidates": pools.droppedFloorCandidates,
                 "easySampling": "uniform rejection sampling (the cross-cluster pool is too large to enumerate)",
                 "universeDocs": len(world.doc_keys),
-            }, ensure_ascii=False))
+            }
+            if world.label_rule == "parent":
+                payload["labelRule"] = "parent"
+                payload["hardPoolCosineThreshold"] = HARD_NEGATIVE_COSINE
+            print(json.dumps(payload, ensure_ascii=False))
             return 0
         rows, receipt = compile_pairs(world, pools)
         write_outputs(args.out_dir, rows, receipt)

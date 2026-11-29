@@ -43,6 +43,10 @@ const LABEL_CIRCULARITY =
   "Arm A's training labels are tree-derived, and the tree is derived from the corpus the eval also draws from. " +
   'Training-pair labels are only ever a means; the verdict is read entirely off the shared ground-truth eval and ' +
   'heldout sets, which the tree never sees.';
+const LABEL_CIRCULARITY_PARENT =
+  "Arm A's training labels are tree-derived: under the parent label rule the labels come from the parent rung " +
+  'of the theme tree, and the tree is built by the frozen encoder. Training-pair labels are only ever a means; ' +
+  'the verdict is read entirely off the shared ground-truth eval and heldout sets, which the tree never sees.';
 
 function pair(id, a, b, label, overlap, pairType = 'synthetic-pair') {
   return {
@@ -190,6 +194,61 @@ test('graph-aware compilation: targets, identity mix, sibling floor, exclusion, 
     assert.equal(plan.status, 0, plan.stderr);
     assert.equal(JSON.parse(plan.stdout).mode, 'plan');
     assert.ok(!fs.existsSync(path.join(world.dir, 'plan-out')), 'plan mode writes nothing');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('parent label rule: positives from the parent rung, negatives split at the 0.55 cut, no sibling type', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'weft-graphaware-parent-'));
+  try {
+    const world = buildWorld(dir);
+    const out = world.outDir + '-parent';
+    const result = run(world, ['--label-rule', 'parent', '--out-dir', out]);
+    assert.equal(result.status, 0, result.stderr);
+    const rows = readRows(path.join(out, 'train.jsonl'));
+    assert.equal(rows.length, 8);
+    const pos = rows.filter((r) => r.label === 'positive');
+    const hard = rows.filter((r) => r.pairType === 'graphaware-near-topic-negative');
+    const easy = rows.filter((r) => r.pairType === 'graphaware-cross-cluster-negative');
+    // (a) the sibling pool is a finest-rule mechanism and must not survive the parent rule
+    assert.ok(!rows.some((r) => r.pairType === 'graphaware-sibling-negative'), 'no sibling pairs under the parent rule');
+    assert.equal(hard.length, 2);
+    assert.equal(easy.length, 2);
+    // (b) positives share a parent cluster and never a docId, at the parent rung
+    for (const r of pos) {
+      assert.equal(r.pairType, 'graphaware-cocluster-positive');
+      assert.notEqual(r.provenance.parentCluster, null);
+      assert.notEqual(r.provenance.docIds[0], r.provenance.docIds[1]);
+    }
+    // (c) negatives are cross-parent, split at the 0.55 docDocCosine cut
+    for (const r of hard) {
+      assert.equal(r.provenance.parentCluster, null);
+      assert.ok(r.provenance.docDocCosine >= 0.55, `hard negative rides the tail: ${r.provenance.docDocCosine}`);
+    }
+    for (const r of easy) {
+      assert.equal(r.provenance.parentCluster, null);
+      assert.ok(r.provenance.docDocCosine < 0.55, `easy negative stays in the body: ${r.provenance.docDocCosine}`);
+    }
+    // (d) the receipt records the rule, the cut, per-pool counts, cosine stats, no floor drops
+    const receipt = JSON.parse(fs.readFileSync(path.join(out, 'receipt.json'), 'utf8'));
+    assert.equal(receipt.labelRule, 'parent');
+    assert.equal(receipt.negatives.hardPoolCosineThreshold, 0.55);
+    assert.equal(receipt.negatives.hardAchieved, 2);
+    assert.equal(receipt.negatives.easyAchieved, 2);
+    assert.equal(receipt.negatives.easyFillFromHardShortfall, 0);
+    assert.equal(receipt.negatives.droppedFloorCandidates, null);
+    assert.equal(receipt.negatives.hardPoolAvailable, null);
+    assert.equal(typeof receipt.negatives.hardCosineStats.mean, 'number');
+    assert.equal(typeof receipt.negatives.hardCosineStats.p10, 'number');
+    assert.equal(typeof receipt.negatives.hardCosineStats.median, 'number');
+    assert.equal(typeof receipt.negatives.hardCosineStats.p90, 'number');
+    assert.equal(typeof receipt.negatives.easyCosineStats.median, 'number');
+    assert.equal(typeof receipt.positives.pairCosineStats.p90, 'number');
+    assert.equal(receipt.labelCircularity, LABEL_CIRCULARITY_PARENT);
+    assert.equal(receipt.positives.excludedSameDoc, 1);
+    for (const r of rows) assert.equal(r.provenance.themes.length, 2);
+    assert.ok(fs.existsSync(path.join(out, 'train.jsonl.gz')), 'the gz artifact exists');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
