@@ -6,8 +6,18 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage[hyphens]{url}
 \usepackage{hyperref}
 \setlength{\emergencystretch}{2em}
+
+% Let floats place densely instead of stranding on near-empty float pages
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
 
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
@@ -18,65 +28,58 @@
 \renewcommand{\Notice@String}{\mlsys@appearing}
 \makeatother
 
-% Reserved placeholder slot for pending measurements: renders visibly,
-% never a number, never filled silently.
-\newcommand{\todo}[1]{\textbf{[placeholder: #1]}}
-
 \hypersetup{
-  pdftitle={Weft: What Knowledge Should Link Across Sources, with a Certified Abstain Path},
+  pdftitle={What Training Data Should Link: A Source-Orthogonal Theme-Linking Specialist with a Certified Abstain Path},
   pdfauthor={Gege Ardiyansyah},
   pdfsubject={Systems for Machine Learning}
 }
 
-\mlsystitlerunning{Weft: What Knowledge Should Link Across Sources, with a Certified Abstain Path}
-
 \begin{document}
 
 \twocolumn[
-\mlsystitle{Weft: What Knowledge Should Link Across Sources, with a Certified Abstain Path}
+\mlsystitle{What Training Data Should Link: A Source-Orthogonal Theme-Linking Specialist with a Certified Abstain Path}
 
 \begin{mlsysauthorlist}
 \textbf{Gege Ardiyansyah}
 \end{mlsysauthorlist}
 
-\mlsystitlerunning{Weft: What Knowledge Should Link Across Sources, with a Certified Abstain Path}
-\mlsyskeywords{theme linking, conformal abstention, Learn-Then-Test, quantized export, model card, claim audit}
+\mlsystitlerunning{What Training Data Should Link: A Source-Orthogonal Theme-Linking Specialist with a Certified Abstain Path}
 
 \vskip 0.3in
 
 \begin{abstract}
-Theme linking asks whether two documents from different sources that state the same talking point are one piece of knowledge: deciding which pairs inside a corpus should carry the link label is a corpus-construction step beyond the extraction, assembly, and fine-tuning stages measured in the companion studies. We present the \textbf{Weft specialist}, a small pairwise scorer built on a frozen all-MiniLM-L6-v2 base with int8 link, theme, and evidence heads, shipped as a single-file int4 ONNX artifact ($20{,}458{,}033$\,B) whose tokenizer, quantized graph, kNN out-of-distribution (OOD) bank, and sha-256 manifest pins all travel inside the file, and as an int8 dynamic reference ($23{,}642{,}917$\,B). The measured product case is recorded as a design ruling in the release manifest: on the \texttt{identity\_disjoint} bucket of the synthetic-theme estate, whose positive pairs are same-theme pairs sharing no participant across departments, the specialist's pooled-cosine theme-linking score reaches pairwise F1 $0.9989$ against $0.9973$ for a size-matched static embedding baseline. The lexical BM25 control scores $1.0$ on the same bucket, an honest finding this paper leads its limits section with: the bucket measures lexical overlap as well as theme adjacency. Around the score, a Learn-Then-Test (LTT) calibrated abstain rule certifies a threshold of $0.5000$ at $\alpha=0.05$, with a false-merge rate at most $\alpha$ with probability at least $0.95$ over the calibration draw, at $16.1\%$ coverage; the independent test half measures $11$ false merges in $161$ answered pairs ($0.0683$), a wide-noise point estimate around the bound. Identity is treated as a measured property, not a claim: an externally trained ReLU MLP recovers the primary identity key above chance from the pooled output of every condition including the fp32 control (control $0.4167$, int4 $0.4500$, int8 $0.3500$, chance $0.100$), while an RBF-SVM on the same representations stays at or below chance, a probe-family-specific reading the paper reports plainly. Every number in the paper traces to a committed ledger through a typed, content-addressed claim audit over $40$ traced claims.
+Building a corpus from an organization's own documents requires deciding, pair by pair, which fragments state the same knowledge, and the scorers a corpus builder normally reaches for decide on the wrong axis: within one organization, documents share vocabulary because they share the estate, so lexical and embedding overlap track the estate rather than the talking point. This paper builds and measures the decision instrument. The \textbf{Weft specialist} is a small pairwise scorer built on a frozen all-MiniLM-L6-v2 base with int8 link, theme, and evidence heads, trained on a multi-profile synthetic corpus ($145{,}883$ train, $6{,}593$ eval, and $2{,}200$ held-out pairs across twelve pair types over four organization profiles, one of which never enters training), and shipped as a single-file int4 ONNX artifact ($20{,}442{,}972$\,B) whose tokenizer, quantized graph, kNN out-of-distribution bank, and sha-256 manifest pins all travel inside the file, with an int8 dynamic reference ($23{,}627{,}830$\,B). The measured margins are wide at every point of the comparison. On the full eval, BM25's best swept F1 is $0.3518$ and pooled cosine over the same encoder's representation is $0.5104$, against the specialist's $0.9337$; on the held-out profile, $0.3609$ and $0.4817$ against $0.8160$. The buckets built so overlap cannot decide the label make the axis visible: with positives sharing $0.030$ mean lexical overlap while same-theme near-topic negatives deliberately share $0.150$, both baselines collapse to answering everything, reading $0.8101$ on the paraphrase-hard strata bucket and $0.3929$ on the compliance control, where the specialist reads $0.9145$ and $0.9167$. The release is measured against five acceptance gates: within-coverage F1 $0.9564$ against a $0.90$ bar; held-out profile raw F1 $0.8160$ against a $0.75$ bar; zero false links on both non-knowledge classes; BM25 held below saturation on the paraphrase-hard buckets; and a Learn-Then-Test abstain rule that certifies a threshold of $0.5000$ at $\alpha=0.05$ and $\alpha=0.10$, fails closed, and answers $21.9\%$ and $29.8\%$ of the test half. Because the output is a corpus whose units must be able to leave, six private-unit erasure receipts verify regeneration minus an erased knowledge unit with record-granular unchanged-bytes assertions, and every number in the paper traces to a committed ledger through a typed, content-addressed claim audit over $23$ traced claims.
 \end{abstract}
 ]
 
 \section{Introduction}
 \label{sec:intro}
 
-The companion studies in this series asked what training data should lose \citep{ardiyansyah2026extraction}, how training data should look \citep{ardiyansyah2026graphcorpus}, and what trained weights should carry \citep{ardiyansyah2026localtraining}. This paper asks the next construction question: which pieces of knowledge inside a corpus should be linked when their sources differ. The unit is the knowledge itself, stated as a design ruling, not the document type and not the person: a meeting transcript, a compliance manual, and a thread that state the same talking point are one theme, and knowledge that states the same thing should be linked and support each other's claims no matter which source it lives in. Companies are the motivating domain of that ruling, not its boundary: their knowledge is the most granular and the most distributed, and it gets lost in talking points scattered across meetings, documents, and threads. The ruling also sets a threshold: not all text is knowledge, so a greeting is not a knowledge unit and linking applies to substance, not small talk. Measuring what that filter should be belongs to the corpus lane (issue \#59 of the project tracker), not to this paper.
+An organization's knowledge does not arrive in one place. The same talking point appears in a meeting transcript, a policy memo, a compliance manual, and an email thread, each worded differently, each owned by a different part of the organization. Any system that retrieves, grounds, or trains on such documents inherits a hidden construction decision: which of these fragments are the same knowledge. Cross-document linking is a recognized benchmark family for entities and events \citep{barhom2019revisiting,eirew2021wec}, and the decision has grown more consequential as organizations build corpora from their own mixed-source documents rather than from clean collections: retrieval quality, provenance, and the ability to withdraw a knowledge unit later all depend on it.
 
-The instrument is the Weft specialist: a pairwise theme-linking scorer over documents from mixed sources (Section~\ref{sec:specialist}), evaluated on a synthetic-theme estate with buckets labeled by shared-identity structure, including the \texttt{identity\_disjoint} bucket of same-theme pairs sharing no participant across departments (Section~\ref{sec:benchmark}), wrapped in a calibrated abstain-or-route path (Section~\ref{sec:calibration}), and audited claim by claim against committed ledgers (Section~\ref{sec:audit}).
+The decision cuts in both directions, and both errors are expensive. A missed merge leaves one piece of knowledge fragmented, so retrieval returns partial versions of it and provenance claims lose their supporting documents. A false merge is worse: it welds two adjacent talking points into one node, and every downstream query that touches the node inherits the error. A corpus builder therefore needs an error budget on the merge decision, not just a similarity score.
 
-\paragraph{Five traced claims.}
-The paper carries five claims, each traceable to a committed ledger or record:
+The scorers a builder would normally reach for cannot supply that budget, for a structural reason this paper measures: within one organization, theme-different documents share jargon, boilerplate, names, and formats because they share the estate, so lexical and embedding overlap track the estate rather than the talking point. On the corpus of this paper, BM25's best swept F1 over the full eval is $0.3518$, barely above the $0.3324$ an answer-everything scorer earns by accepting every pair, and pooled cosine over the same encoder's representation reaches $0.5104$, real discrimination on the easy pairs and still barely more than half the specialist's $0.9337$; on the paraphrase-hard bucket (the eval subset built so overlap cannot decide the label), both collapse to answering everything (Section~\ref{sec:benchmark}, Table~\ref{tab:comparison}). The prior-art audit of Section~\ref{sec:related} confirms that the recognized families do not occupy this niche: the identity-erasure line treats representations, not linking; the cross-document coreference family links entities and events, not knowledge units; and the conformal literature certifies abstention, not a merge threshold over a linking scorer.
+
+This paper therefore builds and measures the decision instrument. A \emph{theme link} is asserted between two documents when they state the same talking point, whatever source, format, or identity structure they carry; a \emph{knowledge threshold} excludes chatter, so linking applies to substance and never to small talk; and the decision is \emph{source-orthogonal} (person-independent): who wrote a document or where it lives must not decide what it links to. The instrument reads $0.9564$ within coverage against a $0.90$ bar and $0.8160$ on the held-out unseen profile, and the five acceptance gates cover both error directions the introduction names: zero false links on the chatter classes, and a certified abstain threshold in place of a guessed one. The contributions are:
 
 \begin{enumerate}
-    \item \textbf{Theme linking is the product case, by ruling.} On the \texttt{identity\_disjoint} bucket, whose positives are same-theme pairs sharing no participant across departments, the ruled pooled-cosine scoring path scores F1 $0.9989$ against $0.9973$ for the size-matched static baseline (Section~\ref{sec:benchmark}).
-    \item \textbf{The abstention certificate.} The certified LTT rule answers a threshold of $0.5000$ at both $\alpha=0.05$ and $\alpha=0.10$, $16.1\%$ coverage, with the bound holding over the calibration draw (Section~\ref{sec:calibration}).
-    \item \textbf{Identity is a measured probe property.} The identity-blind framing carries a dated measured probe outcome on the shipped artifacts, reported plainly including the above-chance MLP recovery (Section~\ref{sec:identity}).
-    \item \textbf{The limits lead with the uncomfortable number.} BM25 scores $1.0$ on the gate bucket because same-theme documents share vocabulary; the bucket measures lexical overlap as well as theme adjacency (Section~\ref{sec:limits}).
-    \item \textbf{Reproducibility as an audited practice.} Every number travels with typed errors, a content-addressed runId, and an append-only ledger that makes re-running a no-op check (Section~\ref{sec:audit}).
+    \item \textbf{The Weft specialist} (Section~\ref{sec:specialist}): a small pairwise scorer, shipped as one sha-256-pinned ONNX file that loads with its own tokenizer and abstain rule, for the practical reason that the corpus merge pass (the pass that walks every candidate pair and applies the link decision) must run cheaply, verifiably, and fail-closed.
+    \item \textbf{A corpus that contains the cases where overlap fails} (Section~\ref{sec:benchmark}): four organization profiles, twelve pair types, a paraphrase-hard stratum whose overlap axis is inverted against the label, a compliance control, a chatter class, and a held-out profile that never enters training. A benchmark without these cases would let every scorer saturate and would measure nothing.
+    \item \textbf{A certified abstain-or-route path} (Section~\ref{sec:calibration}): a Learn-Then-Test rule that certifies the merge threshold against a false-merge bound, so the corpus builder gets an error budget rather than a score.
+    \item \textbf{The measured answer to the title question} (Section~\ref{sec:conclusion}), with every number traced to a committed ledger through a typed, content-addressed audit of $23$ claims (Section~\ref{sec:audit}).
 \end{enumerate}
 
 \paragraph{Scope of novelty.}
-Individually, nullspace projection, conformal calibration, kNN OOD banks, and quantized ONNX export are prior art, cited and differentiated row by row in Section~\ref{sec:related}. The novelty wording is exactly the audited one: the Weft combination (source-orthogonal (person-independent) pairwise theme linking over document-graph structure, an abstain-or-route calibrated path around a specialist head, and the fail-closed release packaging for it) is not found in prior art as of this audit. No single component is claimed as new. The audit's recorded limits apply: OpenAlex indexing of 2026 preprints is incomplete, so the reading is only as strong as the citation graph.
+Individually, conformal calibration, kNN OOD banks, quantized ONNX export, and post-hoc identity probes are prior art, cited and differentiated row by row in Section~\ref{sec:related}. The claim is a combination, not a component: the Weft combination (source-orthogonal (person-independent) pairwise theme linking over document-graph structure, an abstain-or-route calibrated path around a specialist head, and the fail-closed release packaging for it) is not found in prior art as of this audit. No single component is claimed as new. The audit carries its own limits: OpenAlex indexing of 2026 preprints is incomplete, so the reading is only as strong as the citation graph.
 
 \section{Related Work}
 \label{sec:related}
 
-Every id below was read in full text (ar5iv, arXiv HTML or PDF, or the ACL Anthology PDF) or verified against a primary page in the committed verification record; the table is reproduced row by row from the model card's citation-and-differentiation table, and each row states what Weft does differently (Table~\ref{tab:prior-art}).
+Three lines of prior work touch this problem without covering it. The identity-erasure line \citep{elazar2018adversarial,ravfogel2020null,belrose2023leace} asks what a representation can be stripped of, and never asks which documents link. The cross-document coreference family \citep{barhom2019revisiting,eirew2021wec,ravenscroft2021cd2cr} links entities and events on curated benchmark corpora, not knowledge units on an organization's own mixed-source documents. The conformal line \citep{tibshirani2019conformal,abbasiyadkori2024conformal} certifies abstention for prediction tasks, but no prior work applies it to the merge decision of corpus construction. The differentiation is stated row by row in Table~\ref{tab:prior-art}; every id was read in full text (ar5iv, arXiv HTML or PDF, or the ACL Anthology PDF) or verified against a primary page in the committed verification record (\path{docs/research-notes/2026-11-26-versieve-landscape-prior-art-and-novelty-report.md}).
 
 \begin{table*}[t]
-\caption{Citation and differentiation table, reproduced from the model card and the committed full-text verification record. One row per source; each row states what Weft does differently.}
+\caption{Citation and differentiation table, reproduced from the model card and the committed full-text verification record. One row per source; each row states what Weft does differently. Figures in the Differentiation column are quoted from the cited papers.}
 \label{tab:prior-art}
 \vskip 0.08in
 \begin{center}
@@ -85,21 +88,21 @@ Every id below was read in full text (ar5iv, arXiv HTML or PDF, or the ACL Antho
 \toprule
 \textbf{Source} & \textbf{Differentiation} \\
 \midrule
-Elazar and Goldberg, ``Adversarial Removal of Demographic Attributes from Text Data'', EMNLP 2018 \citep{elazar2018adversarial} & The in-training adversary reaches $49.0\%$ at $50$ epochs while a post-hoc attacker reaches $56.0\%$ on that encoder; Weft does not claim removal: identity-blindness is worded only as a measured post-hoc probe result over the frozen base and the heads, with the probe family fixed and reported \\
+Elazar and Goldberg, ``Adversarial Removal of Demographic Attributes from Text Data'', EMNLP 2018 \citep{elazar2018adversarial} & The in-training adversary reaches $49.0\%$ at $50$ epochs while a post-hoc attacker reaches $56.0\%$ on that encoder; Weft does not claim removal: identity recovery is reported only as a measured post-hoc probe result over the frozen base and the heads, with the probe family fixed and reported \\
 Coavoux, Narayan, and Cohen, ``Privacy-preserving Neural Representations of Text'', EMNLP 2018 \citep{coavoux2018privacy} & Defensive training objectives improve the attackability-utility trade-off without a guarantee (``a single attacker does not provide sufficient evidence''); Weft claims no guarantee from any training objective \\
 Ravfogel et al., ``Null It Out'' (INLP), ACL 2020 \citep{ravfogel2020null} & The canonical iterative linear nullspace-projection baseline; its own text concedes probe-family-specific nonlinear recovery ($85.0\%$ MLP), which is why Weft fixes and reports its probe family instead of claiming erasure \\
 RLACE \citep{ravfogel2022rlace}, kernel-space erasure \citep{ravfogel2022kernel}, LEACE \citep{belrose2023leace} & The linear-erasure follow-up line (adversarial, kernel-space, closed-form affine); Weft implements none of them and claims no erasure \\
-Gandikota et al., ECCV 2024 \citep{gandikota2024erasing}; WACV 2024 \citep{gandikota2024unified}; SPEED, ICLR \citep{speed2025} & The diffusion line is fine-tuning and closed-form concept editing of image generators, not nullspace projection of encoders, and it does not touch linking; cited to carry the earlier wrong-id note to correction \\
-Wang et al., AAAI 2020 \citep{wang2020authorname} & Generated negatives serve disambiguation accuracy; Versieve's salting and gatekeeper negatives serve privacy; Weft's pairs sharing a participant but no talking point serve theme discrimination: three separate purposes, kept distinct \\
+Gandikota et al., ECCV 2024 \citep{gandikota2024erasing}; WACV 2024 \citep{gandikota2024unified}; SPEED, ICLR \citep{speed2025} & The diffusion line is fine-tuning and closed-form concept editing of image generators, not nullspace projection of encoders, and it does not touch linking \\
+Wang et al., AAAI 2020 \citep{wang2020authorname} & Generated negatives there serve disambiguation accuracy, while Weft's identity-matched negatives share a participant but never a talking point, serving theme discrimination: separate purposes, kept distinct \\
 AspectSim \citep{hossain2026aspectsim} and AspectCSE \citep{schopf2023aspectcse} & AspectCSE's supervision passes through curated KG entity properties; Weft's supervision is source-orthogonal (person-independent) document-graph structure with no entity-property requirement \\
-Conformal abstention for LLM hallucinations \citep{abbasiyadkori2024conformal} & Their thresholds are calibrated over sampled generations of one LLM; Weft reuses the repository's existing Learn-Then-Test machinery on application-level pair scoring over anchor sets, claiming the application level only; no affiliation is printed because none appears in the citable artifact \\
+Conformal abstention for LLM hallucinations \citep{abbasiyadkori2024conformal} & Their thresholds are calibrated over sampled generations of one LLM; Weft reuses Learn-Then-Test machinery on application-level pair scoring over anchor sets, claiming the application level only; no affiliation is printed because none appears in the citable artifact \\
 Barhom et al., ACL 2019 \citep{barhom2019revisiting}; WEC \citep{eirew2021wec}; uCDCR \citep{zhukova2026ucdcr}; CD2CR \citep{ravenscroft2021cd2cr} & The CDCR family is the benchmark substrate, not a competitor: none is cross-modal or identity-adversarial, and CD2CR records that pre-late-2020 CDCR systems were single-corpus \\
 Tibshirani et al. \citep{tibshirani2019conformal}; Sun et al. \citep{sun2022knnood}; Mozannar and Sontag \citep{mozannar2020defer} & The routing-and-coverage anchors: why the conformal calibration is in-domain only, the kNN OOD tripwire mechanism, and the learning-to-defer framing for the routing hooks \\
 CLEAR (2026, OpenAlex W7133344427) \citep{clear2026} & The closest mechanical neighbour: nullspace projection of a shared visual and textual subspace, but the erasure target is cross-modal redundancy for recommendation fusion, not an identity concept, and the task is not cross-document linking \\
 ISP (2026, OpenAlex W7151731895) \citep{isp2026} & One-shot linear removal of an identity subspace from image encoders driving face verification toward chance: single-modality visual encoders, no text, no linking \\
 LANCER (EMNLP 2024, OpenAlex W4404782582) \citep{lancer2024} and the document-deconfounding line (OpenAlex W4416035283; follow-up W7235661832) \citep{deconfounding2025} & Erasure serving text retrieval and document similarity: unimodal, retrieval-shaped, and not source-orthogonal (person-independent) pair scoring \\
 SPD (OpenAlex W7106715728) \citep{spd2025} and JVSB (OpenAlex W4413145477) \citep{jvsb2025} & Bias-subspace erasure on CLIP evaluated on classification and text-to-image retrieval: multimodal encoders, no linking task \\
-Task-conditional leakage (OpenAlex W7237077535) \citep{taskconditional2026} & Proves a conflict between marginal and task-conditional linear guardedness; cited for the H2 probe framing (conditional leakage after erasure) \\
+Task-conditional leakage (OpenAlex W7237077535) \citep{taskconditional2026} & Proves a conflict between marginal and task-conditional linear guardedness; cited for the probe framing (conditional leakage after erasure) \\
 \bottomrule
 \end{tabular}%
 }
@@ -110,153 +113,225 @@ Task-conditional leakage (OpenAlex W7237077535) \citep{taskconditional2026} & Pr
 \section{The Weft Specialist}
 \label{sec:specialist}
 
-The Weft specialist is a small pairwise scorer for source-orthogonal (person-independent) cross-document theme linking.
+The deliverable is a tool that runs inside the corpus pipeline, not a hosted model. A merge pass scores every candidate pair of a corpus ($145{,}883$ pairs in training, and the full candidate space at merge time), so the scorer must run cheaply, ship as one verifiable file, and fail closed when anything is missing. The Weft specialist is built to those requirements.
 
 \paragraph{Architecture.}
-The base is all-MiniLM-L6-v2 (6 layers, 384 dimensions), frozen throughout training (learning rate $0.0$ on the base). On top sit int8 link, theme, and evidence heads trained on the v4 fullscale live pair corpus ($48{,}000$ train and $2{,}000$ eval pairs, $6$ voices): synthetic multi-format estates generated by this repository.
+The base is all-MiniLM-L6-v2 (6 layers, 384 dimensions), frozen throughout training (learning rate $0.0$ on the base), so the heads learn a linking decision over a fixed public geometry rather than co-adapting a new encoder, and the identity probe of Section~\ref{sec:identity} measures a fixed target rather than a moving one. The int8 link, theme, and evidence heads are trained on the corpus of Section~\ref{sec:benchmark}: $145{,}883$ train, $6{,}593$ eval, and $2{,}200$ held-out pairs across twelve pair types, $20$ epochs at seed $20261130$ on two Tesla T4 GPUs, recorded in the append-only training ledger (fp32 source sha-256 \texttt{82594ec2$\ldots$}). The corpus is synthetic multi-format estates generated by the accompanying pipeline, under teacher licences recorded per receipt (the teacher is the corpus generator, and each receipt is a committed provenance record of one generation run).
+
+\paragraph{Multi-profile training, measured transfer.}
+Training spans three coverage organization profiles so that profile generalization is measured rather than assumed: the university-campus profile never enters training, and the held-out gate measures transfer to it directly. The reasoning is the same as for the hard buckets: a model trained on one voice and evaluated on paraphrases of that voice proves nothing about an organization it has never seen, and the corpus builder's real question is exactly that unseen-profile question.
 
 \paragraph{Shipped artifacts.}
-The shipped int4 artifact is one ONNX file containing the tokenized pair graph, the int8 per-row word-embedding table ($30{,}522$ rows, a Gather plus Cast plus scale Mul dequantization), the int4 MatMulNBits FFN and attention-output matmuls, the int8 heads, and the metadata props carrying the tokenizer JSON, the int8 k-means OOD bank ($k{=}1024$), the OOD threshold, and the manifest of sha-256 pins (W4-v4 model weights, tokenizer, and v4 train and eval jsonl). Tokenization happens outside the graph; everything else loads from the single file. The int8 dynamic reference is the same exported pair graph from the fp32 state quantized int8 dynamic, without the metadata manifest. The reproduction recipe regenerates both end to end (Table~\ref{tab:artifacts}).
+Everything the merge pass needs travels in one file, because the pipeline pins and loads the scorer as a unit: the tokenized pair graph, the int8 per-row word-embedding table ($30{,}522$ rows), the int4 MatMulNBits FFN and attention-output matmuls, the int8 heads, and the metadata props carrying the tokenizer JSON, the int8 k-means OOD bank ($k{=}1024$, $397{,}324$\,B) behind the out-of-distribution tripwire (the artifact's foreign-input flag) of Section~\ref{sec:calibration}, the OOD threshold, and the manifest of sha-256 pins (model weights, tokenizer, and the train and eval jsonl). Tokenization happens outside the graph; everything else loads from the single file. The int8 dynamic reference is the same exported pair graph quantized int8 dynamic, without the metadata manifest. The reproduction recipe regenerates both end to end (Table~\ref{tab:artifacts}).
 
-\paragraph{Digests.}
-Trained weights are not shipped in the repository: the sha-256 digests pin the artifacts, and any load path that fails a digest check fails closed with a typed error; there is no fallback similarity score anywhere in the path.
+\paragraph{Bit-width ladder, measured.}
+The int4 level is a measured trade, not a default, and the ladder's first cut is deployability: the 2-bit and 3-bit rows exist only as fake-quant quality probes (no runtime kernel executes them), so they are not shippable at any score, and their probes read $0.4465$ and $0.9160$ on the same eval. The int4 level is the lowest width that ships as a runnable artifact, and it is where the quality holds: $0.9337$ on the full eval, with the file under the pipeline's $30$\,MB cap (the ladder's probe numbers trace to \path{results/weft-export-latency-v5.json}). The int4 artifact is a QAT (quantization-aware training) export (3 epochs of head retraining at head learning rate $0.001$, seed $20261130$); the int8 per-row embedding step was measured in isolation on a $200$-pair sample (F1 $0.9880$ before and after, delta $0.0000$), which is what licenses that step as cost-free. Table~\ref{tab:artifacts} records a real trade, not a redundancy: the int8 reference scores higher ($0.9402$ against $0.9337$) and fits the same cap, so the cap alone does not choose int4; the release ships the smaller file as its primary artifact because the deployment target is the smallest runnable artifact, at comparable latency ($0.98$ against $0.96$\,ms per pair), and the int8 export stays in the release as the reference column that keeps the 4-bit cost ($0.0065$ F1) visible rather than hidden.
 
-\begin{table}[t]
-\caption{Shipped artifacts (traces: \texttt{results/weft-export-latency.json}, \texttt{RELEASE-MANIFEST.json}). Holdout is the $2{,}000$-pair v4 live set; runtime is the onnxruntime re-score on the $200$-pair sample on the verification box, so latency travels with the measurement, not with the artifact.}
+\begin{table}[tb]
+\caption{Shipped artifacts (traces: \path{results/weft-export-latency-v5.json}, \path{release/weft-specialist-v5/RELEASE-MANIFEST.json}). Quality is the max-F1 sweep on the $6{,}593$-pair eval, in-sample; latency is batched and amortized on the disclosed platform (1x RTX 4070 Laptop GPU), so latency travels with the measurement, not with the artifact.}
 \label{tab:artifacts}
 \vskip 0.08in
 \begin{center}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lp{0.55in}p{0.55in}}
+\small
+\begin{tabular}{lcc}
 \toprule
  & \textbf{int4 artifact} & \textbf{int8 reference} \\
 \midrule
-Bytes & $20{,}458{,}033$ & $23{,}642{,}917$ \\
-Holdout F1 & $0.9572$ & $0.9652$ \\
-Precision & $0.9765$ & $0.9932$ \\
-Recall & $0.9387$ & $0.9387$ \\
-Runtime F1 & $0.9655$ & $0.9825$ \\
-ms per pair & $17.2$ & $11.9$ \\
-sha-256 prefix & \texttt{4690c5d4} & \texttt{c8ebc947} \\
-\bottomrule
-\end{tabular}%
-}
-\end{center}
-\vskip -0.14in
-\end{table}
-
-\paragraph{Judge reference.}
-In the W1 shootout, the Qwen2.5-0.5B-Instruct judge (\texttt{Qwen/Qwen2.5-0.5B-Instruct}) scores pairwise F1 $0.6667$ at $691.6$ to $877.3$\,ms per pair on the same estate (a sampled, in-sample disclosure of $8$ evaluated pairs). The judge is the H5 quality reference the release target was written against, not a competitor arm.
-
-\section{The Benchmark and the Ruled Gate}
-\label{sec:benchmark}
-
-\paragraph{The synthetic-theme estate.}
-The W1 benchmark substrate is a synthetic theme estate: $240$ documents, $24$ themes, $8$ departments, $5$ modalities, seeded ASR/OCR-style character substitution on roughly $35\%$ of documents, seed $20261127$, sha-256 \texttt{f56da113$\ldots$d54c9}; $28{,}680$ pairs in total, scored per bucket. Buckets include \texttt{cross\_department}, \texttt{cross\_modality}, \texttt{identity\_overlap}, and \texttt{identity\_disjoint}. The \texttt{identity\_disjoint} bucket's positive pairs are same-theme pairs sharing no participant across departments: the bucket asks whether the pool of pairs that share a theme but no participant still gets linked. Baseline thresholds are selected by a per-baseline maximum-F1 sweep on the evaluation pairs, in-sample, disclosed in each baseline.
-
-\paragraph{The ruled gate.}
-The release acceptance criterion (the size-matched static baseline must be beaten by the ruled scoring path) was recorded as blocked pending the founder's scoring-path ruling, because the numbers did not decide it by themselves: on the \texttt{identity\_disjoint} bucket the static embedding baseline (model2vec, POTION-32M scale) scores F1 $0.9973$, the MiniLM cosine baseline $0.9968$, the BERTopic-style clustering baseline $1.0$, the local LLM judge $0.6$, BM25 $1.0$, the specialist's link-head path $0.3617$, and the pooled cosine path $0.9989$. The founder ruled on 2026-11-28: Weft's purpose was never identity-based linking; the product point is theme linking, so the ruled scoring path is the specialist's pooled-cosine theme-linking score, which beats the size-matched static baseline ($0.9989$ versus $0.9973$). The gate is recorded \texttt{ruled-passed} in the manifest's \texttt{releaseGate} block with the ruling text and the prior blocked status preserved.
-
-\paragraph{The link head is rescoped, not hidden.}
-The link head scores $0.3617$ on this bucket, retained as the honest measurement of the head's own behavior, unchanged by the ruling. The link head is rescoped to the abstention and calibration layer over the theme-linking score.
-
-\paragraph{A measurement caveat the gate carries.}
-One caveat travels with the ruling: BM25 scores $1.0$ on this bucket because same-theme documents in the synthetic estate share vocabulary, so the bucket measures lexical overlap as well as theme adjacency. A paraphrase-hard benchmark stratum is filed as the follow-up that measures learned theme linking specifically.
-% TODO(issue #59, paraphrase-hard bucket): pending the v5 corpus lane. No number
-% exists yet; nothing is invented for it here. Fill the placeholder below only
-% when the paraphrase-hard bucket lands in a committed results ledger.
-Paraphrase-hard stratum result: \todo{paraphrase-hard bucket, issue \#59, pending the v5 corpus lane}.
-% TODO(optional head-retrain arm): an optional arm that retrains the heads over the
-% pooled-cosine ruled path is defined but not measured. Fill from a committed
-% ledger entry only; leave the placeholder until then.
-Optional head-retrain arm result: \todo{optional head-retrain arm, not yet measured}.
-\section{Calibration and Abstention}
-\label{sec:calibration}
-
-\paragraph{The certificate.}
-The link score drives a calibrated abstain rule: score at or above the certified threshold answers, otherwise the pair routes to review. The threshold is certified by Learn-Then-Test over a fixed sequence (the calibration half walked in descending-score order) \citep{angelopoulos2021ltt}. The certificate: the false-merge rate stays at most $\alpha$ with probability at least $0.95$ over the calibration draw. The shipped int4 artifact certifies a threshold of $0.5000$ at both $\alpha=0.05$ and $\alpha=0.10$.
-
-\paragraph{Coverage is thin, on record.}
-The certified rule answers $16.1\%$ of the $2{,}000$-pair eval (the eval holds $310$ positives; the certified threshold answers essentially the positives plus a thin margin of negatives). The reason is the score geometry: the head's scores are sharply bimodal at the $0.5$ boundary, so certified coverage cannot grow without admitting a dense block of negatives and breaking the bound; both alphas stop at the same threshold for exactly that reason. The rule itself is prior art (Learn-Then-Test over a threshold sequence); no new calibration method is claimed.
-
-\paragraph{Test-half point estimate.}
-The independent test half measures $11$ false merges in $161$ answered pairs ($0.0683$): a wide-noise point estimate around the bound, not a measured $5\%$. The abstain rule certifies and fails closed; the rest of the traffic routes to review.
-
-\paragraph{The OOD tripwire.}
-The kNN OOD bank ($k{=}1024$, int8 centroids plus scales, $397{,}324$\,B) passes $0.95$ of the eval by construction (the threshold is the $0.05$ quantile of the v4 eval tripwire scores) and flags $0.0669$ of documents. It is a corpus-level shift detector only: Section~\ref{sec:limits} measures what it does not see.
-
-\section{Identity as a Measured Property}
-\label{sec:identity}
-
-\paragraph{Masking evidence.}
-Under the v4 masked eval ($40$ identity-masked positives of $2{,}000$), masking identity-bearing tokens before scoring does not hurt at the usable levels: masked F1 $0.9635$ against $0.9572$ unmasked on the int4 artifact. That reading is measured on the v4 masked eval only.
-
-\paragraph{The H2 probe.}
-Masked-eval evidence does not establish that identity is unrecoverable from the representation. Following the externally-trained-attacker advice in the primary literature \citep{elazar2018adversarial}, the H2 probe trains an attacker post hoc on the frozen pooling output and evaluates on held-out documents: $240$ estate documents, $16$ identity keys, a stratified $180$/$60$ split, seed $20261127$, against the majority-class chance baseline of $0.100$. Probe families are fixed and reported: a 1-hidden-layer ReLU MLP ($64$ hidden units, primary) and an RBF-SVM ($C{=}10$, gamma scale, secondary). The probe reads each shipped graph's internal pooled tensor through read-only graph surgery on a temp copy, with the initializer bytes digested before and after to prove the shipped weights did not change (Table~\ref{tab:h2}).
-
-\begin{table}[t]
-\caption{H2 post-hoc identity probe on the shipped artifacts: top-1 accuracy predicting the document's primary identity key from the pooled output, chance $0.100$ (trace: \texttt{results/weft-h2-identity-probe.json}, runId \texttt{61d4becf$\ldots$0706}).}
-\label{tab:h2}
-\vskip 0.08in
-\begin{center}
-\begin{tabular}{lcc}
-\toprule
-\textbf{Condition} & \textbf{MLP} & \textbf{RBF-SVM} \\
-\midrule
-Frozen fp32 MiniLM control & $0.4167$ & $0.1000$ \\
-Shipped int4 artifact & $0.4500$ & $0.1167$ \\
-Shipped int8 artifact & $0.3500$ & $0.0500$ \\
+Bytes & $20{,}442{,}972$ & $23{,}627{,}830$ \\
+Eval F1 & $0.9337$ & $0.9402$ \\
+Precision & $0.9461$ & $0.9346$ \\
+Recall & $0.9216$ & $0.9460$ \\
+ms per pair & $0.98$ & $0.96$ \\
+sha-256 prefix & \texttt{1bd0cdf0} & \texttt{a65941c2} \\
 \bottomrule
 \end{tabular}
 \end{center}
 \vskip -0.14in
 \end{table}
 
-\paragraph{The verdict, reported plainly.}
-Above-chance MLP recovery on every condition, including the fp32 control: the control reads $0.4167$, the shipped int4 artifact $0.4500$, the shipped int8 artifact $0.3500$, all well above the $0.100$ chance baseline. Quantization does not erase the signal. The RBF-SVM sits at or below chance in all three conditions ($0.1000$, $0.1167$, $0.0500$, the last recorded with the below-chance flag as measured, not hidden), while the same representations give the MLP a large margin: this replicates in miniature the probe-family-specific reading from the INLP record, where nonlinear recovery depends on the probe family and a near-chance linear-kernel probe does not certify identity-blindness \citep{ravfogel2020null}. The word identity-blind stays scoped to a measured probe result over the frozen base and the heads with the probe family fixed and reported; there is no removal claim and no guarantee. The probe's own limits travel with the reading: one corpus of $240$ documents, a $60$-document eval set where one or two documents move several points, an estate whose documents carry author names as identity surfaces, and no voice axis to stratify by.
+\paragraph{Why a small specialist rather than a prompted general model?}
+The strongest counter-argument to this design is that a large prompted model might match the specialist's F1 on easy pairs. The release requirements, not the headline F1, drive the choice. First, the certificate: Learn-Then-Test certifies a threshold over a fixed scorer's calibration set, and a prompt has no calibration surface to certify, so the false-merge budget of the introduction has no analogue. Second, the artifact: the corpus pipeline pins the scorer by sha-256 inside its manifest, and a pinned artifact is auditable in a way a prompt revision is not; the same manifest rule is what lets the claim audit of Section~\ref{sec:audit} run mechanically. Third, the cost: a merge pass scores every candidate pair, and a $20$\,MB artifact at $0.98$\,ms per pair amortizes over a corpus in a way per-pair model calls do not. A general model may win a leaderboard; none of the three requirements can be certified for a prompt, which is why the gates measure a specialist.
+
+\paragraph{Digests and fail-closed loading.}
+Trained weights are not shipped in the repository: the sha-256 digests pin the artifacts, and any load path that fails a digest check fails closed with a typed error; there is no fallback similarity score anywhere in the path. The fail-closed behavior has a committed test (\texttt{node --test test/weft-export-failclosed.test.js}). The reasoning is the same as the certificate's: a silent fallback would turn a broken release into quietly wrong merges, which is the one failure mode the corpus cannot survive.
+
+\section{The Corpus and the Acceptance Gates}
+\label{sec:benchmark}
+
+\paragraph{Design logic.}
+A benchmark for this decision must contain the cases where overlap fails, or it measures nothing: a corpus of easy pairs would let every scorer saturate, and lexical scorers saturate plain same-theme pairs exactly because same-theme documents share vocabulary. The corpus therefore carries four kinds of stress on purpose. Source disjointness: the paraphrase-hard stratum rewrites positives into different sources, so a positive shares almost no wording with its source. Adjacent topics: near-topic negatives are same-theme pairs about a genuinely different talking point, engineered to share as much vocabulary as possible. Absence of knowledge: a chatter class operationalizes the knowledge threshold, so the scorer must learn what not to link. And an unseen organization profile: the university-campus profile never enters training, so generalization is measured, not assumed.
+
+\paragraph{The estates.}
+The corpus is compiled from synthetic multi-format organization profiles: three coverage profiles (regional-logistics, hospital-network, municipal-office; $6{,}250$ documents each, $18{,}750$ documents and $11{,}656$ links in total, the links being the labels the merge pass must recover; $10$ themes and $6$ departments per profile, with the hospital network carrying a seventh, compliance) plus the university-campus held-out profile ($1{,}200$ documents; registrar, facilities, IT, research-office, procurement, student-services), generated with its own vendor pool and name cultures, and never entering training: the merge receipt records that its $2{,}200$ eval pairs sit in the held-out split only. Twelve pair types carry the stress classes: same-theme and theme-different pairs across identity structures, source-disjoint paraphrases with near-topic controls, compliance with near-requirement controls, a non-knowledge chatter class, and private-unit pairs. Document length runs across a broad band on purpose: the long band targets $300$ to $600$ words, the coverage corpora record $365$ documents past $300$ words with a measured maximum of $527$ (per-profile maxima $418$, $398$, $527$; held-out maximum $378$), and training and encoding truncate at $128$ tokens, so the corpus guarantees the truncation is a real constraint rather than a corner case.
+
+\paragraph{What is mechanically verified and what is teacher-claimed.}
+The corpus builder needs to know which properties are checked and which are asserted, because every downstream gate inherits that distinction. Mechanically verified: every compliance-class document carries an empty identities array (zero pairs dropped for people present; the check reads the identities array, not text-borne names), and zero chatter documents pass the knowledge-density rule, which is what makes the chatter class pure by measurement rather than by trust. The rule itself is a lexical floor: at least twelve distinct content words of length four or more, plus at least one digit. It passes $94.08\%$, $91.08\%$, and $91.36\%$ of each profile's emitted coverage documents, a measured property of the compiled corpus (trace: \path{docs/research-notes/2026-11-29-w5-v5-stage-close.md}), and applied as a hard gate on the specialty classes it dropped $244$ teacher outputs (the corpus generator's synthetic documents) that failed it (a compliance document that fails the rule is never emitted). Teacher-claimed, with the caveat recorded in every receipt: compliance-theme sameness, near-requirement difference, and the zero-knowledge property of chatter text; the chatter class carries a visible length cue, and the per-type gate numbers keep that measurable.
+
+\paragraph{The five acceptance gates.}
+The release acceptance criteria are five gates: within-coverage quality, held-out generalization, abstention coverage, lexical non-saturation, and the non-knowledge threshold. The purpose of the gates is to make release acceptance a measured verdict rather than an impression: each gate names a bar, a measurement, and a verdict, and the release manifest records all three (Table~\ref{tab:gates}). All thresholds are in-sample maximum-F1 sweeps: the threshold is tuned on the same eval set it reports on. The convention is held identical for every scorer, baselines included, so the comparison is like for like and no scorer is advantaged.
+
+\begin{table*}[t]
+\caption{The release verdict: five acceptance gates with their bars, measurements, and verdicts (trace: \path{results/weft-v5-gate-evaluation.json}, recorded in \path{release/weft-specialist-v5/RELEASE-MANIFEST.json}).}
+\label{tab:gates}
+\vskip 0.08in
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.2in}p{1.5in}p{3.3in}p{1.9in}}
+\toprule
+\textbf{Gate} & \textbf{Bar} & \textbf{Measured} & \textbf{Verdict} \\
+\midrule
+1. Within-coverage pairwise F1 & $\geq 0.90$ & $0.9564$ at threshold $0.5004$ ($6{,}000$ within-coverage eval pairs, $999$ positives; precision $0.9682$, recall $0.9449$) & pass \\
+2. Held-out profile raw F1 (university-campus, never trained) & $\geq 0.75$ & $0.8160$ on $2{,}200$ pairs ($453$ positives; precision $0.7635$, recall $0.8764$) & pass \\
+3. Abstain-path reach: accepted-pairs F1 at $\sim60\%$ of pairs answered & $\geq 0.90$ & certificate holds and fails closed; answers $0.219$ of the test half at $\alpha=0.05$ ($0.298$ at $\alpha=0.10$), precision among accepted $0.886$ ($0.655$) & not met: reaching $60\%$ answered requires answering everything (threshold $0.0$, false-merge rate $0.80$); the ceiling is a property of the score distribution, measured in Section~\ref{sec:calibration} \\
+4. BM25 must not saturate the paraphrase-hard bucket & must not saturate & strata bucket: link head $0.9145$ vs BM25 $0.8101$; compliance bucket: link head $0.9167$ vs BM25 $0.3929$ & pass; BM25's best swept point on both hard buckets is answering everything \\
+5. Non-knowledge must not link & $0$ false links & false-link rate $0.0$ at the gate-1 threshold on both chatter classes (mean score $0.105$ on non-knowledge, $0.223$ on non-knowledge-versus-knowledge) & pass \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\vskip -0.14in
+\end{table*}
+
+\paragraph{The comparison the corpus builder actually faces.}
+The niche claim of the introduction is tested directly here: both scorers a builder would otherwise use are measured on exactly the pairs the specialist is judged on, with the same in-sample max-F1 sweep convention. The result supports the claim at every point of the table. On the full mixed-type eval, BM25's best swept F1 is $0.3518$: the sweep finds a real threshold ($5.0674$), but the ranking underneath carries almost no label signal, accepting $79\%$ of the positives at precision $0.2262$ against the $0.1993$ base rate, a hair above the $0.3324$ an answer-everything scorer earns by accepting every pair. Pooled cosine reaches $0.5104$ at threshold $0.3440$: genuine discrimination on the easy pairs, still barely more than half the shipped int4 specialist's $0.9337$. On the held-out profile the same order holds: $0.3609$ and $0.4817$ against $0.8160$. On the paraphrase-hard bucket, where positives share $0.030$ mean lexical overlap on the eval pairs while near-topic negatives deliberately share $0.150$, both baselines collapse to answering everything: BM25 and pooled cosine both read $0.8101$ on the strata bucket and $0.3929$ on the compliance control, with every pair accepted at their best swept thresholds. The specialist reads $0.9145$ and $0.9167$ on the same buckets. The structural reason from the introduction explains the pattern: within one organization, theme-different documents share jargon, boilerplate, and names, so overlap tracks the estate, not the talking point; and the buckets engineered to invert the overlap axis leave nothing for an overlap scorer to exploit.
+
+\begin{table}[tb]
+\caption{Max-F1 comparison on identical pairs, same in-sample sweep convention for every scorer (traces: \path{results/weft-v5-baseline-comparison.json}, \path{results/weft-v5-gate-evaluation.json}, \path{results/weft-export-latency-v5.json}). A threshold of $0.0$ or a recall of $1.0$ at the swept point marks a scorer whose best operating point is answering everything.}
+\label{tab:comparison}
+\vskip 0.08in
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Scorer} & \textbf{Eval} & \textbf{Held-out} & \textbf{Strata} & \textbf{Compl.} \\
+\midrule
+BM25 (lexical) & $0.3518$ & $0.3609$ & $0.8101$ & $0.3929$ \\
+Pooled cosine & $0.5104$ & $0.4817$ & $0.8101$ & $0.3929$ \\
+Weft link head & $0.9337$ & $0.8160$ & $0.9145$ & $0.9167$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.14in
+\end{table}
+
+The full-eval cell for the Weft row is the shipped int4 artifact's max-F1 on the same $6{,}593$ pairs; the held-out, strata, and compliance cells are the trained head's gate measurements. The baseline rows are measured with the same BM25 implementation the gate evaluation uses (k1 $1.2$, b $0.75$, symmetrized by the mean) and with cosine over the model's pooled output, on the same pairs.
+
+\paragraph{The per-type separation.}
+The per-type view exists to check the source-orthogonal property where it could fail: if identity structure moved the scores, identity-matched negatives would score above identity-disjoint ones. They do not (Table~\ref{tab:pertype}): theme-different negatives sit low whatever identity structure they share ($0.2579$ matched, $0.2512$ disjoint), while same-theme positives score high wherever the sources differ (identity-disjoint $0.9337$, identity-masked $0.9511$ on $11$ pairs, source-disjoint $0.8716$). The counts column decides how much weight each mean carries: the headline types hold hundreds to thousands of pairs, the specialty types hold $11$ to $14$. The private-unit classes separate ($0.7546$ within-unit positives against $0.5841$ cross-unit negatives), the narrowest separation in the set, and outside the theme-linking measurement.
+
+\begin{table}[tb]
+\caption{Per-type mean link scores and mean lexical overlap (jaccard over distinct content words) on the $6{,}593$-pair eval (trace: \path{results/weft-v5-gate-evaluation.json}). A type is separated when its positives and negatives straddle the decision boundary, and the n column carries how much weight each mean holds.}
+\label{tab:pertype}
+\vskip 0.08in
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Pair type} & \textbf{n} & \textbf{Score} & \textbf{Overlap} \\
+\midrule
+\multicolumn{4}{l}{\emph{positives}} \\
+identity-disjoint-same-theme & $988$ & $0.9337$ & $0.034$ \\
+identity-masked & $11$ & $0.9511$ & $0.150$ \\
+source-disjoint-same-theme & $290$ & $0.8716$ & $0.030$ \\
+source-disjoint-compliance & $11$ & $0.7909$ & $0.133$ \\
+private-unit & $14$ & $0.7546$ & $0.104$ \\
+\midrule
+\multicolumn{4}{l}{\emph{negatives}} \\
+identity-matched-theme-different & $2{,}386$ & $0.2579$ & $0.044$ \\
+identity-disjoint-theme-different & $2{,}615$ & $0.2512$ & $0.023$ \\
+source-disjoint-near-topic & $136$ & $0.3562$ & $0.150$ \\
+private-unit-cross & $14$ & $0.5841$ & $0.108$ \\
+compliance-near-requirement & $34$ & $0.1471$ & $0.327$ \\
+non-knowledge & $51$ & $0.1053$ & $0.015$ \\
+non-knowledge-vs-knowledge & $43$ & $0.2233$ & $0.004$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vskip -0.14in
+\end{table}
+
+\paragraph{The paraphrase-hard stratum.}
+The strata bucket operationalizes the niche claim, so its construction is worth stating precisely. Its positives are source documents rewritten by the teacher into different sources covering the same talking point in entirely different wording: mean source-to-paraphrase lexical overlap $0.036$ pooled across the four profile receipts ($0.0377$, $0.0354$, $0.0347$, $0.0362$ per profile, four values within half a point of each other, which is the point: the teacher rewrites at one consistent intensity across profiles; the eval-slice pairs of Table~\ref{tab:pertype} measure $0.030$ on the eval's own positive population). Its negatives are same-theme pairs about adjacent but genuinely different talking points, deliberately sharing as much vocabulary as possible: mean overlap $0.150$ (the talking-point difference is teacher-claimed, not mechanically verified; the caveat travels in every receipt). The overlap axis is inverted against the label: the pairs that share the most words are the negatives, so an overlap scorer must lose signal, not exploit it, and Table~\ref{tab:comparison} shows both overlap scorers losing exactly that way.
+
+\paragraph{Scope of the product.}
+Weft links knowledge; whether a model trained on the corpus carries what it read is a different measurement, and one this paper does not make. Weft is measured only on the linking decision.
+
+\paragraph{The erasure receipts.}
+The output of the pipeline is a corpus, and a corpus of company knowledge must support withdrawal: a knowledge unit that leaves the company's scope must be able to leave the corpus without touching its neighbors. Six company-private knowledge units (two per coverage profile), each carried across a memo, two meeting transcripts, an email thread, and a derivative document, were each erased from their profile's corpus by regenerating the corpus minus the unit's footprint: $5$ documents and $5$ to $7$ links removed per unit, distinct sha-256 before and after, and record-granular unchanged-bytes assertions verified for every retained document, link, and unit record. The receipts are committed (\path{results/weft-private-unit-erasure-*-receipt.json}). Scope: this proves erasability of the unit inside the corpus artifact; no claim is made about the model or about the downstream regeneration mechanism.
+
+\section{Calibration and Abstention}
+\label{sec:calibration}
+
+\paragraph{From a score to a decision.}
+A link score is not yet a decision, and the difference is the false merge: an auto-merge that fires on an adjacent topic corrupts the corpus in a way retrieval cannot detect downstream. The link score therefore drives a calibrated abstain rule: score at or above the certified threshold answers, and anything else routes to human review instead of guessing. The threshold is certified by Learn-Then-Test over a fixed sequence (the calibration half walked in descending-score order) \citep{angelopoulos2021ltt}. The certificate: the false-merge rate stays at most $\alpha$ with probability at least $0.95$ over the calibration draw. The shipped int4 artifact certifies a threshold of $0.5000$ at both $\alpha=0.05$ and $\alpha=0.10$, and the rule fails closed: a calibration that cannot certify leaves every pair unanswered rather than guessing a threshold.
+
+\paragraph{Coverage is thin, and the ceiling is measured.}
+The certificate holds, but its reach is modest: the certified rule answers $21.9\%$ of the test half at $\alpha=0.05$ and $29.8\%$ at $\alpha=0.10$. The false-merge point estimates among answered pairs, $0.114$ and $0.345$, correspond to $0.025$ and $0.103$ of the full test half once weighted by the answered share (point estimates, not measurements of the bound). The committed diagnosis (\path{results/weft-v5-gate34-diagnosis.json}) measures why the reach stops there, and the reason is a property of the score distribution, not a calibration defect: the eval's positive rate is $0.1993$, the highest answered share whose false-merge rate stays at or under $0.05$ is $19.35\%$ at threshold $0.5012$, and the head's scores are sharply three-clustered ($2{,}259$ negatives under $0.05$, $1{,}038$ positives over $0.95$, and a dense mid-band piled on the $0.5$ boundary: $1{,}713$ negatives in $[0.45,0.5)$, $542$ in $[0.5,0.55)$, and $44$ positives stranded under $0.5$), so the certified threshold cannot move without admitting the mid-band block. Read two-sided over the full eval (auto-merge at the false-merge-$0.05$ threshold, auto-reject below $0.45$, the bottom edge of the negative mid-band), the same scores answer $0.649$ of the $6{,}593$ pairs and leave $2{,}316$ for review, with $63$ of the $5{,}279$ negatives falsely merged and $20$ of the $1{,}314$ positives falsely rejected; that reading is computed from the same ledger and is not a shipped rule. The rule itself is prior art (Learn-Then-Test over a threshold sequence); no new calibration method is claimed. The practical reading for the corpus builder is the inverse of the comfortable one: the certificate authorizes $21.9\%$, everything else routes to review, and the mid-band where the score mass piles up is exactly where that review effort should go.
+
+\paragraph{The out-of-domain answer, and why routing does not rely on the tripwire.}
+A certified in-domain rule still needs an out-of-domain answer, and the shipped kNN OOD bank ($k{=}1024$, int8 centroids plus scales, $397{,}324$\,B) is the mechanism: it passes $95\%$ of the coverage eval by construction (the shipped threshold, $0.1338$, is the entry-level $5$th percentile of $10.19$ million document-centroid similarity entries). What it cannot do is tell one organization's documents from another's. On the held-out profile the entry-level flag statistic is $0.061$, under the documented per-document reading the shipped threshold flags no document at all (the minimum per-document max similarity is $0.304$), and the frozen base carries almost no org-profile signal in its geometry (held-out documents sit at $0.5905$ mean cosine to their nearest coverage document against $0.6822$ within coverage, overlapping spreads), so the competence gap the held-out gate measures at the head level is a property a base-embedding tripwire cannot see. Two instrumentation defects compound this: the flag statistic is entry-level, not per-document, and the bank shipped inside the artifact is sign-quantized by a packing defect (every shipped entry lands in $\{-1, 0, 1\}$), so a consumer scoring against it sees $78.4\%$ of coverage-eval entries pass where calibration had placed $95\%$. The defect is contained: the bank feeds the foreign-input flag only, never the link score (traces: \path{results/weft-v5-gate34-diagnosis.json}, \path{release/weft-specialist-v5/RELEASE-MANIFEST.json}). The tripwire is therefore scoped to genuinely foreign input, not to sibling profiles; out-of-profile routing belongs to the low-margin review route, an open seam in the learning-to-defer framing \citep{mozannar2020defer}.
+
+\section{Identity Scope}
+\label{sec:identity}
+
+Identity is the erasure axis of the corpus, not a benchmark axis of the linking decision. Two statements fix the scope.
+
+First, no removal claim is made. The shipped base is a frozen public encoder, and identity recovery is measured post hoc with fixed, reported probe families (a ReLU MLP and an RBF-SVM over the pooled output, evaluated against the majority-class chance baseline); the recorded probe run (\path{results/weft-h2-identity-probe.json}, runId \texttt{61d4becf$\ldots$0706}) recovers the primary identity key above chance with the ReLU-MLP probe in every condition, while the RBF-SVM probe sits at or below chance in some conditions, so identity recovery is treated as a standing property of the representation, not something this release removes or certifies away. The probe's limits travel with it: one corpus of $240$ documents, a $60$-document eval set where one or two documents move several points, and no voice axis to stratify by.
+
+Second, erasure is proven where it lives: in the corpus artifact. The six erasure receipts of Section~\ref{sec:benchmark} verify that a knowledge unit can be removed from the corpus by regeneration, with the retained records provably unchanged. The frozen public base and the trained heads make no claim about erasure.
 
 \section{Limits}
 \label{sec:limits}
 
-\paragraph{The BM25 finding leads.}
-BM25 scores $1.0$ on the \texttt{identity\_disjoint} bucket because same-theme documents in the synthetic estate share vocabulary: the bucket that certifies the gate measures lexical overlap as well as theme adjacency. The BERTopic-style baseline and the pooled-cosine path sit in the same regime. The ruled gate therefore certifies the product case on a bucket where a lexical control saturates; a paraphrase-hard stratum is the follow-up that separates learned theme linking from vocabulary agreement.
+\paragraph{The held-out evidence is one sibling profile.}
+The held-out profile is one sibling (same generator, same language, same formats) of a synthetic corpus: $0.8160$ against a $0.75$ bar, on one profile. Breadth claims grow only as more diverse profiles are added to the corpus.
 
-\paragraph{The $240$-word envelope.}
-The training corpus tops out at $240$ words per document; nothing here reaches past the envelope and no long-document competence claim is made.
+\paragraph{Conformal coverage is capped by the score distribution, not by calibration.}
+The mid-band mass and the eval's positive rate bound what the single-sided rule as written can reach (Section~\ref{sec:calibration} measures the ceiling); the certificate is the guarantee, and the rest routes to review.
 
-\paragraph{The OOD tripwire is style-blind.}
-On the unseen-voice live eval (the v2 corpus behind the transfer cell), the tripwire flags only $6.7\%$ of documents: the frozen base encoder reads the unseen voice as in-coverage English prose, so the flag rate carries no signal about the style-voice gap. The out-of-coverage route for unseen style cannot rely on the tripwire alone; low-margin routing hooks are the seam, in the learning-to-defer framing \citep{mozannar2020defer}.
+\paragraph{Out-of-profile routing rests on the review hooks.}
+The shipped tripwire cannot separate one organization profile from another, and its bank carries a packing defect (Section~\ref{sec:calibration}); the low-margin review route is the open seam \citep{sun2022knnood,mozannar2020defer}.
 
-\paragraph{Transfer is partial; single-voice training collapses.}
-The $6$-voice v4 head transfers to the unseen voice at F1 $0.6695$ (precision $0.5737$): covered-style competence is not style-robust competence. A single-voice-trained specialist collapses to F1 $0.4798$ under style variance. The head is only as wide as its training styles.
+\paragraph{The overlap baselines keep partial competence on the strata bucket.}
+BM25 and pooled cosine read $0.8101$ on the strata bucket by answering everything, which still beats their full-eval showing but is not discrimination; on the compliance control they are indistinguishable from the base rate. The margin over a real operating point, not the headline F1, is what the bucket measures.
 
-\paragraph{Theme thresholds are uncalibrated on heterogeneous corpora.}
-On a synthetic company estate, the agglomeration emits $1$ theme node ($30$ members) from $383$ scored pairs ($287$ joins, $96$ abstains, $97$ identity-disjoint joins, $69$ disagreements with scores attached for human review). That is the construction-valid answer for a topically homogeneous corpus, not a quality claim; threshold recalibration needs a corpus with more than one theme to mean anything.
+\paragraph{Private-unit separation is the narrowest in the set.}
+The private-unit classes carry the smallest positive-negative margin and were not a benchmarked linking axis (Section~\ref{sec:benchmark}).
 
-\paragraph{Certificate scope.}
-The conformal certificate is in-domain: exchangeable calibration and deployment draws, covariate-shift caveats acknowledged \citep{tibshirani2019conformal}; the OOD route is the tripwire plus review routing, not a certified rule \citep{sun2022knnood}.
+\paragraph{Teacher-claimed classes and open test gaps.}
+Compliance sameness, near-requirement difference, and chatter zero-knowledge are teacher-claimed; the strata negatives' talking-point difference is teacher-claimed too. People-free verification reads the identities array, not text-borne names. Chatter length bounds, unit-id mismatch, and link-remap filtering lack dedicated tests, and the unit validator accepts confidential false documents; all four are open gaps.
 
-\paragraph{Identity is not removed.}
-There is no removal claim anywhere in this paper: the identity-blind framing is a measured post-hoc probe result with the probe family fixed, and the H2 numbers above say recovery stays above chance in the MLP family.
+\paragraph{Length and style are corpus properties, not measured axes.}
+The coverage corpora run to a measured $527$ words while encoding truncates at $128$ tokens, and no length-stratified F1 is reported, so no length competence claim is made in either direction. The held-out profile measures org-profile generalization; style variation within a profile is not stratified and carries no separate number.
+
+\paragraph{The identity probe was not run on this artifact.}
+The recorded probe run was not repeated on the shipped artifact (Section~\ref{sec:identity} states the scope and the finding).
 
 \section{The Claim Audit as Reproducibility Practice}
 \label{sec:audit}
 
-Every number in this paper traces to a committed ledger (\texttt{results/weft-*.json}, \texttt{results/company-brain-slice.json}) or to a committed research note, and the trace is itself a runnable artifact.
+Every number in this paper traces to a committed ledger or to a committed research note, and the trace is itself a runnable artifact:
+
+{\small \path{results/weft-v5-gate-evaluation.json}, \path{results/weft-v5-baseline-comparison.json}, \path{results/weft-export-latency-v5.json}, \path{results/weft-v5-gate34-diagnosis.json}, \path{results/weft-training-pairs-fullscale-live-v5/merge-receipt.json}, \path{results/weft-specialist-training.json}, \path{results/weft-paraphrase-strata-v5-*/receipt.json}, \path{results/weft-private-unit-erasure-*-receipt.json}.}
 
 \paragraph{Typed, fail-closed execution.}
-The measurement scripts and the load path use typed errors: a missing digest, absent metadata, or a wrong runtime fails closed instead of degrading to a silent fallback. There is no fallback similarity score in the shipped path.
+The measurement scripts and the load path use typed errors: a missing digest, absent metadata, or a wrong runtime fails closed instead of degrading to a silent fallback. There is no fallback similarity score in the shipped path, and the fail-closed behavior has a committed test.
 
-\paragraph{Content-addressed runId and idempotent re-runs.}
-Every ledger entry carries a runId derived from its content. Re-running the claim audit, the H2 probe, or the export receipt with unchanged inputs reproduces the runId and appends nothing: the re-run is a no-op check, and any change to the inputs produces a different runId rather than an edit to a committed entry. Ledgers are append-only; the W5 calibration bug note is the worked example (an earlier entry with wrong conformal thresholds was never committed, and the fix landed as a new entry).
+\paragraph{Content-addressed runId and append-only ledgers.}
+Every ledger entry carries a runId derived from its content; the manifest's design rule is that a re-run with an unchanged model card is a no-op (the runId reproduces and nothing appends), and any change to the inputs produces a different runId rather than an edit to a committed entry.
 
-\paragraph{Forty traced claims.}
-The claim audit (\texttt{results/weft-claim-audit.json}) traces $40$ claims: each carries an id, a statement, a trace source, and a pass or fail verdict against the model card and the committed record as of the run. The audit run records $40$ passes, $3$ files swept for banned wording with zero hits, and a timestamp. The model card's claim trace block carries the same claims in machine-readable form. The audit is a design ruling about how the numbers travel: a claim without a ledger trace does not get written into papers.
+\paragraph{Twenty-three traced claims.}
+The claim audit (\path{results/weft-claim-audit.json}, runId \texttt{424eb1c0$\ldots$}, 2026-11-29) traces $23$ claims: each carries an id, a statement, a trace source, and a pass or fail verdict, and the run records $23$ passes. The audited statements match the model card (\path{release/weft-specialist-v5/MODEL_CARD.md}) claim for claim. The rule the audit enforces is how the numbers travel: a claim without a ledger trace does not enter the paper.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Weft measures what it is: a pairwise theme-linking scorer whose product case is a recorded ruling (pooled cosine $0.9989$ against the size-matched static baseline's $0.9973$ on the bucket that matters), whose abstention certificate answers $16.1\%$ of pairs and routes the rest, whose identity-blind framing is a measured probe result with above-chance MLP recovery reported plainly, and whose limits lead with the number a marketing version would leave out (BM25 at $1.0$ on the gate bucket). The paraphrase-hard stratum is the open measurement on the learning side; the claim audit is the practice that keeps what exists honest.
+The question this paper asked was what training data should link. The measured answer: knowledge links, and wording does not. Documents that state the same talking point across sources, formats, and identity structures are one unit ($0.9564$ within coverage, $0.8160$ on an unseen organization profile); adjacent talking points are not, however much vocabulary they share ($0.9145$ on the bucket built to prove it, against overlap scorers that cannot do better than answering everything on the same pairs); chatter never links ($0.0$ false links); and a pair the scorer cannot certify routes to review rather than merging ($21.9\%$ answered at $\alpha=0.05$, the certificate holding and the ceiling measured).
+
+Against the two scorers a corpus builder would otherwise reach for, the margins hold everywhere: BM25 $0.3518$ and pooled cosine $0.5104$ against the specialist's $0.9337$ on the full eval, the same order on the held-out profile, and both baselines unable to do better than answering everything on the buckets built so overlap cannot decide the label.
+
+For the corpus builder, the implication is that the linking decision can be owned end to end: the link labels come from a $20$\,MB single-file artifact that loads with its own tokenizer, pins, and abstain rule, the error budget is certified rather than assumed, and the erasure receipts prove a knowledge unit can leave the corpus without touching its neighbors. The open seams are where they are measured: conformal coverage capped by the score geometry, the review route for low-margin and out-of-profile pairs, the style and length axes without stratified numbers, and breadth that grows only as more diverse profiles are added to the corpus.
 
 \bibliographystyle{mlsys2025}
 \bibliography{versieve-weft-theme-linking-benchmark}

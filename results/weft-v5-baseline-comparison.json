@@ -1,0 +1,123 @@
+{
+  "kind": "weft-v5-baseline-comparison",
+  "schemaVersion": 1,
+  "appendOnly": true,
+  "note": "BM25 and pooled cosine on the v5 eval and held-out pairs; in-sample max-F1 sweeps, disclosed; the specialist-head numbers for the same buckets live in results/weft-v5-gate-evaluation.json",
+  "sources": {
+    "evalJsonl": "results\\weft-training-pairs-fullscale-live-v5\\eval.jsonl",
+    "heldoutJsonl": "results\\weft-training-pairs-fullscale-live-v5\\heldout-eval.jsonl",
+    "modelDir": "models\\weft-specialist"
+  },
+  "baselines": {
+    "bm25": {
+      "modelId": "in-repo BM25 (k1=1.2, b=0.75), W1 harness tokenize, symmetrized by the mean",
+      "eval": {
+        "overall": {
+          "f1": 0.35178601659048586,
+          "precision": 0.22621380361419552,
+          "recall": 0.7907153729071538,
+          "threshold": 5.067409802328296,
+          "pairs": 6593,
+          "positives": 1314
+        },
+        "strataParaphrase": {
+          "f1": 0.8100558659217877,
+          "precision": 0.6807511737089202,
+          "recall": 1.0,
+          "threshold": 0.0,
+          "pairs": 426,
+          "positives": 290
+        },
+        "complianceControl": {
+          "f1": 0.39285714285714285,
+          "precision": 0.24444444444444444,
+          "recall": 1.0,
+          "threshold": 55.908173467116214,
+          "pairs": 45,
+          "positives": 11
+        }
+      },
+      "heldout": {
+        "overall": {
+          "f1": 0.3609022556390977,
+          "precision": 0.23846699787083037,
+          "recall": 0.7417218543046358,
+          "threshold": 5.45274146655389,
+          "pairs": 2200,
+          "positives": 453
+        },
+        "strataParaphrase": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "threshold": 0.0,
+          "pairs": 200,
+          "positives": 100
+        },
+        "complianceControl": {
+          "f1": null,
+          "precision": null,
+          "recall": null,
+          "threshold": null,
+          "pairs": 0,
+          "positives": 0
+        }
+      }
+    },
+    "pooledCosine": {
+      "modelId": "cosine over the trained model's pooled output (frozen all-MiniLM-L6-v2 base, 128-token encode)",
+      "eval": {
+        "overall": {
+          "f1": 0.5103611604499704,
+          "precision": 0.4176356589147287,
+          "recall": 0.6560121765601218,
+          "threshold": 0.34402182698249817,
+          "pairs": 6593,
+          "positives": 1314
+        },
+        "strataParaphrase": {
+          "f1": 0.8100558659217877,
+          "precision": 0.6807511737089202,
+          "recall": 1.0,
+          "threshold": 0.10653633624315262,
+          "pairs": 426,
+          "positives": 290
+        },
+        "complianceControl": {
+          "f1": 0.39285714285714285,
+          "precision": 0.24444444444444444,
+          "recall": 1.0,
+          "threshold": 0.6184094548225403,
+          "pairs": 45,
+          "positives": 11
+        }
+      },
+      "heldout": {
+        "overall": {
+          "f1": 0.4816924328722539,
+          "precision": 0.38144329896907214,
+          "recall": 0.6534216335540839,
+          "threshold": 0.3220806121826172,
+          "pairs": 2200,
+          "positives": 453
+        },
+        "strataParaphrase": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "threshold": 0.09816684573888779,
+          "pairs": 200,
+          "positives": 100
+        },
+        "complianceControl": {
+          "f1": null,
+          "precision": null,
+          "recall": null,
+          "threshold": null,
+          "pairs": 0,
+          "positives": 0
+        }
+      }
+    }
+  }
+}
