@@ -1,0 +1,29 @@
+{
+  "kind": "weft-graphaware-pairs-merged-receipt-v1",
+  "profiles": [
+    "regional-logistics",
+    "hospital-network",
+    "municipal-office"
+  ],
+  "mergeOrder": [
+    "regional-logistics",
+    "hospital-network",
+    "municipal-office"
+  ],
+  "perProfilePairCounts": {
+    "regional-logistics": 48000,
+    "hospital-network": 48000,
+    "municipal-office": 48000
+  },
+  "totalPairs": 144000,
+  "stitchedTotal": 145883,
+  "totalDeltaPct": 0.012908,
+  "trainSha256": "f5d5b0370abcd77f92e20f4cb7dbafb1de7c57eff25fe6b99a1d7953a4bf8b74",
+  "labelCircularity": "Arm A's training labels are tree-derived, and the tree is derived from the corpus the eval also draws from. Training-pair labels are only ever a means; the verdict is read entirely off the shared ground-truth eval and heldout sets, which the tree never sees.",
+  "linkageDisclosure": "operative linkage is average (cli-override): the spec single-document rule would select complete, but complete linkage bounds every within-parent pair distance by the parent cut, so every sibling pair sits at or above the parent merge threshold and the similarity floor drops all of them (measured hardPoolAvailable 0 on all three profiles); average linkage bounds only the mean, leaving the below-floor sibling pool the arm tests; W6 guard passes on the average trees (235 / 226 / 272 finest clusters against 10 known themes per profile); both linkages stats are recorded in every tree receipt",
+  "floorDropSignal": "the similarity floor drops about 98 percent of sibling candidates per profile, far above the spec 20 percent signal threshold; per the spec this is reported as a tree-quality signal, not patched by moving the floor; the delivered hard-negative dose is 3546 / 1819 / 3444 sibling pairs per profile",
+  "notes": [
+    "merged file order is deterministic: the three profiles concatenated in the listed order; the trainer reshuffles per epoch with a seeded permutation",
+    "per-profile receipts and tree receipts are the authoritative record; this file only accounts the merge"
+  ]
+}

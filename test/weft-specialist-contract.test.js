@@ -122,7 +122,7 @@ test('W3 4: committed artifact schema — seeds, digests, licences, hyperparamet
 
   const entry = artifact.entries[artifact.entries.length - 1];
   assert.ok(isDigest(entry.runId));
-  assert.equal(entry.ticket, 'W4-v4', 'the newest entry is the W4-v4 style-varied frozen-base run');
+  assert.equal(entry.ticket, 'W5-v5', 'the newest entry is the W5-v5 frozen-base retrain');
   assert.equal(entry.status, 'ran');
   assert.ok(entry.createdAt && !Number.isNaN(Date.parse(entry.createdAt)));
 

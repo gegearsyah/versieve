@@ -51,6 +51,7 @@ secrets/
 
 # scratch corpora kept on disk for follow-up audits, never committed
 results/*.tmp.json
+results/*.embeddings.tmp.npz
 results/tmp-kaggle/
 
 # trained weights live on disk for local analysis; digests are recorded in results/

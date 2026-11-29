@@ -1,0 +1,52 @@
+{
+  "kind": "weft-graphaware-pairs-receipt-v1",
+  "profile": "hospital-network",
+  "seed": 20261130,
+  "targets": {
+    "total": 48000,
+    "positives": 9737,
+    "negatives": 38263,
+    "positiveRate": 0.202854,
+    "identityOverlapSharePositive": 0.006378,
+    "identityOverlapShareNegative": 0.501062
+  },
+  "achieved": {
+    "total": 48000,
+    "positives": 9737,
+    "negatives": 38263,
+    "positiveRate": 0.202854,
+    "identityOverlapSharePositive": 0.006367,
+    "identityOverlapShareNegative": 0.501058
+  },
+  "negatives": {
+    "easyTarget": 19131,
+    "hardTarget": 19132,
+    "easyAchieved": 36444,
+    "hardAchieved": 1819,
+    "easyFillFromHardShortfall": 17313,
+    "hardShortfallStrata": {
+      "1": 9049,
+      "0": 8264
+    },
+    "hardPoolAvailable": 1819,
+    "droppedFloorCandidates": 875980
+  },
+  "positives": {
+    "positivePoolCount": 2279221,
+    "excludedSameDoc": 1685,
+    "eligibleClusters": 110,
+    "clustersSpanned": 110,
+    "spannedPct": 1.0,
+    "spanMechanism": "force-include pass: each eligible finest cluster contributes one seeded random positive whenever the per-stratum quota arithmetic allows; clusters whose only candidates land in an exhausted stratum stay uncovered and the residual shortfall is disclosed",
+    "strataShortfall": {}
+  },
+  "pairTypeCounts": {
+    "graphaware-cocluster-positive": 9737,
+    "graphaware-cross-cluster-negative": 36444,
+    "graphaware-sibling-negative": 1819
+  },
+  "maskedIdentityStitched": 60,
+  "maskedIdentityNote": "the stitched reference carries 60 identity-masked-positive rows; masked identities have no Arm A analog, so none are fabricated and the count is disclosed",
+  "labelCircularity": "Arm A's training labels are tree-derived, and the tree is derived from the corpus the eval also draws from. Training-pair labels are only ever a means; the verdict is read entirely off the shared ground-truth eval and heldout sets, which the tree never sees.",
+  "comparisonNote": "Scale matched to the stitched arm within the receipt's disclosed deltas; the stitched set's specialty pairs (about 1,883 rows across strata, compliance, non-knowledge, private-unit classes) are stitched-compiler products and are not mirrored in Arm A; disclosed."
+}
