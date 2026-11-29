@@ -74,6 +74,9 @@ log(f"HEAD: {subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, t
 from huggingface_hub import snapshot_download  # noqa: E402
 
 snapshot_download(BASE_MODEL)
+# The trainer's built-in evaluation runs the W1 harness static baseline,
+# which fails closed without a local snapshot of its own model.
+snapshot_download("minishlab/potion-base-32M")
 log("base snapshot ready")
 
 # 4. Decompress both train sets and pre-flight both under the trainer's load_pairs.
