@@ -786,6 +786,320 @@
         "bannedHits": []
       },
       "createdAt": "2026-11-29T05:15:06.830Z"
+    },
+    {
+      "runId": "f0fd8b19dd0336d7e903493b7ddb496d09c0d7cd0f6081af93686659b540767b",
+      "ticket": "W7",
+      "kind": "weft-claim-audit",
+      "card": "release/weft-specialist-v1/MODEL_CARD.md",
+      "claims": [
+        {
+          "id": "gate1-within-coverage",
+          "statement": "Within-coverage pairwise F1 0.9564 at operating threshold 0.5004 (in-sample max-F1 sweep, disclosed)",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate-evaluation.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "gate2-heldout",
+          "statement": "Held-out profile raw F1 0.8160 on the university-campus set that never entered training",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate-evaluation.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "gate5-strata",
+          "statement": "On the paraphrase-hard strata bucket the link head scores F1 0.9145 against BM25 0.8101",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate-evaluation.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "gate5-compliance",
+          "statement": "On the compliance control bucket the link head scores F1 0.9167 against BM25 0.3929",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate-evaluation.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "gate6-non-knowledge",
+          "statement": "False-link rate 0.0 at the gate 1 threshold on both non-knowledge classes, with mean negative scores 0.105 and 0.223",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate-evaluation.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "merged-set",
+          "statement": "The merged v5 set is 145,883 train / 6,593 eval / 2,200 heldout pairs across the twelve pair types",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-training-pairs-fullscale-live-v5/merge-receipt.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "training-run",
+          "statement": "The retrain ran for 20 epochs at seed 20261130 with the base frozen, recorded in the append-only training ledger",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-specialist-training.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "int4-quality",
+          "statement": "The int4 artifact evaluates at F1 0.9337 on the 6,593-pair v5 eval",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency-v5.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "int8-quality",
+          "statement": "The int8 dynamic reference evaluates at F1 0.9402 on the same eval",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency-v5.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "int2-int3",
+          "statement": "The 2-bit and 3-bit fake-quant rows score F1 0.4465 and 0.9160, quality-only, no runtime kernel executes them",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency-v5.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "int4-size",
+          "statement": "The int4 artifact is 20,442,972 bytes, within the size cap",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency-v5.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "conformal-alpha05",
+          "statement": "The Learn-Then-Test rule certifies threshold 0.5000 at alpha 0.05 with test-half coverage 0.219 and 0.114 false merges among answered pairs",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency-v5.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "ood-tripwire",
+          "statement": "The tripwire statistic the export reports (the fraction of document-centroid similarity entries below the calibrated threshold, bank k 1024) is 0.061 on the university-campus heldout against 0.05 on the coverage eval by construction",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency-v5.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "ood-doc-level",
+          "statement": "Under the per-document reading (max similarity per document) the shipped OOD threshold flags 0.0 of heldout documents",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate34-diagnosis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "ood-shipped-bank",
+          "statement": "Scored against the bank shipped in the artifact, 0.216 of coverage-eval similarity entries fall below the shipped threshold, where the calibration had placed 0.05; the diagnosis note attributes the gap to a sign-quantization packing defect",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate34-diagnosis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "base-space-1nn",
+          "statement": "In the frozen base's embedding space, heldout documents sit at 0.5905 mean cosine to their nearest coverage document against 0.6822 for coverage documents to each other",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate34-diagnosis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "gate3-coverage-ceiling",
+          "statement": "The v5 eval positive rate is 0.1993, and the highest auto-merge coverage with false-merge rate at or under 0.05 is 0.1935 (threshold 0.5012)",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate34-diagnosis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "gate3-two-sided",
+          "statement": "Read two-sided (auto-merge at the false-merge-0.05 threshold, auto-reject below 0.45), the same scores answer 0.649 of pairs with 63 false merges and 20 false rejects, a computed reading, not a shipped rule",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-v5-gate34-diagnosis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "latency-local-gpu",
+          "statement": "On the RTX 4070 Laptop GPU the int4 path runs 0.47 ms per doc encode and 0.98 ms per pair forward, batched amortized",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency-v5.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "artifact-sha256-int4",
+          "statement": "The int4 artifact sha256 is 1bd0cdf03d9c6939c65b589541aed20480ed49e295666ec65b4bd932dade6349",
+          "trace": {
+            "kind": "measured",
+            "source": "models/weft-specialist-quantized-v5/weft-int4.onnx",
+            "digest": "1bd0cdf03d9c6939c65b589541aed20480ed49e295666ec65b4bd932dade6349"
+          }
+        },
+        {
+          "id": "artifact-sha256-int8",
+          "statement": "The int8 reference sha256 is a65941c2e8736982ba367b2f3c5ac1deb4befd0602c95baae5335fa3d20eb9d7",
+          "trace": {
+            "kind": "measured",
+            "source": "models/weft-specialist-quantized-v5/weft-int8-reference.onnx",
+            "digest": "a65941c2e8736982ba367b2f3c5ac1deb4befd0602c95baae5335fa3d20eb9d7"
+          }
+        },
+        {
+          "id": "fp32-source-sha",
+          "statement": "The fp32 source state for the export is the v5 specialist, model.pt sha256 82594ec2b4cec3b4079d948340e8837c9a723c0a809e48c110390c12bb1f1d1f",
+          "trace": {
+            "kind": "measured",
+            "source": "models/weft-specialist/model.pt",
+            "digest": "82594ec2b4cec3b4079d948340e8837c9a723c0a809e48c110390c12bb1f1d1f"
+          }
+        },
+        {
+          "id": "erasure-receipts",
+          "statement": "Six private-unit erasure receipts (two per profile) verify corpus regeneration minus each unit with record-granular unchanged-bytes assertions; the property is artifact-level, with no model claim",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-private-unit-erasure-regional-logistics-1-receipt.json",
+            "digest": null
+          }
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "gate1-within-coverage",
+          "verdict": "pass"
+        },
+        {
+          "id": "gate2-heldout",
+          "verdict": "pass"
+        },
+        {
+          "id": "gate5-strata",
+          "verdict": "pass"
+        },
+        {
+          "id": "gate5-compliance",
+          "verdict": "pass"
+        },
+        {
+          "id": "gate6-non-knowledge",
+          "verdict": "pass"
+        },
+        {
+          "id": "merged-set",
+          "verdict": "pass"
+        },
+        {
+          "id": "training-run",
+          "verdict": "pass"
+        },
+        {
+          "id": "int4-quality",
+          "verdict": "pass"
+        },
+        {
+          "id": "int8-quality",
+          "verdict": "pass"
+        },
+        {
+          "id": "int2-int3",
+          "verdict": "pass"
+        },
+        {
+          "id": "int4-size",
+          "verdict": "pass"
+        },
+        {
+          "id": "conformal-alpha05",
+          "verdict": "pass"
+        },
+        {
+          "id": "ood-tripwire",
+          "verdict": "pass"
+        },
+        {
+          "id": "ood-doc-level",
+          "verdict": "pass"
+        },
+        {
+          "id": "ood-shipped-bank",
+          "verdict": "pass"
+        },
+        {
+          "id": "base-space-1nn",
+          "verdict": "pass"
+        },
+        {
+          "id": "gate3-coverage-ceiling",
+          "verdict": "pass"
+        },
+        {
+          "id": "gate3-two-sided",
+          "verdict": "pass"
+        },
+        {
+          "id": "latency-local-gpu",
+          "verdict": "pass"
+        },
+        {
+          "id": "artifact-sha256-int4",
+          "verdict": "pass"
+        },
+        {
+          "id": "artifact-sha256-int8",
+          "verdict": "pass"
+        },
+        {
+          "id": "fp32-source-sha",
+          "verdict": "pass"
+        },
+        {
+          "id": "erasure-receipts",
+          "verdict": "pass"
+        }
+      ],
+      "sweep": {
+        "filesScanned": 5,
+        "bannedHits": []
+      },
+      "createdAt": "2026-11-29T05:32:09.993Z"
     }
   ]
 }

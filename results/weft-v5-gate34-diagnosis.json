@@ -1,0 +1,419 @@
+{
+  "kind": "weft-v5-gate34-diagnosis",
+  "instrument": "fp32 v5 specialist (conformal geometry) and the frozen base raw mean-pooled embeddings against the bank shipped in the int4 artifact (tripwire); mechanically computed",
+  "seed": 20261130,
+  "gate3": {
+    "evalPairs": 6593,
+    "evalPositives": 1314,
+    "evalPositiveRate": 0.1993022903079023,
+    "scoreHistogram": {
+      "edges": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6000000000000001,
+        0.65,
+        0.7000000000000001,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.9500000000000001,
+        1.0
+      ],
+      "all": [
+        2265,
+        125,
+        79,
+        77,
+        79,
+        61,
+        76,
+        91,
+        148,
+        1737,
+        649,
+        19,
+        12,
+        9,
+        20,
+        18,
+        17,
+        20,
+        33,
+        1058
+      ],
+      "positives": [
+        6,
+        0,
+        1,
+        1,
+        1,
+        1,
+        3,
+        4,
+        3,
+        24,
+        107,
+        15,
+        10,
+        8,
+        18,
+        14,
+        13,
+        16,
+        31,
+        1038
+      ],
+      "negatives": [
+        2259,
+        125,
+        78,
+        76,
+        78,
+        60,
+        73,
+        87,
+        145,
+        1713,
+        542,
+        4,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        2,
+        20
+      ]
+    },
+    "massIn045to05": {
+      "positives": 24,
+      "negatives": 1713
+    },
+    "maxCoverageAtFmrLe05OnFullEval": {
+      "threshold": 0.5012000203132629,
+      "coverage": 0.1935386015470954,
+      "falseMergeRate": 0.0493730407523511
+    },
+    "thresholdReaching60PctCoverage": {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "falseMergeRate": 0.8006977096920976
+    },
+    "perTypeBoundaryComposition": {
+      "compliance-near-requirement-negative": {
+        "pairs": 34,
+        "positives": 0,
+        "in45to50": 4,
+        "in50to55": 2,
+        "answeredAt05": 2,
+        "falseMergesAt05": 2
+      },
+      "identity-disjoint-same-theme-positive": {
+        "pairs": 988,
+        "positives": 988,
+        "in45to50": 15,
+        "in50to55": 62,
+        "answeredAt05": 958,
+        "falseMergesAt05": 0
+      },
+      "identity-disjoint-theme-different-negative": {
+        "pairs": 2615,
+        "positives": 0,
+        "in45to50": 875,
+        "in50to55": 260,
+        "answeredAt05": 268,
+        "falseMergesAt05": 268
+      },
+      "identity-masked-positive": {
+        "pairs": 11,
+        "positives": 11,
+        "in45to50": 0,
+        "in50to55": 0,
+        "answeredAt05": 11,
+        "falseMergesAt05": 0
+      },
+      "identity-matched-theme-different-negative": {
+        "pairs": 2386,
+        "positives": 0,
+        "in45to50": 794,
+        "in50to55": 243,
+        "answeredAt05": 251,
+        "falseMergesAt05": 251
+      },
+      "non-knowledge-negative": {
+        "pairs": 51,
+        "positives": 0,
+        "in45to50": 6,
+        "in50to55": 4,
+        "answeredAt05": 4,
+        "falseMergesAt05": 4
+      },
+      "non-knowledge-vs-knowledge-negative": {
+        "pairs": 43,
+        "positives": 0,
+        "in45to50": 11,
+        "in50to55": 6,
+        "answeredAt05": 6,
+        "falseMergesAt05": 6
+      },
+      "private-unit-cross-negative": {
+        "pairs": 14,
+        "positives": 0,
+        "in45to50": 1,
+        "in50to55": 10,
+        "answeredAt05": 13,
+        "falseMergesAt05": 13
+      },
+      "private-unit-positive": {
+        "pairs": 14,
+        "positives": 14,
+        "in45to50": 0,
+        "in50to55": 3,
+        "answeredAt05": 12,
+        "falseMergesAt05": 0
+      },
+      "source-disjoint-compliance-positive": {
+        "pairs": 11,
+        "positives": 11,
+        "in45to50": 0,
+        "in50to55": 2,
+        "answeredAt05": 11,
+        "falseMergesAt05": 0
+      },
+      "source-disjoint-near-topic-negative": {
+        "pairs": 136,
+        "positives": 0,
+        "in45to50": 22,
+        "in50to55": 17,
+        "answeredAt05": 41,
+        "falseMergesAt05": 41
+      },
+      "source-disjoint-same-theme-positive": {
+        "pairs": 290,
+        "positives": 290,
+        "in45to50": 9,
+        "in50to55": 40,
+        "answeredAt05": 278,
+        "falseMergesAt05": 0
+      }
+    },
+    "conformalReproduction": [
+      {
+        "alpha": 0.05,
+        "certified": true,
+        "threshold": 0.5000000596046448,
+        "coverage": 0.22020018198362148,
+        "falseMergeRate": 0.10330578512396695,
+        "perTypeTestHalf": {
+          "compliance-near-requirement-negative": {
+            "answered": 1,
+            "falseMerges": 1,
+            "testPairs": 14
+          },
+          "identity-disjoint-same-theme-positive": {
+            "answered": 499,
+            "falseMerges": 0,
+            "testPairs": 514
+          },
+          "identity-disjoint-theme-different-negative": {
+            "answered": 24,
+            "falseMerges": 24,
+            "testPairs": 1292
+          },
+          "identity-masked-positive": {
+            "answered": 6,
+            "falseMerges": 0,
+            "testPairs": 6
+          },
+          "identity-matched-theme-different-negative": {
+            "answered": 25,
+            "falseMerges": 25,
+            "testPairs": 1186
+          },
+          "non-knowledge-negative": {
+            "answered": 0,
+            "falseMerges": 0,
+            "testPairs": 29
+          },
+          "non-knowledge-vs-knowledge-negative": {
+            "answered": 0,
+            "falseMerges": 0,
+            "testPairs": 24
+          },
+          "private-unit-cross-negative": {
+            "answered": 5,
+            "falseMerges": 5,
+            "testPairs": 5
+          },
+          "private-unit-positive": {
+            "answered": 7,
+            "falseMerges": 0,
+            "testPairs": 8
+          },
+          "source-disjoint-compliance-positive": {
+            "answered": 6,
+            "falseMerges": 0,
+            "testPairs": 6
+          },
+          "source-disjoint-near-topic-negative": {
+            "answered": 20,
+            "falseMerges": 20,
+            "testPairs": 70
+          },
+          "source-disjoint-same-theme-positive": {
+            "answered": 133,
+            "falseMerges": 0,
+            "testPairs": 143
+          }
+        }
+      },
+      {
+        "alpha": 0.1,
+        "certified": true,
+        "threshold": 0.4999999701976776,
+        "coverage": 0.29208371246587805,
+        "falseMergeRate": 0.3177570093457944,
+        "perTypeTestHalf": {
+          "compliance-near-requirement-negative": {
+            "answered": 1,
+            "falseMerges": 1,
+            "testPairs": 14
+          },
+          "identity-disjoint-same-theme-positive": {
+            "answered": 502,
+            "falseMerges": 0,
+            "testPairs": 514
+          },
+          "identity-disjoint-theme-different-negative": {
+            "answered": 144,
+            "falseMerges": 144,
+            "testPairs": 1292
+          },
+          "identity-masked-positive": {
+            "answered": 6,
+            "falseMerges": 0,
+            "testPairs": 6
+          },
+          "identity-matched-theme-different-negative": {
+            "answered": 130,
+            "falseMerges": 130,
+            "testPairs": 1186
+          },
+          "non-knowledge-negative": {
+            "answered": 3,
+            "falseMerges": 3,
+            "testPairs": 29
+          },
+          "non-knowledge-vs-knowledge-negative": {
+            "answered": 3,
+            "falseMerges": 3,
+            "testPairs": 24
+          },
+          "private-unit-cross-negative": {
+            "answered": 5,
+            "falseMerges": 5,
+            "testPairs": 5
+          },
+          "private-unit-positive": {
+            "answered": 7,
+            "falseMerges": 0,
+            "testPairs": 8
+          },
+          "source-disjoint-compliance-positive": {
+            "answered": 6,
+            "falseMerges": 0,
+            "testPairs": 6
+          },
+          "source-disjoint-near-topic-negative": {
+            "answered": 20,
+            "falseMerges": 20,
+            "testPairs": 70
+          },
+          "source-disjoint-same-theme-positive": {
+            "answered": 136,
+            "falseMerges": 0,
+            "testPairs": 143
+          }
+        }
+      }
+    ],
+    "autoMergeCeilingNote": "the rule answers above-threshold pairs only, so coverage is bounded by the eval positive rate plus whatever negatives the bound tolerates",
+    "twoSidedRule": {
+      "note": "the same scores read two-sided: auto-merge at the FMR<=0.05 threshold, auto-reject below 0.45, abstain in between; coverage and error rates recomputed from the same score vector, no retraining",
+      "autoMergeThreshold": 0.5012000203132629,
+      "autoRejectThreshold": 0.45,
+      "answered": 0.6487183376308205,
+      "autoMerged": 1276,
+      "falseMerges": 63,
+      "autoRejected": 3001,
+      "falseRejects": 20,
+      "abstained": 2316
+    }
+  },
+  "gate4": {
+    "bank": {
+      "k": 1024,
+      "dim": 384,
+      "threshold": 0.13381706178188324
+    },
+    "evalTripwire": {
+      "docs": 9950,
+      "mean": 0.580081582069397,
+      "p5": 0.45537668466567993,
+      "median": 0.576856255531311,
+      "min": 0.31067296862602234,
+      "max": 0.8687074184417725
+    },
+    "heldoutTripwire": {
+      "docs": 1517,
+      "mean": 0.5270989537239075,
+      "p5": 0.40691307187080383,
+      "median": 0.5211322903633118,
+      "min": 0.30431896448135376,
+      "max": 0.8187001943588257
+    },
+    "flagRateEvalAtShippedThreshold": 0.0,
+    "flagRateHeldoutAtShippedThreshold": 0.0,
+    "thresholdFlaggingHalfHeldout": 0.5211322903633118,
+    "evalPassRateAtThatThreshold": 0.7495477386934674,
+    "semantics": {
+      "note": "the shipped threshold is the 5th percentile of ALL doc-centroid similarity entries (the export script ravels the matrix), not a per-document statistic; the docstring's per-doc reading and the shipped threshold disagree",
+      "evalEntries": {
+        "count": 10188800,
+        "p5": 0.06225288286805153,
+        "flagRateAtShipped": 0.21590844849246232
+      },
+      "heldoutEntries": {
+        "count": 1553408,
+        "p5": 0.05794718861579895,
+        "flagRateAtShipped": 0.2415868850939354
+      },
+      "docLevel": {
+        "note": "per-document max similarity to the bank; the shipped threshold 0.1338-style value flags nothing under this reading (every English doc's nearest centroid is far closer than that)",
+        "evalFlagRateAtShipped": 0.0,
+        "heldoutFlagRateAtShipped": 0.0,
+        "evalP5DocMax": 0.45537668466567993,
+        "heldoutP5DocMax": 0.40691307187080383
+      }
+    },
+    "oneNNToCoverageDocs": {
+      "heldoutMean": 0.5905024409294128,
+      "heldoutP5": 0.4430200159549713,
+      "coverageMean": 0.6821790933609009,
+      "coverageP5": 0.5247610807418823,
+      "note": "cosine of each doc to its nearest coverage doc (sample 2000); if the heldout distribution sits inside the coverage spread, the base embedding space carries no profile signal the kNN tripwire could use"
+    }
+  }
+}

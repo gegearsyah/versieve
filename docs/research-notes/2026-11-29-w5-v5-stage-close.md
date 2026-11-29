@@ -118,7 +118,7 @@ max-F1 sweeps, disclosed, the same convention as the W1 harness.
 | 1. Within-coverage pairwise F1 | >= 0.90 | **0.9564** (threshold 0.5004) | pass |
 | 2. Held-out shape raw F1 (university-campus, never trained) | >= 0.75 (stretch 0.90) | **0.8160** | pass the bar; the stretch was not reached and no claim extends to it |
 | 3. Accepted-pairs F1 at ~60% coverage via abstention | >= 0.90 | certificate holds and fails closed; test-half coverage **0.219** at alpha 0.05 (0.298 at alpha 0.10), precision among accepted 0.886 (0.655) | not met as a coverage target: the certified thresholds sit at the bimodal 0.5 boundary and coverage stays thin, the same geometry as the W4 export; the bound itself holds by construction |
-| 4. OOD tripwire flags out-of-coverage | must flag | flag rate **0.061** on the university-campus heldout (passes 95% of the v5 eval by construction) | not met: the base-embedding tripwire does not see org-profile or style shift, the same measured verdict class as the W4 export (6.7% there); corpus-level shift stays its only competence |
+| 4. OOD tripwire flags out-of-coverage | must flag | entry-level flag statistic **0.061** on the heldout (0.05 on coverage by construction); per-document flag rate **0.0** | not met: instrument defects measured in the diagnosis note (entry-level semantics, a sign-quantized shipped bank, and a profile-blind frozen base); the same verdict class as W4 |
 | 5. BM25 must not saturate the paraphrase-hard bucket | must not saturate | strata bucket: link head **0.9145** vs BM25 **0.8101**; compliance bucket: link head **0.9167** vs BM25 **0.3929** | pass; BM25 retains partial competence on the strata bucket (the near-topic negatives share jargon it can exploit), and it collapses on the compliance bucket |
 | 6. Non-knowledge must not link | 0 false links | false-link rate **0.0** at the gate 1 threshold on both chatter classes (mean scores 0.105 and 0.223) | pass |
 
@@ -178,14 +178,24 @@ review, but gate 3 as a coverage target is not met, same as W4 (16% there,
 
 Gate 4, the honest reading. The tripwire threshold sits at the 0.05 quantile
 of the v5 eval tripwire scores (0.1338), passing 95% of the v5 eval by
-construction. On the university-campus heldout it flags 6.1% of documents
-(6.7% on the W4 unseen-voice probe). The frozen base encoder reads a
-different org profile's prose as in-coverage English; the competence gap
-gate 2 measures at the head level is a property the base-embedding tripwire
-cannot see. Verdict: gate 4 is not met on the org-profile axis, and the
-measured verdict class matches the W4 export exactly; unseen-profile routing
-cannot rely on the tripwire and belongs to the low-margin review hooks, which
-stay an open seam.
+construction. On the university-campus heldout the entry-level flag statistic
+is 6.1% versus 5.0% on coverage (6.7% in the W4 probe, same statistic). The
+diagnosis note (`2026-11-29-w5-v5-gate34-why-not-met.md`, receipt
+`results/weft-v5-gate34-diagnosis.json`) then measured three instrument
+defects behind the gate: the flag statistic is entry-level over
+document-centroid similarities, not per-document (under the documented
+per-document reading the shipped threshold flags no document at all); the
+bank shipped inside the artifact is sign-quantized by a packing defect
+(`pack_ood_bank` rounds values already in [-1, 1], so the ±127 clip never
+engages), which puts the consumer's pass rate at 78% against the calibrated
+95; and the frozen base carries almost no org-profile signal in its geometry
+(heldout docs sit at 0.590 mean cosine to their nearest coverage doc against
+0.682 within coverage, overlapping spreads). The competence gap gate 2
+measures at the head level is a property the base-embedding tripwire cannot
+see. Verdict: gate 4 is not met on the org-profile axis, for instrument
+reasons, not data or training reasons; unseen-profile routing cannot rely on
+the tripwire and belongs to the low-margin review hooks, which stay an open
+seam.
 
 ## 8. Honest-framing ledger for this stage
 

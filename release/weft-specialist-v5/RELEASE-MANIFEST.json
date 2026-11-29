@@ -63,6 +63,7 @@
       { "path": "results/weft-private-unit-erasure-municipal-office-2-receipt.json", "sha256": "ce468c216efaca12f77dbd8f4d0bd100a1ada413ee76ab6e2ff0dba07f7ca816" }
     ],
     "exportLedger": { "path": "results/weft-export-latency-v5.json", "sha256": "ec78c380b26e2b6f95c08a77b1c14b360f5eedeef50cd6930223cee4c9404284", "note": "append-only; digest is as of this release cut" },
+    "gate34Diagnosis": { "path": "results/weft-v5-gate34-diagnosis.json", "note": "why gates 3 and 4 were not met, mechanically computed; see docs/research-notes/2026-11-29-w5-v5-gate34-why-not-met.md" },
     "stageNote": "docs/research-notes/2026-11-29-w5-v5-stage-close.md"
   },
   "reproduction": {

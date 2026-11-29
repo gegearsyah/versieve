@@ -56,7 +56,7 @@ same convention as the W1 harness.
 | 1. Within-coverage pairwise F1 | >= 0.90 | 0.9564 (threshold 0.5004) | pass |
 | 2. Held-out profile raw F1 (university-campus, never trained) | >= 0.75 (stretch 0.90) | 0.8160 | pass the bar; the stretch was not reached |
 | 3. Accepted-pairs at ~60% coverage via abstention | >= 0.90 F1 | coverage 0.219 at alpha 0.05; certificate holds, fails closed | not met as a coverage target (thin, same score geometry as the W4 export) |
-| 4. OOD tripwire flags out-of-coverage | must flag | 0.061 of heldout docs flagged | not met; the base-embedding tripwire does not see profile or style shift |
+| 4. OOD tripwire flags out-of-coverage | must flag | entry-level flag statistic 0.061 on the heldout (0.05 on coverage by construction); per-document flag rate 0.0 | not met; three measured instrument defects (entry-level semantics, a sign-quantized shipped bank, a profile-blind frozen base); see the diagnosis note |
 | 5. BM25 must not saturate the paraphrase-hard bucket | must not saturate | strata bucket: head 0.9145 vs BM25 0.8101; compliance bucket: head 0.9167 vs BM25 0.3929 | pass (BM25 keeps partial competence on strata, collapses on compliance) |
 | 6. Non-knowledge must not link | 0 false links | false-link rate 0.0 at the gate 1 threshold (means 0.105 and 0.223) | pass |
 
@@ -84,12 +84,20 @@ Stated honestly, each one measured:
    breaking the bound. The rule certifies and fails closed; the rest routes
    to review. The rule itself is prior art (Learn-Then-Test); no new
    calibration method is claimed.
-2. **The OOD tripwire is profile-blind and style-blind.** It passes 0.95 of
-   the v5 eval by construction and flags 0.061 of the university-campus
-   heldout documents; the frozen base reads a different org profile's prose
-   as in-coverage English. The same measured verdict class as the W4
-   export. Out-of-profile routing belongs to the low-margin review hooks,
-   which stay an open seam.
+2. **The OOD tripwire is profile-blind and style-blind, and its shipped
+   instrumentation carries two defects.** The flag statistic the export
+   reports is entry-level (a fraction of document-centroid similarity
+   entries), not per-document; under the documented per-document reading the
+   shipped threshold flags no document at all. The bank shipped inside the
+   artifact is sign-quantized by a packing defect (rounding values already
+   in [-1, 1] against a ±127 clip that never engages), so a consumer scores
+   against distorted centroids. And the frozen base reads a different org
+   profile's prose as in-coverage English (heldout docs sit at 0.590 mean
+   cosine to their nearest coverage document against 0.682 within coverage,
+   overlapping spreads). The same measured verdict class as the W4 export.
+   Out-of-profile routing belongs to the low-margin review hooks, which stay
+   an open seam. Full measurements:
+   `docs/research-notes/2026-11-29-w5-v5-gate34-why-not-met.md`.
 3. **The held-out stretch was not reached.** 0.8160 against the 0.90
    stretch; no claim extends to it.
 4. **Private-unit separation is the weakest in the set.** 0.7546 within-unit
@@ -133,7 +141,12 @@ retrain.
  { "id": "int2-int3", "statement": "The 2-bit and 3-bit fake-quant rows score F1 0.4465 and 0.9160, quality-only, no runtime kernel executes them", "trace": { "kind": "measured", "source": "results/weft-export-latency-v5.json", "digest": null } },
  { "id": "int4-size", "statement": "The int4 artifact is 20,442,972 bytes, within the size cap", "trace": { "kind": "measured", "source": "results/weft-export-latency-v5.json", "digest": null } },
  { "id": "conformal-alpha05", "statement": "The Learn-Then-Test rule certifies threshold 0.5000 at alpha 0.05 with test-half coverage 0.219 and 0.114 false merges among answered pairs", "trace": { "kind": "measured", "source": "results/weft-export-latency-v5.json", "digest": null } },
- { "id": "ood-tripwire", "statement": "The kNN tripwire (k 1024) passes 0.95 of the v5 eval by construction and flags 0.061 of documents on the university-campus heldout", "trace": { "kind": "measured", "source": "results/weft-export-latency-v5.json", "digest": null } },
+ { "id": "ood-tripwire", "statement": "The tripwire statistic the export reports (the fraction of document-centroid similarity entries below the calibrated threshold, bank k 1024) is 0.061 on the university-campus heldout against 0.05 on the coverage eval by construction", "trace": { "kind": "measured", "source": "results/weft-export-latency-v5.json", "digest": null } },
+ { "id": "ood-doc-level", "statement": "Under the per-document reading (max similarity per document) the shipped OOD threshold flags 0.0 of heldout documents", "trace": { "kind": "measured", "source": "results/weft-v5-gate34-diagnosis.json", "digest": null } },
+ { "id": "ood-shipped-bank", "statement": "Scored against the bank shipped in the artifact, 0.216 of coverage-eval similarity entries fall below the shipped threshold, where the calibration had placed 0.05; the diagnosis note attributes the gap to a sign-quantization packing defect", "trace": { "kind": "measured", "source": "results/weft-v5-gate34-diagnosis.json", "digest": null } },
+ { "id": "base-space-1nn", "statement": "In the frozen base's embedding space, heldout documents sit at 0.5905 mean cosine to their nearest coverage document against 0.6822 for coverage documents to each other", "trace": { "kind": "measured", "source": "results/weft-v5-gate34-diagnosis.json", "digest": null } },
+ { "id": "gate3-coverage-ceiling", "statement": "The v5 eval positive rate is 0.1993, and the highest auto-merge coverage with false-merge rate at or under 0.05 is 0.1935 (threshold 0.5012)", "trace": { "kind": "measured", "source": "results/weft-v5-gate34-diagnosis.json", "digest": null } },
+ { "id": "gate3-two-sided", "statement": "Read two-sided (auto-merge at the false-merge-0.05 threshold, auto-reject below 0.45), the same scores answer 0.649 of pairs with 63 false merges and 20 false rejects, a computed reading, not a shipped rule", "trace": { "kind": "measured", "source": "results/weft-v5-gate34-diagnosis.json", "digest": null } },
  { "id": "latency-local-gpu", "statement": "On the RTX 4070 Laptop GPU the int4 path runs 0.47 ms per doc encode and 0.98 ms per pair forward, batched amortized", "trace": { "kind": "measured", "source": "results/weft-export-latency-v5.json", "digest": null } },
  { "id": "artifact-sha256-int4", "statement": "The int4 artifact sha256 is 1bd0cdf03d9c6939c65b589541aed20480ed49e295666ec65b4bd932dade6349", "trace": { "kind": "measured", "source": "models/weft-specialist-quantized-v5/weft-int4.onnx", "digest": "1bd0cdf03d9c6939c65b589541aed20480ed49e295666ec65b4bd932dade6349" } },
  { "id": "artifact-sha256-int8", "statement": "The int8 reference sha256 is a65941c2e8736982ba367b2f3c5ac1deb4befd0602c95baae5335fa3d20eb9d7", "trace": { "kind": "measured", "source": "models/weft-specialist-quantized-v5/weft-int8-reference.onnx", "digest": "a65941c2e8736982ba367b2f3c5ac1deb4befd0602c95baae5335fa3d20eb9d7" } },
