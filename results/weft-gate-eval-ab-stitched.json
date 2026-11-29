@@ -1,0 +1,458 @@
+{
+  "kind": "weft-v5-gate-evaluation",
+  "modelDir": "models/weft-ab-stitched",
+  "modelSha256": "dc0be72c47a0dd71454741471e69d9f86cd88dbf108833debf3199df1f050caf",
+  "evalJsonl": "results/weft-training-pairs-fullscale-live-v5/eval.jsonl",
+  "thresholdSelection": "in-sample max-F1 sweep (disclosed), same convention as the W1 harness",
+  "counts": {
+    "eval": 6593,
+    "heldout": 2200
+  },
+  "gate1WithinCoverage": {
+    "f1": 0.9602415702063413,
+    "precision": 0.9655870445344129,
+    "recall": 0.954954954954955,
+    "threshold": 0.5008162260055542,
+    "pairs": 6000,
+    "positives": 999
+  },
+  "perPairType": {
+    "compliance-near-requirement-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 34,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.11194033920764923,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.32657189001916426
+      }
+    },
+    "identity-disjoint-same-theme-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 988,
+        "positives": 988
+      },
+      "meanScorePositive": 0.9370765686035156,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.03388104127654326,
+        "negativeMean": null
+      }
+    },
+    "identity-disjoint-theme-different-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2615,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.23956133425235748,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.023165606443281594
+      }
+    },
+    "identity-masked-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "meanScorePositive": 0.9226359724998474,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.14991772022027403,
+        "negativeMean": null
+      }
+    },
+    "identity-matched-theme-different-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2386,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.24798491597175598,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.043927712786249525
+      }
+    },
+    "non-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 51,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.09992101788520813,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.014994074552898083
+      },
+      "falseLinkRateAtGate1Threshold": 0.0,
+      "gate1Threshold": 0.5008162260055542
+    },
+    "non-knowledge-vs-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 43,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.12902584671974182,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.00382541715773719
+      },
+      "falseLinkRateAtGate1Threshold": 0.023255813953488372,
+      "gate1Threshold": 0.5008162260055542
+    },
+    "private-unit-cross-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.609321653842926,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.10788545604908757
+      }
+    },
+    "private-unit-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 14
+      },
+      "meanScorePositive": 0.6712234616279602,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.10376087998563743,
+        "negativeMean": null
+      }
+    },
+    "source-disjoint-compliance-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "meanScorePositive": 0.720723569393158,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.1330856516474313,
+        "negativeMean": null
+      }
+    },
+    "source-disjoint-near-topic-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 136,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.3235045075416565,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.15020444690158
+      }
+    },
+    "source-disjoint-same-theme-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 290,
+        "positives": 290
+      },
+      "meanScorePositive": 0.8640976548194885,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.030318472023587995,
+        "negativeMean": null
+      }
+    }
+  },
+  "bm25": {
+    "modelId": "in-repo BM25 (k1=1.2, b=0.75), symmetrized by the mean",
+    "perPairType": {
+      "compliance-near-requirement-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 34,
+        "positives": 0
+      },
+      "identity-disjoint-same-theme-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 988,
+        "positives": 988
+      },
+      "identity-disjoint-theme-different-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2615,
+        "positives": 0
+      },
+      "identity-masked-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "identity-matched-theme-different-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2386,
+        "positives": 0
+      },
+      "non-knowledge-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 51,
+        "positives": 0
+      },
+      "non-knowledge-vs-knowledge-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 43,
+        "positives": 0
+      },
+      "private-unit-cross-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 0
+      },
+      "private-unit-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 14
+      },
+      "source-disjoint-compliance-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "source-disjoint-near-topic-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 136,
+        "positives": 0
+      },
+      "source-disjoint-same-theme-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 290,
+        "positives": 290
+      }
+    }
+  },
+  "hardBuckets": {
+    "strata-paraphrase": {
+      "positivesType": "source-disjoint-same-theme-positive",
+      "negativesType": "source-disjoint-near-topic-negative",
+      "pairs": 426,
+      "linkHead": {
+        "f1": 0.9039735099337748,
+        "precision": 0.8694267515923567,
+        "recall": 0.9413793103448276,
+        "threshold": 0.49999186396598816,
+        "pairs": 426,
+        "positives": 290
+      },
+      "bm25": {
+        "f1": 0.8100558659217877,
+        "precision": 0.6807511737089202,
+        "recall": 1.0,
+        "threshold": 0.0,
+        "pairs": 426,
+        "positives": 290
+      }
+    },
+    "compliance-control": {
+      "positivesType": "source-disjoint-compliance-positive",
+      "negativesType": "compliance-near-requirement-negative",
+      "pairs": 45,
+      "linkHead": {
+        "f1": 0.8421052631578947,
+        "precision": 1.0,
+        "recall": 0.7272727272727273,
+        "threshold": 0.5406243205070496,
+        "pairs": 45,
+        "positives": 11
+      },
+      "bm25": {
+        "f1": 0.39285714285714285,
+        "precision": 0.24444444444444444,
+        "recall": 1.0,
+        "threshold": 55.908173467116214,
+        "pairs": 45,
+        "positives": 11
+      }
+    }
+  },
+  "gate6NonKnowledge": {
+    "non-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 51,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.09992101788520813,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.014994074552898083
+      },
+      "falseLinkRateAtGate1Threshold": 0.0,
+      "gate1Threshold": 0.5008162260055542
+    },
+    "non-knowledge-vs-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 43,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.12902584671974182,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.00382541715773719
+      },
+      "falseLinkRateAtGate1Threshold": 0.023255813953488372,
+      "gate1Threshold": 0.5008162260055542
+    }
+  },
+  "gate2HeldoutShape": {
+    "f1": 0.8260869565217391,
+    "precision": 0.8137044967880086,
+    "recall": 0.8388520971302428,
+    "threshold": 0.5589472651481628,
+    "pairs": 2200,
+    "positives": 453
+  },
+  "gate2HeldoutPerPairType": {
+    "identity-disjoint-same-theme-positive": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 352,
+      "positives": 352
+    },
+    "identity-disjoint-theme-different-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 841,
+      "positives": 0
+    },
+    "identity-masked-positive": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 1,
+      "positives": 1
+    },
+    "identity-matched-theme-different-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 806,
+      "positives": 0
+    },
+    "source-disjoint-near-topic-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 100,
+      "positives": 0
+    },
+    "source-disjoint-same-theme-positive": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 100,
+      "positives": 100
+    }
+  }
+}

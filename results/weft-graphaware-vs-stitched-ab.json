@@ -1,0 +1,159 @@
+{
+  "kind": "weft-graphaware-vs-stitched-ab-verdict",
+  "schemaVersion": 1,
+  "question": "does compiling the specialist's training pairs from per-profile theme trees (graph-aware, Arm A) beat the stitched pair compilation (Arm B) on the shared gate instruments, both arms at an identical recipe",
+  "run": {
+    "environment": "Kaggle, 2 x Tesla T4, one kernel, both arms sequential",
+    "kernelSlug": "weft-ab-graphaware-vs-stitched",
+    "armOrder": "stitched before graph-aware, so the baseline exists if the session dies",
+    "recipe": "identical both arms: frozen MiniLM-L6 base (lr-base 0), heads only, 10 epochs, batch 16, AdamW lr 0.001, seed 20261130 for training and sampling",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "python": "3.13.16",
+    "wallSeconds": {
+      "stitched": 11349.762403357001,
+      "graphaware": 11251.672682667
+    }
+  },
+  "instruments": {
+    "eval": "results/weft-training-pairs-fullscale-live-v5/eval.jsonl (6593 pairs)",
+    "heldout": "results/weft-training-pairs-fullscale-live-v5/heldout-eval.jsonl (2200 pairs)",
+    "thresholdSelection": "in-sample max-F1 sweep, disclosed, identical convention both arms",
+    "verdictReadFrom": "the shared ground-truth eval and heldout sets, which the tree never sees; training-pair labels are only ever a means"
+  },
+  "arms": {
+    "stitched": {
+      "ticket": "AB-stitched-10ep",
+      "runId": "94da06d808d1e0589850246531863a169241766b93840c69b8b793efa7abbdd8",
+      "pairCount": 145883,
+      "trainSha256": "a3a79cdadbbd4b7f5a3360742feee5fcdbca2de8206c1b448fdf9768145216f0",
+      "modelSha256": "dc0be72c47a0dd71454741471e69d9f86cd88dbf108833debf3199df1f050caf",
+      "linkBceAtEpoch10": 0.01259752541364908,
+      "midbandNegativeShare": {
+        "eval": {
+          "pairs": 6593,
+          "positives": 1314,
+          "negatives": 5279,
+          "midBandNegativeShare": 0.4137147186967229,
+          "negativesUnder050": 4681,
+          "negatives050to055": 559
+        },
+        "heldout": {
+          "pairs": 2200,
+          "positives": 453,
+          "negatives": 1747,
+          "midBandNegativeShare": 0.4275901545506583,
+          "negativesUnder050": 1447,
+          "negatives050to055": 211
+        }
+      },
+      "gate1WithinCoverageF1": 0.9602415702063413,
+      "gate2HeldoutRawF1": 0.8260869565217391,
+      "strataParaphraseF1": 0.9039735099337748,
+      "complianceControlF1": 0.8421052631578947,
+      "gate6FalseLinkRate": 0.0
+    },
+    "graphaware": {
+      "ticket": "AB-graphaware-10ep",
+      "runId": "dba7257635f57ebb23d05911d97213ec424c08edd124e921b6a24e2833d2eb69",
+      "pairCount": 144000,
+      "trainSha256": "f5d5b0370abcd77f92e20f4cb7dbafb1de7c57eff25fe6b99a1d7953a4bf8b74",
+      "modelSha256": "0238743d326be2a30ff88f6c41afc6bede2efb349d4bae15ab2a96e9a514e0ba",
+      "linkBceAtEpoch10": 0.04870737782589466,
+      "siblingNegativeDose": 8809,
+      "midbandNegativeShare": {
+        "eval": {
+          "pairs": 6593,
+          "positives": 1314,
+          "negatives": 5279,
+          "midBandNegativeShare": 0.19719643871945444,
+          "negativesUnder050": 4566,
+          "negatives050to055": 414
+        },
+        "heldout": {
+          "pairs": 2200,
+          "positives": 453,
+          "negatives": 1747,
+          "midBandNegativeShare": 0.17859187178019462,
+          "negativesUnder050": 1511,
+          "negatives050to055": 91
+        }
+      },
+      "gate1WithinCoverageF1": 0.8399382398353062,
+      "gate2HeldoutRawF1": 0.6652763295099061,
+      "strataParaphraseF1": 0.8100558659217877,
+      "complianceControlF1": 0.6363636363636364,
+      "gate6FalseLinkRate": 0.21568627450980393
+    }
+  },
+  "decisionRule": {
+    "fixedBeforeRun": "graph-aware wins only if Arm A beats Arm B by at least 0.01 on gate 2 (heldout raw F1, primary) or the strata bucket (secondary), while gate 1 regresses by no more than 0.005 and gate 6 false links stay at 0.0; deltas under 0.01 are single-seed noise at this sample size and are claimed in neither direction",
+    "clauses": [
+      {
+        "clause": "gate2HeldoutRawF1 delta >= 0.01 (primary)",
+        "stitched": 0.8260869565217391,
+        "graphaware": 0.6652763295099061,
+        "delta": -0.16081062701183302,
+        "passes": false
+      },
+      {
+        "clause": "strataParaphraseF1 delta >= 0.01 (secondary)",
+        "stitched": 0.9039735099337748,
+        "graphaware": 0.8100558659217877,
+        "delta": -0.0939176440119871,
+        "passes": false
+      },
+      {
+        "clause": "gate1WithinCoverageF1 regression <= 0.005",
+        "stitched": 0.9602415702063413,
+        "graphaware": 0.8399382398353062,
+        "delta": -0.12030333037103502,
+        "passes": false
+      },
+      {
+        "clause": "gate6FalseLinkRate == 0.0",
+        "stitched": 0.0,
+        "graphaware": 0.21568627450980393,
+        "delta": 0.21568627450980393,
+        "passes": false
+      }
+    ]
+  },
+  "verdict": "graph-aware-does-not-win",
+  "consequence": "the stitched compilation stays the lane default and the theme-hierarchy loop stays closed by this verdict; issue #75 closes as a measured negative",
+  "noiseStatement": "one run per arm is the budget; the observed margins (gate 2 -0.1608, strata -0.0939, gate 1 -0.1203, gate 6 +0.2157) sit an order of magnitude above the 0.01 single-seed noise bar, so the negative verdict does not rest on a noise-scale delta",
+  "mechanicallyVerified": [
+    "all gate numbers come from the two committed per-arm gate receipts over the shared instruments",
+    "both arms trained the full 10 epochs in one kernel on one machine (ledger wall times 3.15 h and 3.13 h)",
+    "model digests in the gate receipts match the model artifacts recorded in the ledger entries",
+    "the graph-aware arm scores high on the eval instruments' near-topic negatives: mean negative score on source-disjoint-near-topic rises from 0.3235 (stitched) to 0.8697, on compliance-near-requirement from 0.1119 to 0.9187, on non-knowledge from 0.0999 to 0.4470, and its gate 6 false-link rate is 0.2157",
+    "the graph-aware arm loses positive mass on paraphrase types: mean positive score on source-disjoint-same-theme falls from 0.8641 to 0.5795 and on identity-disjoint-same-theme from 0.9371 to 0.8336",
+    "the mid-band negative share halves for the graph-aware arm (0.4137 to 0.1972 on eval) because near-topic negatives move above the band, not because they are pushed below 0.45 (negatives under 0.50 fall from 4681 to 4566)",
+    "the graph-aware arm's strata sweep degenerates to a near-zero threshold with recall 1.0, matching the BM25 row exactly (f1 0.8101)"
+  ],
+  "interpretationNotClaimed": [
+    "the score-movement pattern is consistent with the graph-aware labels teaching the linker to reproduce frozen-encoder similarity as the link rule: co-cluster positives are frozen-similarity positives, and the below-floor sibling dose was too thin (8809 pairs) to carve the boundary",
+    "the about-98-percent floor drop recorded at compile time was the advance warning of that thin dose; it was reported as a tree-quality signal and not patched, per the spec",
+    "these are readings of the measured score movements, not a measured cause; no follow-on claim about theme trees in general is made from this run"
+  ],
+  "disclosures": [
+    "10 epochs per arm is a disclosed deviation from the 20-epoch release recipe; both arms get it identically and this verdict is an arm-vs-arm claim, never an arm-vs-release claim",
+    "operative tree linkage is average, a cli-override: the spec single-document rule would select complete, but complete linkage bounds every within-parent pair at or above the parent merge threshold, so the similarity floor drops the whole sibling pool (measured hardPoolAvailable 0 on all three profiles); average linkage bounds only the mean pairwise distance",
+    "the similarity floor drops about 98 percent of sibling candidates per profile (3546 / 1819 / 3444 delivered per profile, 8809 total, about 7.6 percent of Arm A negatives); per the spec this is reported, not patched",
+    "thresholds on the instruments are in-sample max-F1 sweeps, disclosed, identical for both arms",
+    "single seed (20261130), one run per arm, per the spec budget",
+    "the W1-harness synthetic-estate gate is negative for both arms in this 10-epoch environment (specialist f1 about 0.20 vs static baseline about 0.998); it is identical for both arms and carries no weight in this arm-vs-arm verdict"
+  ],
+  "receipts": {
+    "gateStitched": "results/weft-gate-eval-ab-stitched.json",
+    "gateGraphaware": "results/weft-gate-eval-ab-graphaware.json",
+    "midbandDiagnostic": "results/weft-ab-midband-diagnostic.json",
+    "ledgerEntries": "results/weft-specialist-training.json (tickets AB-stitched-10ep, AB-graphaware-10ep)",
+    "treeReceipts": [
+      "results/weft-theme-tree-v5-regional-logistics.json",
+      "results/weft-theme-tree-v5-hospital-network.json",
+      "results/weft-theme-tree-v5-municipal-office.json"
+    ],
+    "compileReceipt": "results/weft-training-pairs-graphaware-v5/receipt.json"
+  }
+}

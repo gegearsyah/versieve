@@ -1,0 +1,458 @@
+{
+  "kind": "weft-v5-gate-evaluation",
+  "modelDir": "models/weft-ab-graphaware",
+  "modelSha256": "0238743d326be2a30ff88f6c41afc6bede2efb349d4bae15ab2a96e9a514e0ba",
+  "evalJsonl": "results/weft-training-pairs-fullscale-live-v5/eval.jsonl",
+  "thresholdSelection": "in-sample max-F1 sweep (disclosed), same convention as the W1 harness",
+  "counts": {
+    "eval": 6593,
+    "heldout": 2200
+  },
+  "gate1WithinCoverage": {
+    "f1": 0.8399382398353062,
+    "precision": 0.864406779661017,
+    "recall": 0.8168168168168168,
+    "threshold": 0.5291377305984497,
+    "pairs": 6000,
+    "positives": 999
+  },
+  "perPairType": {
+    "compliance-near-requirement-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 34,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.9187016487121582,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.32657189001916426
+      }
+    },
+    "identity-disjoint-same-theme-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 988,
+        "positives": 988
+      },
+      "meanScorePositive": 0.83358234167099,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.03388104127654326,
+        "negativeMean": null
+      }
+    },
+    "identity-disjoint-theme-different-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2615,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.14151035249233246,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.023165606443281594
+      }
+    },
+    "identity-masked-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "meanScorePositive": 0.9538784027099609,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.14991772022027403,
+        "negativeMean": null
+      }
+    },
+    "identity-matched-theme-different-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2386,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.13535231351852417,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.043927712786249525
+      }
+    },
+    "non-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 51,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.44695284962654114,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.014994074552898083
+      },
+      "falseLinkRateAtGate1Threshold": 0.21568627450980393,
+      "gate1Threshold": 0.5291377305984497
+    },
+    "non-knowledge-vs-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 43,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.3997173309326172,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.00382541715773719
+      },
+      "falseLinkRateAtGate1Threshold": 0.20930232558139536,
+      "gate1Threshold": 0.5291377305984497
+    },
+    "private-unit-cross-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.8048667311668396,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.10788545604908757
+      }
+    },
+    "private-unit-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 14
+      },
+      "meanScorePositive": 0.7597437500953674,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.10376087998563743,
+        "negativeMean": null
+      }
+    },
+    "source-disjoint-compliance-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "meanScorePositive": 0.9809764623641968,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.1330856516474313,
+        "negativeMean": null
+      }
+    },
+    "source-disjoint-near-topic-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 136,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.8697212338447571,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.15020444690158
+      }
+    },
+    "source-disjoint-same-theme-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 290,
+        "positives": 290
+      },
+      "meanScorePositive": 0.5795497894287109,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.030318472023587995,
+        "negativeMean": null
+      }
+    }
+  },
+  "bm25": {
+    "modelId": "in-repo BM25 (k1=1.2, b=0.75), symmetrized by the mean",
+    "perPairType": {
+      "compliance-near-requirement-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 34,
+        "positives": 0
+      },
+      "identity-disjoint-same-theme-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 988,
+        "positives": 988
+      },
+      "identity-disjoint-theme-different-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2615,
+        "positives": 0
+      },
+      "identity-masked-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "identity-matched-theme-different-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2386,
+        "positives": 0
+      },
+      "non-knowledge-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 51,
+        "positives": 0
+      },
+      "non-knowledge-vs-knowledge-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 43,
+        "positives": 0
+      },
+      "private-unit-cross-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 0
+      },
+      "private-unit-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 14,
+        "positives": 14
+      },
+      "source-disjoint-compliance-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 11,
+        "positives": 11
+      },
+      "source-disjoint-near-topic-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 136,
+        "positives": 0
+      },
+      "source-disjoint-same-theme-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 290,
+        "positives": 290
+      }
+    }
+  },
+  "hardBuckets": {
+    "strata-paraphrase": {
+      "positivesType": "source-disjoint-same-theme-positive",
+      "negativesType": "source-disjoint-near-topic-negative",
+      "pairs": 426,
+      "linkHead": {
+        "f1": 0.8100558659217877,
+        "precision": 0.6807511737089202,
+        "recall": 1.0,
+        "threshold": 3.4249744373937574e-08,
+        "pairs": 426,
+        "positives": 290
+      },
+      "bm25": {
+        "f1": 0.8100558659217877,
+        "precision": 0.6807511737089202,
+        "recall": 1.0,
+        "threshold": 0.0,
+        "pairs": 426,
+        "positives": 290
+      }
+    },
+    "compliance-control": {
+      "positivesType": "source-disjoint-compliance-positive",
+      "negativesType": "compliance-near-requirement-negative",
+      "pairs": 45,
+      "linkHead": {
+        "f1": 0.6363636363636364,
+        "precision": 0.6363636363636364,
+        "recall": 0.6363636363636364,
+        "threshold": 1.0,
+        "pairs": 45,
+        "positives": 11
+      },
+      "bm25": {
+        "f1": 0.39285714285714285,
+        "precision": 0.24444444444444444,
+        "recall": 1.0,
+        "threshold": 55.908173467116214,
+        "pairs": 45,
+        "positives": 11
+      }
+    }
+  },
+  "gate6NonKnowledge": {
+    "non-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 51,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.44695284962654114,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.014994074552898083
+      },
+      "falseLinkRateAtGate1Threshold": 0.21568627450980393,
+      "gate1Threshold": 0.5291377305984497
+    },
+    "non-knowledge-vs-knowledge-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 43,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.3997173309326172,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.00382541715773719
+      },
+      "falseLinkRateAtGate1Threshold": 0.20930232558139536,
+      "gate1Threshold": 0.5291377305984497
+    }
+  },
+  "gate2HeldoutShape": {
+    "f1": 0.6652763295099061,
+    "precision": 0.6304347826086957,
+    "recall": 0.7041942604856513,
+    "threshold": 0.5002914071083069,
+    "pairs": 2200,
+    "positives": 453
+  },
+  "gate2HeldoutPerPairType": {
+    "identity-disjoint-same-theme-positive": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 352,
+      "positives": 352
+    },
+    "identity-disjoint-theme-different-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 841,
+      "positives": 0
+    },
+    "identity-masked-positive": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 1,
+      "positives": 1
+    },
+    "identity-matched-theme-different-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 806,
+      "positives": 0
+    },
+    "source-disjoint-near-topic-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 100,
+      "positives": 0
+    },
+    "source-disjoint-same-theme-positive": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 100,
+      "positives": 100
+    }
+  }
+}

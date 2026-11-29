@@ -1,0 +1,42 @@
+{
+  "kind": "weft-ab-midband-diagnostic",
+  "definition": "share of negatives with link score in [0.45, 0.55), per instrument, per arm; reported diagnostic, never gated",
+  "arms": {
+    "stitched": {
+      "eval": {
+        "pairs": 6593,
+        "positives": 1314,
+        "negatives": 5279,
+        "midBandNegativeShare": 0.4137147186967229,
+        "negativesUnder050": 4681,
+        "negatives050to055": 559
+      },
+      "heldout": {
+        "pairs": 2200,
+        "positives": 453,
+        "negatives": 1747,
+        "midBandNegativeShare": 0.4275901545506583,
+        "negativesUnder050": 1447,
+        "negatives050to055": 211
+      }
+    },
+    "graphaware": {
+      "eval": {
+        "pairs": 6593,
+        "positives": 1314,
+        "negatives": 5279,
+        "midBandNegativeShare": 0.19719643871945444,
+        "negativesUnder050": 4566,
+        "negatives050to055": 414
+      },
+      "heldout": {
+        "pairs": 2200,
+        "positives": 453,
+        "negatives": 1747,
+        "midBandNegativeShare": 0.17859187178019462,
+        "negativesUnder050": 1511,
+        "negatives050to055": 91
+      }
+    }
+  }
+}
