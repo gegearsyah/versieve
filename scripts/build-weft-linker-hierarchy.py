@@ -2,12 +2,14 @@
 """Weft linker-driven theme hierarchy builder (issue #80, Lane 1).
 
 Consumes the release linker's candidate pair scores and grows a bottom-up
-theme hierarchy by average linkage in link-score space: each round merges the
-global argmax cluster pair whose mean observed link score clears the rung.
-Level-stops are tuned on the train slice only, by maximizing thread purity.
-Pair compilation draws positives from operative clusters and hard negatives
-from same-theme different-cluster pairs. Scores are injected; this module
-never imports torch and never scores text.
+theme hierarchy in link-score space: each round merges the global argmax
+cluster pair whose affinity clears the rung. Complete linkage (the default)
+uses the minimum observed link score between cluster members, so one low pair
+blocks a merge; average linkage uses their mean and stays available for
+comparison receipts. Level-stops are tuned on the train slice only, by
+maximizing thread purity. Pair compilation draws positives from operative
+clusters and hard negatives from same-theme different-cluster pairs. Scores are
+injected; this module never imports torch and never scores text.
 
 Fail-closed: a missing input, an absent train-slice thread map, or a measured
 prefilter recall below the floor is a typed error; exit code 2 and nothing is
@@ -17,7 +19,7 @@ Usage:
   python scripts/build-weft-linker-hierarchy.py --mode plan
   python scripts/build-weft-linker-hierarchy.py --mode run \
       --units units.json --pairs pairs.json|pairs.npz --threads threads.json \
-      --out receipt.json [--engine auto|reference|fast]
+      --out receipt.json [--engine auto|reference|fast] [--linkage complete|average]
   python scripts/build-weft-linker-hierarchy.py --mode compile \
       --units units.json --pairs pairs.json|pairs.npz --threads threads.json \
       --out pairs.jsonl
@@ -188,12 +190,14 @@ def cluster_string(cluster: list[str]) -> str:
     return "|".join(sorted(cluster))
 
 
-def candidates(clusters: list[list[str]], pairs: dict) -> list[dict]:
-    """Mean observed link score per cluster pair, sorted by score then tie-break.
+def candidates(clusters: list[list[str]], pairs: dict, linkage: str = "average") -> list[dict]:
+    """Observed link score affinity per cluster pair, sorted by score then tie-break.
 
-    Absent pairs are never counted as zero: only pairs present in the candidate
-    pool contribute to a mean. Tie-break is the pinned member-key rule: the pair
-    whose sorted cluster strings form the lexicographically smallest string pair.
+    Average linkage uses the mean observed score, complete linkage the minimum,
+    so one low pair blocks a merge. Absent pairs are never counted as zero: only
+    pairs present in the candidate pool contribute. Tie-break is the pinned
+    member-key rule: the pair whose sorted cluster strings form the
+    lexicographically smallest string pair.
     """
     owner = {}
     for i, cluster in enumerate(clusters):
@@ -205,22 +209,26 @@ def candidates(clusters: list[list[str]], pairs: dict) -> list[dict]:
         if ia is None or ib is None or ia == ib:
             continue
         lo, hi = (ia, ib) if ia < ib else (ib, ia)
-        slot = agg.setdefault((lo, hi), [0.0, 0])
+        slot = agg.setdefault((lo, hi), [0.0, 0, float("inf")])
         slot[0] += p["linkScore"]
         slot[1] += 1
+        if p["linkScore"] < slot[2]:
+            slot[2] = p["linkScore"]
     out = []
-    for (lo, hi), (total, n) in agg.items():
+    for (lo, hi), (total, n, lowest) in agg.items():
         key_pair = tuple(sorted([cluster_string(clusters[lo]), cluster_string(clusters[hi])]))
-        out.append({"i": lo, "j": hi, "n": n, "mean": total / n, "tie": key_pair})
-    out.sort(key=lambda c: (-c["mean"], c["tie"]))
+        affinity = total / n if linkage == "average" else lowest
+        out.append({"i": lo, "j": hi, "n": n, "affinity": affinity, "tie": key_pair})
+    out.sort(key=lambda c: (-c["affinity"], c["tie"]))
     return out
 
 
-def agglomerate(rung: float, clusters_init: list[list[str]], pairs: dict):
+def agglomerate(rung: float, clusters_init: list[list[str]], pairs: dict,
+                linkage: str = "average"):
     clusters = [list(c) for c in clusters_init]
     while True:
-        ranked = candidates(clusters, pairs)
-        if not ranked or ranked[0]["mean"] < rung:
+        ranked = candidates(clusters, pairs, linkage)
+        if not ranked or ranked[0]["affinity"] < rung:
             break
         best = ranked[0]
         merged = sorted(clusters[best["i"]] + clusters[best["j"]])
@@ -229,18 +237,20 @@ def agglomerate(rung: float, clusters_init: list[list[str]], pairs: dict):
     return clusters
 
 
-def agglomerate_ladder(rungs: list[float], clusters_init: list[list[str]], pairs: dict):
+def agglomerate_ladder(rungs: list[float], clusters_init: list[list[str]], pairs: dict,
+                       linkage: str = "average"):
     """One vectorized merge pass that snapshots the cluster state at every rung.
 
-    Greedy average linkage is threshold free: every rung walks the same merge
-    sequence and stops at the state where the global argmax drops below its
-    rung. One pass therefore yields all rung states as prefixes, instead of
-    rescanning the pool once per rung. np.add.at accumulates each group in the
-    input pair order, which is the reference accumulation order, so the group
-    sums and means equal the reference bit for bit. Ties then follow the pinned
-    member-key rule: the winner is the smallest cluster string appearing in a
-    top-mean pair, then the smallest partner string, read off a list kept in
-    string order instead of rescanning every tied code in Python.
+    Greedy linkage is threshold free: every rung walks the same merge sequence
+    and stops at the state where the global argmax drops below its rung. One
+    pass therefore yields all rung states as prefixes, instead of rescanning the
+    pool once per rung. np.add.at accumulates each group in the input pair
+    order, which is the reference accumulation order, so average group sums and
+    means equal the reference bit for bit; np.minimum.at gives the complete
+    linkage minimum exactly. Ties then follow the pinned member-key rule: the
+    winner is the smallest cluster string appearing in a top-affinity pair, then
+    the smallest partner string, read off a list kept in string order instead of
+    rescanning every tied code in Python.
     """
     import numpy as np
 
@@ -282,12 +292,16 @@ def agglomerate_ladder(rungs: list[float], clusters_init: list[list[str]], pairs
         hi = np.maximum(ca[keep], cb[keep])
         code = lo * span + hi
         uniq, inverse = np.unique(code, return_inverse=True)
-        sums = np.zeros(uniq.size, dtype=np.float64)
-        np.add.at(sums, inverse, score[keep])
-        counts = np.bincount(inverse, minlength=uniq.size)
-        means = sums / counts
-        top = float(means.max())
-        top_codes = uniq[means == top]
+        if linkage == "average":
+            sums = np.zeros(uniq.size, dtype=np.float64)
+            np.add.at(sums, inverse, score[keep])
+            counts = np.bincount(inverse, minlength=uniq.size)
+            affinity = sums / counts
+        else:
+            affinity = np.full(uniq.size, np.inf, dtype=np.float64)
+            np.minimum.at(affinity, inverse, score[keep])
+        top = float(affinity.max())
+        top_codes = uniq[affinity == top]
         top_lo, top_hi = top_codes // span, top_codes % span
         incident = set(np.unique(np.concatenate((top_lo, top_hi))).tolist())
         for _, candidate in order:
@@ -326,8 +340,9 @@ def agglomerate_ladder(rungs: list[float], clusters_init: list[list[str]], pairs
     return snapshots
 
 
-def agglomerate_fast(rung: float, clusters_init: list[list[str]], pairs: dict):
-    return agglomerate_ladder([rung], clusters_init, pairs)[0]
+def agglomerate_fast(rung: float, clusters_init: list[list[str]], pairs: dict,
+                     linkage: str = "average"):
+    return agglomerate_ladder([rung], clusters_init, pairs, linkage)[0]
 
 
 def level_payload(rung: float, clusters: list[list[str]]) -> dict:
@@ -466,21 +481,23 @@ def split_pairs_by_theme(pairs, unit_keys: list[str], unit_theme: dict):
 
 
 def fit_levels(rungs: list[float], clusters_init: list[list[str]], pairs: dict,
-               unit_theme: dict, threads: dict, engine: str = "reference"):
+               unit_theme: dict, threads: dict, engine: str = "reference",
+               linkage: str = "average"):
     ordered = sorted(rungs, reverse=True)
     if engine == "fast":
         unit_keys = [cluster[0] for cluster in clusters_init]
         groups = split_pairs_by_theme(pairs, unit_keys, unit_theme)
         if groups is None:
-            clusters_by_level = agglomerate_ladder(ordered, clusters_init, pairs)
+            clusters_by_level = agglomerate_ladder(ordered, clusters_init, pairs, linkage)
         else:
-            per_theme = [agglomerate_ladder(ordered, [[key] for key in members], sub)
+            per_theme = [agglomerate_ladder(ordered, [[key] for key in members], sub, linkage)
                          for members, sub in groups]
             clusters_by_level = [
                 [cluster for snapshots in per_theme for cluster in snapshots[level]]
                 for level in range(len(ordered))]
     else:
-        clusters_by_level = [agglomerate(rung, clusters_init, pairs) for rung in ordered]
+        clusters_by_level = [agglomerate(rung, clusters_init, pairs, linkage)
+                             for rung in ordered]
     levels, purity_by_level = [], []
     for rung, clusters in zip(ordered, clusters_by_level):
         levels.append(level_payload(rung, clusters))
@@ -648,7 +665,8 @@ def build(args, units_doc, pairs_doc, threads):
 
     clusters_init = [[k] for k in sorted(unit_keys)]
     levels, clusters_by_level, purity_by_level = fit_levels(
-        rungs, clusters_init, pairs, unit_theme, threads, resolve_engine(args.engine))
+        rungs, clusters_init, pairs, unit_theme, threads, resolve_engine(args.engine),
+        args.linkage)
     operative = operative_rungs(levels, purity_by_level, themes)
     return {"units": units, "pairs": pairs, "threads": threads, "themes": themes,
             "rungs": rungs, "floor": floor, "recall": recall, "levels": levels,
@@ -679,10 +697,14 @@ def write_receipt(args, model, units_doc, pairs_doc) -> int:
         "unitCount": len(model["units"]),
         "themeCount": len(model["themes"]),
         "thresholds": model["rungs"],
+        "linkage": args.linkage,
         "levels": model["levels"],
         "operativeRungs": operative,
         "mechanicallyVerified": [
-            "affinity is the mean link score over observed candidate pairs between cluster members",
+            "affinity is the minimum observed link score over pairs between cluster members, "
+            "so one low pair blocks a merge"
+            if args.linkage == "complete" else
+            "affinity is the mean observed link score over pairs between cluster members",
             "candidate pairs absent from the pool never contribute a zero to an affinity",
             "each round merges one cluster pair, the global argmax whose affinity clears the rung",
             "affinity ties break on the lexicographically smallest sorted member-key string pair",
@@ -725,6 +747,7 @@ def main() -> int:
     ap.add_argument("--thresholds", default=DEFAULT_THRESHOLDS)
     ap.add_argument("--floor", type=float, default=DEFAULT_FLOOR)
     ap.add_argument("--engine", choices=["auto", "reference", "fast"], default="auto")
+    ap.add_argument("--linkage", choices=["complete", "average"], default="complete")
     ap.add_argument("--out", default=str(ROOT / "results" / "weft-linker-hierarchy-v5.json"))
     args = ap.parse_args()
 
@@ -735,6 +758,7 @@ def main() -> int:
             "seed": SEED,
             "thresholds": parse_thresholds(args.thresholds),
             "floor": args.floor,
+            "linkage": args.linkage,
             "units": args.units,
             "pairs": args.pairs,
             "threads": args.threads,

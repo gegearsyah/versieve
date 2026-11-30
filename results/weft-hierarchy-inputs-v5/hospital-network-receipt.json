@@ -1,0 +1,116 @@
+{
+  "candidateDesign": "exhaustive-within-theme",
+  "completeness": {
+    "expected": 3868155,
+    "observed": 3868155,
+    "perTheme": {
+      "annual budget planning": {
+        "pairs": 454581,
+        "units": 954
+      },
+      "api gateway migration": {
+        "pairs": 518671,
+        "units": 1019
+      },
+      "customer onboarding revamp": {
+        "pairs": 393828,
+        "units": 888
+      },
+      "data retention audit": {
+        "pairs": 365940,
+        "units": 856
+      },
+      "product launch readiness": {
+        "pairs": 342378,
+        "units": 828
+      },
+      "q3 earnings call preparation": {
+        "pairs": 372816,
+        "units": 864
+      },
+      "remote work stipend policy": {
+        "pairs": 336610,
+        "units": 821
+      },
+      "summer team offsite logistics": {
+        "pairs": 363378,
+        "units": 853
+      },
+      "supplier risk review": {
+        "pairs": 359128,
+        "units": 848
+      },
+      "warehouse safety inspection": {
+        "pairs": 360825,
+        "units": 850
+      }
+    }
+  },
+  "coverage": {
+    "basis": "exhaustive-within-theme; every within-theme unit pair is scored",
+    "recall": 1.0
+  },
+  "device": "cuda",
+  "environment": {
+    "python": "3.12.4",
+    "torch": "2.9.1+cu126",
+    "transformers": "4.57.6"
+  },
+  "kind": "weft-hierarchy-inputs-v5",
+  "mechanicallyVerified": [
+    "the profile train slice is a contiguous block of the merged train file and its coverage pairType counts match the profile receipt",
+    "model.pt sha256 is 82594ec2b4cec3b4079d948340e8837c9a723c0a809e48c110390c12bb1f1d1f and the manifest ticket is W5-v5",
+    "a unit key is the docId, a hash separator, and 12 leading hex characters of the sha256 of its text",
+    "the thread map is the union-find of rows whose pairType ends with same-theme-positive, with components numbered in sorted member-key order",
+    "every same-theme-positive row joins two units of one theme",
+    "the candidate design is exhaustive within theme: every within-theme unit pair is enumerated once and scored once",
+    "the measured pair count equals the sum over themes of n*(n-1)/2",
+    "pair link scores are the mean of sigmoid(link(a,b)) and sigmoid(link(b,a)) from the release model",
+    "coverage recall is 1.0 by construction, so the module prefilter cannot drop a same-theme pair",
+    "no artifact is written unless every stage passes",
+    "device is cuda"
+  ],
+  "modelSha256": "82594ec2b4cec3b4079d948340e8837c9a723c0a809e48c110390c12bb1f1d1f",
+  "pairCount": 3868155,
+  "profile": "hospital-network",
+  "threads": {
+    "components": 3033,
+    "largest": [
+      98,
+      95,
+      91,
+      82,
+      77,
+      63,
+      59,
+      55,
+      55,
+      55
+    ],
+    "singletonComponents": 2670,
+    "sizeMax": 98,
+    "sizeMedian": 1,
+    "sizeMin": 1
+  },
+  "trainSlice": {
+    "mergeReceipt": "results\\weft-training-pairs-fullscale-live-v5-hospital-network\\receipt.json",
+    "mergedTrainFile": "results\\weft-training-pairs-fullscale-live-v5\\train.jsonl.gz",
+    "sliceEndRow": 97242,
+    "sliceRows": 48602,
+    "sliceStartRow": 48640,
+    "verifiedAgainstProfileReceipt": true
+  },
+  "universe": {
+    "themes": 10,
+    "uniqueDocIds": 7061,
+    "units": 8781
+  },
+  "wallSeconds": {
+    "modelLoad": 4.375,
+    "pairEnumeration": 2.247,
+    "scoring": 5.606,
+    "total": 16.533,
+    "universeAndThreads": 2.445,
+    "write": 0.076
+  }
+}

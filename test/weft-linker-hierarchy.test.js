@@ -112,7 +112,7 @@ test('the descending ladder records a level per rung with tree-shaped stats', ()
     ],
     threads: { a: 't1', b: 't1', c: 't2' },
   });
-  const r = runMode(w, ['--thresholds', '0.9,0.4']);
+  const r = runMode(w, ['--linkage', 'average', '--thresholds', '0.9,0.4']);
   assert.equal(r.status, 0, r.stderr);
   const receipt = JSON.parse(fs.readFileSync(w.out, 'utf8'));
   assert.deepEqual(receipt.levels.map((l) => l.threshold), [0.9, 0.4]);
@@ -235,6 +235,36 @@ test('the receipt carries the pinned fields and only measured claims', () => {
   assert.ok(receipt.mechanicallyVerified.every((s) => typeof s === 'string'));
 });
 
+test('complete linkage blocks a merge on its lowest observed pair while average linkage does not', () => {
+  const w = world('blocking', {
+    units: ['a', 'b', 'c', 'd'].map((k) => ({ key: k, theme: 't', textPreview: k })),
+    // The {a,b,c} and {d} clusters end up with observed cross pairs 1.0, 1.0, 0.4.
+    pairs: [
+      { a: 'a', b: 'b', linkScore: 1.0, pairType: 'x' },
+      { a: 'a', b: 'c', linkScore: 1.0, pairType: 'x' },
+      { a: 'b', b: 'c', linkScore: 1.0, pairType: 'x' },
+      { a: 'b', b: 'd', linkScore: 1.0, pairType: 'x' },
+      { a: 'c', b: 'd', linkScore: 1.0, pairType: 'x' },
+      { a: 'a', b: 'd', linkScore: 0.4, pairType: 'x' },
+    ],
+    threads: { a: 't1', b: 't1', c: 't1', d: 't2' },
+  });
+  const complete = runMode(w, ['--linkage', 'complete', '--thresholds', '0.9,0.4']);
+  assert.equal(complete.status, 0, complete.stderr);
+  const completeReceipt = JSON.parse(fs.readFileSync(w.out, 'utf8'));
+  assert.deepEqual(completeReceipt.levels[0].assignments, [['a', 'b', 'c'], ['d']]);
+  assert.deepEqual(completeReceipt.levels[1].assignments, [['a', 'b', 'c', 'd']]);
+  assert.equal(completeReceipt.linkage, 'complete');
+  // The average of the cross pairs 1.0, 1.0 and 0.4 is 0.8, so 0.75 is the
+  // average-linkage rung that merges the pair complete linkage keeps apart.
+  const average = runMode(w, ['--linkage', 'average', '--thresholds', '0.9,0.75']);
+  assert.equal(average.status, 0, average.stderr);
+  const averageReceipt = JSON.parse(fs.readFileSync(w.out, 'utf8'));
+  assert.deepEqual(averageReceipt.levels[0].assignments, [['a', 'b', 'c'], ['d']]);
+  assert.deepEqual(averageReceipt.levels[1].assignments, [['a', 'b', 'c', 'd']]);
+  assert.equal(averageReceipt.linkage, 'average');
+});
+
 test('the vectorized engine reproduces the reference receipt byte for byte', () => {
   const units = [];
   const threads = {};
@@ -262,15 +292,17 @@ test('the vectorized engine reproduces the reference receipt byte for byte', () 
     }
   }
   const w = world('equivalence', { units, pairs, threads });
-  const refOut = path.join(w.dir, 'reference.json');
-  const fastOut = path.join(w.dir, 'fast.json');
   const base = ['--mode', 'run', '--units', w.units, '--pairs', w.pairs,
     '--threads', w.threads, '--thresholds', '0.9,0.7'];
-  const ref = run([...base, '--engine', 'reference', '--out', refOut]);
-  assert.equal(ref.status, 0, ref.stderr);
-  const fast = run([...base, '--engine', 'fast', '--out', fastOut]);
-  assert.equal(fast.status, 0, fast.stderr);
-  assert.deepEqual(fs.readFileSync(fastOut), fs.readFileSync(refOut));
+  for (const linkage of ['complete', 'average']) {
+    const refOut = path.join(w.dir, 'reference-' + linkage + '.json');
+    const fastOut = path.join(w.dir, 'fast-' + linkage + '.json');
+    const ref = run([...base, '--linkage', linkage, '--engine', 'reference', '--out', refOut]);
+    assert.equal(ref.status, 0, ref.stderr);
+    const fast = run([...base, '--linkage', linkage, '--engine', 'fast', '--out', fastOut]);
+    assert.equal(fast.status, 0, fast.stderr);
+    assert.deepEqual(fs.readFileSync(fastOut), fs.readFileSync(refOut));
+  }
 });
 
 test('an npz pair table produces the same receipt as the json pair table', () => {
