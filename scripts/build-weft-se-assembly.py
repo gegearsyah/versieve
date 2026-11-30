@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Build the two Stack Exchange training arms for the downstream benchmark (#83).
 
-Compiles one train-side unit multiset into two fine-tune corpora that differ
+Compiles one train-side unit multiset into three fine-tune corpora that differ
 only in assembly:
 
-  weft arm    units joined by linker-derived linkage: within each theme an edge
-              exists when the linker link score clears --threshold, connected
-              components become documents, and over-budget components split at
-              unit boundaries. Never thread metadata, never the theme head.
-  random arm  the same units, seeded shuffled, cut into the same per-document
-              unit-count sequence so document count and budget shape match.
+  weft arm           units joined by linker-derived linkage: within each theme an
+                     edge exists when the linker link score clears --threshold,
+                     connected components become documents, and over-budget
+                     components split at unit boundaries. Never thread metadata,
+                     never the theme head.
+  random arm         the same units, seeded shuffled, cut into the same
+                     per-document unit-count sequence so document count and
+                     budget shape match.
+  theme-control arm  grouped by the corpus theme field with no linker linkage:
+                     each theme's units are seeded shuffled and packed into the
+                     same per-document unit-count sequence, isolating theme
+                     grouping from linker linkage.
 
 Unit text is CC BY-SA and must never be committed; the receipt carries counts,
 hashes and gates only.
@@ -287,58 +293,92 @@ def build_random_arm(unit_keys: list[str], units: dict, unit_counts: list[int],
     return docs
 
 
+def build_theme_control_arm(weft_meta, units: dict, seed: int):
+    """Group by the corpus theme field only, with no linker linkage.
+
+    Each theme's units are seeded-shuffled and packed into the same per-document
+    unit-count sequence the weft arm produced, so document count and budget shape
+    match the other arms while documents stay inside one theme. This isolates
+    theme grouping from linker linkage.
+    """
+    by_theme = defaultdict(list)
+    for meta in weft_meta:
+        by_theme[units[meta["keys"][0]]["theme"]].extend(meta["keys"])
+    rng = random.Random(seed)
+    queues = {}
+    for theme in sorted(by_theme):
+        keys = sorted(by_theme[theme])
+        rng.shuffle(keys)
+        queues[theme] = keys
+
+    cursor = {theme: 0 for theme in queues}
+    docs, meta_out = [], []
+    for i, meta in enumerate(weft_meta):
+        theme = units[meta["keys"][0]]["theme"]
+        count = len(meta["keys"])
+        start = cursor[theme]
+        keys = queues[theme][start:start + count]
+        cursor[theme] = start + count
+        text = "".join(format_unit(units[key]["theme"], units[key]["type"], units[key]["text"])
+                       for key in keys)
+        docs.append({"id": f"theme-control-{i:06d}", "text": text})
+        meta_out.append({"keys": keys, "theme": theme})
+    if any(cursor[theme] != len(queues[theme]) for theme in queues):
+        raise DocumentShapeMismatch("the theme-control arm did not consume every unit")
+    return docs, meta_out
+
+
 # ---------------------------------------------------------------------------
 # Gates
 # ---------------------------------------------------------------------------
 
-def check_arms(weft_docs, random_docs, weft_meta, units: dict,
+def check_arms(arms: dict, metas: dict, units: dict,
                eval_units: set, train_units: set) -> None:
-    # Gate 2: no eval-thread unit reaches either arm. The random arm is built from
-    # these same train keys, and gate 1 pins its multiset, so this covers both.
-    for meta in weft_meta:
-        if any(key in eval_units for key in meta["keys"]):
-            raise EvalUnitLeak("a weft document references an eval-thread unit")
+    # Gate 2: no eval-thread unit reaches any arm. The random and theme-control
+    # arms are built from the weft arm's train keys, so their documents carry no
+    # key of their own; gate 1 pins their multiset to the checked weft side.
+    for name in ("weft", "theme-control"):
+        for meta in metas[name]:
+            if any(key in eval_units for key in meta["keys"]):
+                raise EvalUnitLeak(f"a {name} document references an eval-thread unit")
 
-    # Gate 1: parse both emitted arms; the unit multiset must match exactly.
-    weft_counts = Counter()
-    for doc in weft_docs:
-        weft_counts.update(parse_pieces(doc["text"]))
-    random_counts = Counter()
-    for doc in random_docs:
-        random_counts.update(parse_pieces(doc["text"]))
-    if weft_counts != random_counts:
-        raise UnitMultisetMismatch(
-            f"weft carries {sum(weft_counts.values())} pieces across "
-            f"{len(weft_counts)} distinct texts, random carries "
-            f"{sum(random_counts.values())} across {len(random_counts)}")
+    # Gate 1: parse every emitted arm; all three unit multisets must match and
+    # equal the train-side multiset exactly.
+    parsed = {name: [parse_pieces(doc["text"]) for doc in docs]
+              for name, docs in arms.items()}
+    counts = {name: Counter(piece for doc in lists for piece in doc)
+              for name, lists in parsed.items()}
     expected = Counter(format_unit(units[key]["theme"], units[key]["type"], units[key]["text"])
                        for key in train_units)
-    if weft_counts != expected:
-        raise UnitMultisetMismatch(
-            "the assembled arms do not carry exactly the train-side unit multiset")
+    for name, counter in counts.items():
+        if counter != expected:
+            raise UnitMultisetMismatch(
+                f"the {name} arm does not carry exactly the train-side unit multiset")
+    if not (counts["weft"] == counts["random"] == counts["theme-control"]):
+        raise UnitMultisetMismatch("the three arms carry different unit multisets")
 
-    # Gate 3: identical document counts and identical per-document unit counts,
-    # which is the budget shape the random arm replays. Identical per-document
-    # char counts are impossible for a genuine regrouping of atomic,
-    # variable-length units; total chars are equal by the shared multiset.
-    weft_units = [len(meta["keys"]) for meta in weft_meta]
-    random_units = [len(parse_pieces(doc["text"])) for doc in random_docs]
-    if len(weft_docs) != len(random_docs) or weft_units != random_units:
+    # Gate 3: identical document counts, identical per-document unit-count
+    # sequences (the budget shape both non-weft arms replay), and identical total
+    # chars. Identical per-document char counts are impossible for a genuine
+    # regrouping of atomic, variable-length units.
+    shapes = {name: [len(doc) for doc in lists] for name, lists in parsed.items()}
+    if (len({len(sequence) for sequence in shapes.values()}) != 1
+            or not (shapes["weft"] == shapes["random"] == shapes["theme-control"])):
         raise DocumentShapeMismatch(
-            f"document shapes differ: weft {len(weft_docs)}/{weft_units}, "
-            f"random {len(random_docs)}/{random_units}")
-    weft_chars = sum(len(doc["text"]) for doc in weft_docs)
-    random_chars = sum(len(doc["text"]) for doc in random_docs)
-    if weft_chars != random_chars:
-        raise DocumentShapeMismatch(
-            f"total chars differ: weft {weft_chars}, random {random_chars}")
+            "document shapes differ: " + ", ".join(
+                f"{name} {len(seq)}/{seq}" for name, seq in shapes.items()))
+    totals = {name: sum(len(doc["text"]) for doc in docs)
+              for name, docs in arms.items()}
+    if len(set(totals.values())) != 1:
+        raise DocumentShapeMismatch(f"total chars differ: {totals}")
 
-    # Gate 4: every weft document stays inside one theme.
-    for meta in weft_meta:
-        themes = {units[key]["theme"] for key in meta["keys"]}
-        if len(themes) != 1:
-            raise ThemeIncoherent(
-                f"a weft document mixes themes: {sorted(themes)}")
+    # Gate 4: every weft and theme-control document stays inside one theme.
+    for name in ("weft", "theme-control"):
+        for meta in metas[name]:
+            themes = {units[key]["theme"] for key in meta["keys"]}
+            if len(themes) != 1:
+                raise ThemeIncoherent(
+                    f"a {name} document mixes themes: {sorted(themes)}")
 
 
 # ---------------------------------------------------------------------------
@@ -366,12 +406,20 @@ def run(args) -> int:
     unit_counts = [len(meta["keys"]) for meta in weft_meta]
     unit_keys = [key for meta in weft_meta for key in meta["keys"]]
     random_documents = build_random_arm(unit_keys, units, unit_counts, args.seed)
+    theme_control_documents, theme_control_meta = build_theme_control_arm(
+        weft_meta, units, args.seed)
 
-    check_arms(weft_documents, random_documents, weft_meta, units,
-               eval_units, set(train_units))
+    arms = {
+        "weft": weft_documents,
+        "random": random_documents,
+        "theme-control": theme_control_documents,
+    }
+    check_arms(arms, {"weft": weft_meta, "theme-control": theme_control_meta},
+               units, eval_units, set(train_units))
 
     receipt = {
         "kind": "weft-se-assembly-v1",
+        "armCount": 3,
         "seed": args.seed,
         "args": {
             "corpusDir": args.corpus_dir,
@@ -390,7 +438,7 @@ def run(args) -> int:
             arm: {"documents": len(docs),
                   "units": sum(len(parse_pieces(doc["text"])) for doc in docs),
                   "chars": sum(len(doc["text"]) for doc in docs)}
-            for arm, docs in (("weft", weft_documents), ("random", random_documents))
+            for arm, docs in arms.items()
         },
         "groupStats": group_stats,
         "gates": {
@@ -409,9 +457,12 @@ def run(args) -> int:
             "the random arm replays the weft per-document unit-count sequence, so "
             "document counts and total chars match; per-document char counts can differ "
             "because units are atomic and variable length",
-            "every train-side unit appears exactly once in each arm; eval-thread units "
-            "appear in neither arm",
-            "every weft document carries units from one theme",
+            "the theme-control arm groups by the corpus theme field only, seeded-shuffles "
+            "each theme's units, and replays the same per-document unit-count sequence, so "
+            "documents stay inside one theme with no linker linkage",
+            "every train-side unit appears exactly once in each of the three arms; "
+            "eval-thread units appear in none of them",
+            "every weft and theme-control document carries units from one theme",
             "the receipt carries counts, stats and hashes only, never unit text",
         ],
     }
@@ -419,10 +470,12 @@ def run(args) -> int:
     out_dir = Path(args.out)
     write_jsonl(out_dir / "weft-documents.jsonl", weft_documents)
     write_jsonl(out_dir / "random-documents.jsonl", random_documents)
+    write_jsonl(out_dir / "theme-control-documents.jsonl", theme_control_documents)
     write_json(out_dir / "receipt.json", receipt)
     print(json.dumps({"kind": receipt["kind"],
                       "weftDocuments": receipt["counts"]["weft"]["documents"],
                       "randomDocuments": receipt["counts"]["random"]["documents"],
+                      "themeControlDocuments": receipt["counts"]["theme-control"]["documents"],
                       "out": str(out_dir)}))
     return 0
 

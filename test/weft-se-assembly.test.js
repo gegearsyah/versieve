@@ -212,6 +212,46 @@ test('the random arm replays the weft per-document size sequence', () => {
   }
 });
 
+// --- Cycle 3b: theme-control arm never mixes themes ------------------------
+
+const themeOfPiece = (piece) => piece.split(' / ')[0].slice('## '.length);
+
+test('the theme-control arm groups by theme only and never mixes themes', () => {
+  const w = assemblyWorld('theme-control', {
+    units: [
+      { key: 'a1', theme: 'alpha', thread: 'a1', side: 'train', text: 'alpha one', createdAt: '2020-01-01' },
+      { key: 'a2', theme: 'alpha', thread: 'a2', side: 'train', text: 'alpha two', createdAt: '2020-01-02' },
+      { key: 'a3', theme: 'alpha', thread: 'a3', side: 'train', text: 'alpha three', createdAt: '2020-01-03' },
+      { key: 'b1', theme: 'beta', thread: 'b1', side: 'train', text: 'beta one', createdAt: '2020-01-04' },
+      { key: 'b2', theme: 'beta', thread: 'b2', side: 'train', text: 'beta two', createdAt: '2020-01-05' },
+      { key: 'b3', theme: 'beta', thread: 'b3', side: 'train', text: 'beta three', createdAt: '2020-01-06' },
+    ],
+  });
+  // Link a1-a2 and b1-b2 only; a3 and b3 stay single. The weft arm therefore
+  // emits four documents in the order alpha,alpha,beta,beta with unit counts
+  // [2,1,2,1], and the theme-control arm replays that same shape.
+  writeNpz(w.npz, ['a1', 'a2', 'a3', 'b1', 'b2', 'b3'], [
+    { a: 0, b: 1, score: 0.9 }, { a: 3, b: 4, score: 0.9 },
+  ]);
+  const r = runAssembly(w, ['--threshold', '0.7']);
+  assert.equal(r.status, 0, r.stderr);
+  const weft = readJsonl(w, 'weft-documents.jsonl');
+  const random = readJsonl(w, 'random-documents.jsonl');
+  const control = readJsonl(w, 'theme-control-documents.jsonl');
+  assert.deepEqual([weft.length, random.length, control.length], [4, 4, 4]);
+  assert.deepEqual(control.map((d) => piecesOf(d.text).length), [2, 1, 2, 1]);
+  // Every theme-control document stays inside one theme, and the theme order is
+  // the theme field order of the weft documents, never linker linkage.
+  const themesPerDoc = control.map((d) => [...new Set(piecesOf(d.text).map(themeOfPiece))]);
+  for (const themes of themesPerDoc) assert.equal(themes.length, 1);
+  assert.deepEqual(themesPerDoc.map((themes) => themes[0]),
+    ['alpha', 'alpha', 'beta', 'beta']);
+  // The three documents of each theme together hold every unit of that theme once.
+  const counts = pieceCounts(control);
+  assert.equal(counts.size, 6);
+  assert.equal([...counts.values()].every((n) => n === 1), true);
+});
+
 // --- Cycle 4: train-side only, eval units never leak -----------------------
 
 const leakWorld = () => {
@@ -258,13 +298,16 @@ test('overlapping split sides fail closed and write nothing', () => {
 
 // --- Cycle 5: multiset equality gate ---------------------------------------
 
-test('both arms carry the identical unit multiset', () => {
+test('all three arms carry the identical unit multiset', () => {
   const w = leakWorld();
   const r = runAssembly(w, ['--threshold', '0.7']);
   assert.equal(r.status, 0, r.stderr);
   const weft = pieceCounts(readJsonl(w, 'weft-documents.jsonl'));
   const random = pieceCounts(readJsonl(w, 'random-documents.jsonl'));
-  assert.deepEqual([...weft.entries()].sort(), [...random.entries()].sort());
+  const control = pieceCounts(readJsonl(w, 'theme-control-documents.jsonl'));
+  const sorted = (counts) => [...counts.entries()].sort();
+  assert.deepEqual(sorted(random), sorted(weft));
+  assert.deepEqual(sorted(control), sorted(weft));
   assert.equal(weft.size, 2);
   assert.equal(readJson(w, 'receipt.json').gates.unitMultisetEqual, true);
 });
@@ -309,7 +352,8 @@ test('two seeded runs are byte-identical', () => {
   const args = ['--threshold', '0.7', '--seed', '20261130'];
   assert.equal(runAssembly(w, args).status, 0);
   const first = {};
-  for (const name of ['weft-documents.jsonl', 'random-documents.jsonl', 'receipt.json']) {
+  for (const name of ['weft-documents.jsonl', 'random-documents.jsonl',
+    'theme-control-documents.jsonl', 'receipt.json']) {
     first[name] = fs.readFileSync(path.join(w.out, name));
   }
   assert.equal(runAssembly(w, args).status, 0);
@@ -338,13 +382,16 @@ test('the receipt records hashes, counts and gates but no unit text', () => {
   assert.equal(receipt.corpusReceiptSha256, sha256(path.join(w.dir, 'receipt.json')));
   assert.equal(receipt.pairsNpzSha256, sha256(w.npz));
   assert.equal(typeof receipt.tokenization, 'string');
-  for (const arm of ['weft', 'random']) {
+  assert.equal(receipt.armCount, 3);
+  for (const arm of ['weft', 'random', 'theme-control']) {
     for (const field of ['documents', 'units', 'chars']) {
       assert.equal(typeof receipt.counts[arm][field], 'number', arm + '.' + field);
     }
   }
   assert.equal(receipt.counts.weft.units, 2);
   assert.equal(receipt.counts.weft.documents, 1);
+  assert.equal(receipt.counts['theme-control'].units, 2);
+  assert.equal(receipt.counts['theme-control'].documents, 1);
   for (const field of ['components', 'singles', 'sizeMin', 'sizeMedian', 'sizeMax']) {
     assert.equal(typeof receipt.groupStats[field], 'number', field);
   }

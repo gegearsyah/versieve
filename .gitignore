@@ -74,6 +74,13 @@ results/weft-se-scores-*/*
 !results/weft-se-scores-*/*receipt.json
 !results/weft-se-pairs-*/*receipt.json
 
+# Stack Exchange eval questions and benchmark predictions are CC BY-SA text and
+# never committed; receipts stay trackable
+results/weft-se-evalq-*/*
+!results/weft-se-evalq-*/*receipt.json
+results/weft-se-bench-*/*
+!results/weft-se-bench-*/*receipt.json
+
 # trained weights live on disk for local analysis; digests are recorded in results/
 models/
 
