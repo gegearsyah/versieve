@@ -4,11 +4,11 @@
 Compiles one train-side unit multiset into three fine-tune corpora that differ
 only in assembly:
 
-  weft arm           units joined by linker-derived linkage: within each theme an
-                     edge exists when the linker link score clears --threshold,
-                     connected components become documents, and over-budget
-                     components split at unit boundaries. Never thread metadata,
-                     never the theme head.
+  weft arm           units joined by greedy complete linkage: within each theme
+                     the threshold-passing linker pairs are visited in descending
+                     score order, two components merge only when every cross pair
+                     clears --threshold, and over-budget components split at unit
+                     boundaries. Never thread metadata, never the theme head.
   random arm         the same units, seeded shuffled, cut into the same
                      per-document unit-count sequence so document count and
                      budget shape match.
@@ -191,13 +191,45 @@ def parse_pieces(text: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 def train_groups(train_units: dict, pair_keys, a, b, score, threshold: float):
-    """Connected components per theme over edges whose link score clears the rung.
+    """Greedy complete-linkage components per theme.
 
     Only pairs with both endpoints on the train side and in one theme count, so
     the corpus's ground-truth thread metadata and the theme head never shape a
-    document. Returns ordered component member-key lists and size stats.
+    document. Pairs are visited in descending score order; two components merge
+    only when every cross pair clears the rung. An absent pair is below the rung
+    by construction (the matrix is exhaustive within themes), so it blocks a
+    merge. Returns ordered component member-key lists, size stats and the
+    refused-merge count.
     """
+    import numpy as np
+
+    theme_of = {key: unit["theme"] for key, unit in train_units.items()}
+    key_index = {key: i for i, key in enumerate(pair_keys)}
+    key_count = len(pair_keys)
+
+    def pack(i: int, j: int) -> int:
+        return i * key_count + j if i < j else j * key_count + i
+
+    # Filter in numpy up front so a full exhaustive pair table never materializes as
+    # Python tuples; only same-theme train edges clearing the rung are kept.
+    mask = score >= threshold
+    keep_a, keep_b, keep_s = [], [], []
+    for pos in np.nonzero(mask)[0].tolist():
+        ia, ib = int(a[pos]), int(b[pos])
+        ka, kb = pair_keys[ia], pair_keys[ib]
+        if ka in theme_of and kb in theme_of and theme_of[ka] == theme_of[kb]:
+            keep_a.append(ia)
+            keep_b.append(ib)
+            keep_s.append(float(score[pos]))
+    edge_a = np.asarray(keep_a, dtype=np.int64)
+    edge_b = np.asarray(keep_b, dtype=np.int64)
+    order_by_score = np.argsort(-np.asarray(keep_s, dtype=np.float64), kind="stable")
+
+    # Compact threshold-passing pair set for the complete-linkage cross check.
+    passing = {pack(ia, ib) for ia, ib in zip(keep_a, keep_b)}
+
     parent = {key: key for key in train_units}
+    members = {key: [key] for key in train_units}
 
     def find(node: str) -> str:
         while parent[node] != node:
@@ -205,17 +237,39 @@ def train_groups(train_units: dict, pair_keys, a, b, score, threshold: float):
             node = parent[node]
         return node
 
-    theme_of = {key: unit["theme"] for key, unit in train_units.items()}
-    # Filter in numpy first so a full exhaustive pair table never materializes as
-    # Python lists; only edges clearing the rung reach the union-find loop.
-    mask = score >= threshold
-    for ia, ib in zip(a[mask].tolist(), b[mask].tolist()):
+    refused = 0
+    for pos in order_by_score.tolist():
+        ia, ib = int(edge_a[pos]), int(edge_b[pos])
         ka, kb = pair_keys[ia], pair_keys[ib]
-        if ka not in parent or kb not in parent or theme_of[ka] != theme_of[kb]:
-            continue
         ra, rb = find(ka), find(kb)
-        if ra != rb:
-            parent[rb] = ra
+        if ra == rb:
+            continue
+        ma, mb = members[ra], members[rb]
+        # Safety valve: a quadratic cross check on outsized blobs is refused.
+        if len(ma) * len(mb) > 40000:
+            refused += 1
+            continue
+        mergeable = True
+        for u in ma:
+            iu = key_index.get(u)
+            if iu is None:
+                mergeable = False
+                break
+            for v in mb:
+                iv = key_index.get(v)
+                if iv is None or pack(iu, iv) not in passing:
+                    mergeable = False
+                    break
+            if not mergeable:
+                break
+        if not mergeable:
+            continue
+        if len(ma) < len(mb):
+            ra, rb = rb, ra
+            ma, mb = mb, ma
+        parent[rb] = ra
+        members[ra].extend(mb)
+        del members[rb]
 
     grouped = defaultdict(list)
     for key in sorted(train_units):
@@ -234,7 +288,7 @@ def train_groups(train_units: dict, pair_keys, a, b, score, threshold: float):
         "sizeMedian": statistics.median(sizes) if sizes else 0,
         "sizeMax": max(sizes) if sizes else 0,
     }
-    return components, stats
+    return components, stats, refused
 
 
 def split_component(pieces: list[str], budget: int) -> list[list[str]]:
@@ -399,7 +453,7 @@ def run(args) -> int:
     if not train_units:
         raise NoTrainUnits("the train side holds no units")
 
-    components, group_stats = train_groups(
+    components, group_stats, refused_merges = train_groups(
         train_units, pair_keys, a, b, score, args.threshold)
 
     weft_documents, weft_meta = build_weft_arm(components, units, args.chunk_tokens)
@@ -430,6 +484,8 @@ def run(args) -> int:
             "seed": args.seed,
         },
         "threshold": args.threshold,
+        "linkage": "complete",
+        "refusedMerges": refused_merges,
         "chunkTokens": args.chunk_tokens,
         "tokenization": TOKENIZATION,
         "corpusReceiptSha256": sha256_file(Path(args.corpus_dir) / "receipt.json"),
@@ -448,8 +504,10 @@ def run(args) -> int:
             "themeCoherent": True,
         },
         "mechanicallyVerified": [
-            "documents are grouped by link score at or above the threshold, never by "
-            "corpus thread metadata or the theme head",
+            "documents are grouped by greedy complete linkage over pairs at or above "
+            "the threshold: a merge needs every cross pair above the rung, so a single "
+            "high edge never chains two blobs; never by corpus thread metadata or the "
+            "theme head",
             "units inside a group follow createdAt order with the unit key as a stable "
             "tie-break; groups never pack together",
             "each group larger than chunk-tokens splits at unit boundaries and an under "

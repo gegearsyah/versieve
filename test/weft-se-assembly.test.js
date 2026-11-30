@@ -140,18 +140,50 @@ test('weft groups linked units across threads and separates unlinked same-thread
 });
 
 test('a pair scoring exactly the threshold is linked (>= boundary)', () => {
-  const w = groupingWorld();
-  // At 0.5 the two 0.5 edges join u1-u2-u3 and u1-u4, so all four units merge.
+  const w = assemblyWorld('boundary', {
+    units: [
+      { key: 'u1', theme: 't', thread: 'thB', side: 'train', createdAt: '2020-01-01' },
+      { key: 'u2', theme: 't', thread: 'thC', side: 'train', createdAt: '2020-01-02' },
+    ],
+  });
+  writeNpz(w.npz, ['u1', 'u2'], [{ a: 0, b: 1, score: 0.5 }]);
   const at = runAssembly(w, ['--threshold', '0.5']);
   assert.equal(at.status, 0, at.stderr);
   const merged = readJsonl(w, 'weft-documents.jsonl');
   assert.equal(merged.length, 1);
-  assert.equal(merged[0].text, ['u1', 'u2', 'u3', 'u4']
-    .map((key) => formatPiece('t', 'question', 'body ' + key)).join(''));
-  // Just above 0.5 those edges drop, leaving the 0.9 pair alone.
+  assert.equal(merged[0].text, formatPiece('t', 'question', 'body u1')
+    + formatPiece('t', 'question', 'body u2'));
+  // Just above 0.5 the pair drops, leaving both units single.
   const above = runAssembly(w, ['--threshold', '0.5000001']);
   assert.equal(above.status, 0, above.stderr);
-  assert.equal(readJsonl(w, 'weft-documents.jsonl').length, 3);
+  assert.equal(readJsonl(w, 'weft-documents.jsonl').length, 2);
+});
+
+// --- Cycle 1b: complete linkage refuses a chaining merge -------------------
+
+test('complete linkage does not chain three threads through single high edges', () => {
+  const w = assemblyWorld('chain', {
+    units: [
+      { key: 'a', theme: 't', thread: 'thA', side: 'train', createdAt: '2020-01-01' },
+      { key: 'b', theme: 't', thread: 'thB', side: 'train', createdAt: '2020-01-02' },
+      { key: 'c', theme: 't', thread: 'thC', side: 'train', createdAt: '2020-01-03' },
+    ],
+  });
+  // Single linkage would chain a-b-c across the two high edges. Complete
+  // linkage merges a-b, then refuses b-c because the a-c cross pair is low.
+  writeNpz(w.npz, ['a', 'b', 'c'], [
+    { a: 0, b: 1, score: 0.9 },
+    { a: 1, b: 2, score: 0.9 },
+    { a: 0, b: 2, score: 0.1 },
+  ]);
+  const r = runAssembly(w, ['--threshold', '0.7']);
+  assert.equal(r.status, 0, r.stderr);
+  const docs = readJsonl(w, 'weft-documents.jsonl');
+  assert.equal(docs.length, 2);
+  assert.equal(docs[0].text, formatPiece('t', 'question', 'body a')
+    + formatPiece('t', 'question', 'body b'));
+  assert.equal(docs[1].text, formatPiece('t', 'question', 'body c'));
+  assert.equal(readJson(w, 'receipt.json').linkage, 'complete');
 });
 
 // --- Cycle 2: over-budget groups split at unit boundaries ------------------
@@ -351,14 +383,14 @@ test('two seeded runs are byte-identical', () => {
   const w = determinismWorld();
   const args = ['--threshold', '0.7', '--seed', '20261130'];
   assert.equal(runAssembly(w, args).status, 0);
-  const first = {};
+  const initial = {};
   for (const name of ['weft-documents.jsonl', 'random-documents.jsonl',
     'theme-control-documents.jsonl', 'receipt.json']) {
-    first[name] = fs.readFileSync(path.join(w.out, name));
+    initial[name] = fs.readFileSync(path.join(w.out, name));
   }
   assert.equal(runAssembly(w, args).status, 0);
-  for (const name of Object.keys(first)) {
-    assert.deepEqual(fs.readFileSync(path.join(w.out, name)), first[name], name);
+  for (const name of Object.keys(initial)) {
+    assert.deepEqual(fs.readFileSync(path.join(w.out, name)), initial[name], name);
   }
 });
 
@@ -376,6 +408,8 @@ test('the receipt records hashes, counts and gates but no unit text', () => {
   assert.equal(receipt.kind, 'weft-se-assembly-v1');
   assert.equal(receipt.seed, 7);
   assert.equal(receipt.threshold, 0.7);
+  assert.equal(receipt.linkage, 'complete');
+  assert.equal(receipt.refusedMerges, 0);
   assert.equal(receipt.chunkTokens, 512);
   assert.equal(receipt.args.threshold, 0.7);
   assert.equal(receipt.args.chunkTokens, 512);
