@@ -16,10 +16,11 @@ written on failure.
 Usage:
   python scripts/build-weft-linker-hierarchy.py --mode plan
   python scripts/build-weft-linker-hierarchy.py --mode run \
-      --units units.json --pairs pairs.json --threads threads.json --out receipt.json \
-      [--engine auto|reference|fast]
+      --units units.json --pairs pairs.json|pairs.npz --threads threads.json \
+      --out receipt.json [--engine auto|reference|fast]
   python scripts/build-weft-linker-hierarchy.py --mode compile \
-      --units units.json --pairs pairs.json --threads threads.json --out pairs.jsonl
+      --units units.json --pairs pairs.json|pairs.npz --threads threads.json \
+      --out pairs.jsonl
 """
 
 from __future__ import annotations
@@ -100,7 +101,54 @@ def load_units(path: str) -> dict:
             "k": meta.get("k", meta.get("prefilterK")), "path": str(path)}
 
 
+class PairArrays:
+    """An npz pair table: a unit key order, two endpoint index arrays, scores."""
+
+    def __init__(self, unit_keys, a, b, score):
+        self.unit_keys = list(unit_keys)
+        self.a = a
+        self.b = b
+        self.score = score
+
+    def __len__(self):
+        return int(self.a.size)
+
+    def values(self):
+        # The reference engine and the dict shaped helpers consume this shape.
+        keys = self.unit_keys
+        for ia, ib, value in zip(self.a, self.b, self.score):
+            yield {"a": keys[int(ia)], "b": keys[int(ib)], "linkScore": float(value)}
+
+
+def load_pairs_npz(path: str) -> dict:
+    import numpy as np
+
+    p = Path(path)
+    if not p.is_file():
+        raise PairsUnavailable(f"pairs file is missing: {p}")
+    try:
+        with np.load(p, allow_pickle=False) as data:
+            keys = [str(key) for key in data["unitKeys"]]
+            a = np.asarray(data["a"], dtype=np.int64)
+            b = np.asarray(data["b"], dtype=np.int64)
+            score = np.asarray(data["linkScore"], dtype=np.float64)
+    except KeyError as exc:
+        raise PairsUnavailable(f"npz pair table is missing the {exc} array")
+    except Exception as exc:  # noqa: BLE001
+        raise PairsUnavailable(f"npz pair table is unreadable: {exc}")
+    if not (a.size == b.size == score.size):
+        raise PairsUnavailable("npz endpoint and score arrays differ in length")
+    if a.size and (int(a.min()) < 0 or int(b.min()) < 0
+                   or int(a.max()) >= len(keys) or int(b.max()) >= len(keys)):
+        raise PairsUnavailable("npz endpoint index points outside the unit key table")
+    lo, hi = np.minimum(a, b), np.maximum(a, b)
+    return {"pairs": PairArrays(keys, lo, hi, score), "modelSha256": None,
+            "k": None, "path": str(path)}
+
+
 def load_pairs(path: str) -> dict:
+    if str(path).lower().endswith(".npz"):
+        return load_pairs_npz(path)
     raw = _read_json(path, "pairs")
     body = raw if isinstance(raw, list) else raw.get("pairs", [])
     meta = raw if isinstance(raw, dict) else {}
@@ -210,9 +258,14 @@ def agglomerate_ladder(rungs: list[float], clusters_init: list[list[str]], pairs
     if not pairs:
         state = lambda: [sorted(m) for m in members.values()]
         return [state() for _ in ordered_rungs]
-    ia = np.fromiter((index[p["a"]] for p in pairs.values()), dtype=np.int64, count=len(pairs))
-    ib = np.fromiter((index[p["b"]] for p in pairs.values()), dtype=np.int64, count=len(pairs))
-    score = np.fromiter((p["linkScore"] for p in pairs.values()), dtype=np.float64, count=len(pairs))
+    if isinstance(pairs, PairArrays):
+        if pairs.unit_keys != keys:
+            raise PairsUnavailable("the npz unit key order does not match the units file")
+        ia, ib, score = pairs.a, pairs.b, pairs.score
+    else:
+        ia = np.fromiter((index[p["a"]] for p in pairs.values()), dtype=np.int64, count=len(pairs))
+        ib = np.fromiter((index[p["b"]] for p in pairs.values()), dtype=np.int64, count=len(pairs))
+        score = np.fromiter((p["linkScore"] for p in pairs.values()), dtype=np.float64, count=len(pairs))
     span = max(1, len(clusters_init))
     level = 0
     merges = 0
@@ -308,6 +361,8 @@ def theme_purity(clusters: list[list[str]], unit_theme: dict, threads: dict,
     One owner scan and one pair scan replace the per cluster pair scan, so the
     cost stays linear in the pool instead of multiplying by the cluster count.
     """
+    if isinstance(pairs, PairArrays):
+        return theme_purity_arrays(clusters, unit_theme, threads, pairs)
     owner = {}
     for index, cluster in enumerate(clusters):
         for key in cluster:
@@ -325,6 +380,38 @@ def theme_purity(clusters: list[list[str]], unit_theme: dict, threads: dict,
     return tally
 
 
+def theme_purity_arrays(clusters: list[list[str]], unit_theme: dict, threads: dict,
+                        pairs: PairArrays) -> dict:
+    import numpy as np
+
+    index = {key: i for i, key in enumerate(pairs.unit_keys)}
+    owner = np.full(len(pairs.unit_keys), -1, dtype=np.int64)
+    for cluster_index, cluster in enumerate(clusters):
+        if cluster:
+            owner[[index[key] for key in cluster]] = cluster_index
+    a, b = pairs.a, pairs.b
+    owner_a, owner_b = owner[a], owner[b]
+    inside = (owner_a == owner_b) & (owner_a >= 0)
+    thread_ids = {tid: i for i, tid in enumerate(
+        sorted({value for value in threads.values() if value is not None}))}
+    tids = np.full(len(pairs.unit_keys), -1, dtype=np.int64)
+    for key, tid in threads.items():
+        if tid is not None and key in index:
+            tids[index[key]] = thread_ids[tid]
+    same = inside & (tids[a] == tids[b]) & (tids[a] >= 0)
+    themes = sorted({dominant_theme(cluster, unit_theme) for cluster in clusters},
+                    key=lambda t: (t is not None, str(t)))
+    rank = {theme: i for i, theme in enumerate(themes)}
+    cluster_rank = np.asarray([rank[dominant_theme(cluster, unit_theme)]
+                               for cluster in clusters], dtype=np.int64)
+    counts = np.bincount(cluster_rank[owner_a[np.flatnonzero(inside)]],
+                         minlength=len(themes))
+    same_counts = np.bincount(cluster_rank[owner_a[np.flatnonzero(same)]],
+                              minlength=len(themes))
+    return {themes[i]: [int(counts[i]), int(same_counts[i])]
+            for i in range(len(themes)) if counts[i]}
+
+
 def resolve_engine(choice: str) -> str:
     if choice == "reference":
         return "reference"
@@ -337,11 +424,61 @@ def resolve_engine(choice: str) -> str:
     return "fast"
 
 
+def split_pairs_by_theme(pairs, unit_keys: list[str], unit_theme: dict):
+    """Partition a theme disjoint pool into per theme sub pools.
+
+    When every pair stays inside one theme, each theme agglomerates on its own
+    and the rung snapshots are the union of the per theme snapshots. None means
+    the pool carries cross theme pairs, so the caller runs one global ladder.
+    """
+    import numpy as np
+
+    themes = sorted({unit_theme.get(key) for key in unit_keys},
+                    key=lambda t: (t is not None, str(t)))
+    rank = {theme: i for i, theme in enumerate(themes)}
+    unit_rank = np.asarray([rank[unit_theme.get(key)] for key in unit_keys],
+                           dtype=np.int64)
+    if isinstance(pairs, PairArrays):
+        if pairs.unit_keys != unit_keys:
+            return None
+        rank_a, rank_b = unit_rank[pairs.a], unit_rank[pairs.b]
+        if not np.array_equal(rank_a, rank_b):
+            return None
+    else:
+        for p in pairs.values():
+            if unit_theme.get(p["a"]) != unit_theme.get(p["b"]):
+                return None
+    groups = []
+    for theme in themes:
+        selected = np.flatnonzero(unit_rank == rank[theme]).tolist()
+        members = [unit_keys[i] for i in selected]
+        if isinstance(pairs, PairArrays):
+            keep = rank_a == rank[theme]
+            remap = np.full(len(unit_keys), -1, dtype=np.int64)
+            remap[selected] = np.arange(len(selected), dtype=np.int64)
+            sub = PairArrays(members, remap[pairs.a[keep]], remap[pairs.b[keep]],
+                             pairs.score[keep])
+        else:
+            member_set = set(members)
+            sub = {key: p for key, p in pairs.items() if p["a"] in member_set}
+        groups.append((members, sub))
+    return groups
+
+
 def fit_levels(rungs: list[float], clusters_init: list[list[str]], pairs: dict,
                unit_theme: dict, threads: dict, engine: str = "reference"):
     ordered = sorted(rungs, reverse=True)
     if engine == "fast":
-        clusters_by_level = agglomerate_ladder(ordered, clusters_init, pairs)
+        unit_keys = [cluster[0] for cluster in clusters_init]
+        groups = split_pairs_by_theme(pairs, unit_keys, unit_theme)
+        if groups is None:
+            clusters_by_level = agglomerate_ladder(ordered, clusters_init, pairs)
+        else:
+            per_theme = [agglomerate_ladder(ordered, [[key] for key in members], sub)
+                         for members, sub in groups]
+            clusters_by_level = [
+                [cluster for snapshots in per_theme for cluster in snapshots[level]]
+                for level in range(len(ordered))]
     else:
         clusters_by_level = [agglomerate(rung, clusters_init, pairs) for rung in ordered]
     levels, purity_by_level = [], []
@@ -378,6 +515,8 @@ def operative_rungs(levels: list[dict], purity_by_level: list[dict], themes: lis
 # ---------------------------------------------------------------------------
 
 def prefilter_recall(unit_keys: list[str], threads: dict, pairs: dict) -> dict:
+    if isinstance(pairs, PairArrays):
+        return prefilter_recall_npz(unit_keys, threads, pairs)
     true_pairs = 0
     kept = 0
     by_thread = {}
@@ -391,6 +530,35 @@ def prefilter_recall(unit_keys: list[str], threads: dict, pairs: dict) -> dict:
                 if pair_key(members[i], members[j]) in pairs:
                     kept += 1
     recall = (kept / true_pairs) if true_pairs else 1.0
+    return {"truePositivePairs": true_pairs, "keptPositivePairs": kept, "recall": recall}
+
+
+def prefilter_recall_npz(unit_keys: list[str], threads: dict, pairs: PairArrays) -> dict:
+    import numpy as np
+
+    index = {key: i for i, key in enumerate(pairs.unit_keys)}
+    if any(key not in index for key in unit_keys):
+        raise PairsUnavailable("a unit key is absent from the npz unit key table")
+    by_thread = {}
+    for key in unit_keys:
+        if key in threads:
+            by_thread.setdefault(threads[key], []).append(index[key])
+    count = len(pairs.unit_keys)
+    queries = []
+    for members in by_thread.values():
+        for i in range(len(members)):
+            for j in range(i + 1, len(members)):
+                lo, hi = members[i], members[j]
+                if lo > hi:
+                    lo, hi = hi, lo
+                queries.append(lo * count + hi)
+    true_pairs = len(queries)
+    if not true_pairs:
+        return {"truePositivePairs": 0, "keptPositivePairs": 0, "recall": 1.0}
+    codes = pairs.a * count + pairs.b
+    found = np.isin(codes, np.asarray(queries, dtype=np.int64), assume_unique=True)
+    kept = int(found.sum())
+    recall = kept / true_pairs
     return {"truePositivePairs": true_pairs, "keptPositivePairs": kept, "recall": recall}
 
 

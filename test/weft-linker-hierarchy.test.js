@@ -244,10 +244,12 @@ test('the vectorized engine reproduces the reference receipt byte for byte', () 
   for (let i = 0; i < size; i += 1) {
     const key = 'u' + String(i).padStart(4, '0');
     const thread = Math.floor(i / threadSize);
-    units.push({ key, theme: 't', textPreview: 'unit ' + key });
+    units.push({ key, theme: 't' + (thread % 3), textPreview: 'unit ' + key });
     threads[key] = 'th-' + String(thread).padStart(3, '0');
   }
   // Quantized scores keep exact ties frequent, exercising the pinned tie-break.
+  // Every pair stays inside one thread, so the pool is theme disjoint and the
+  // fast engine splits it by theme.
   for (let i = 0; i < size; i += 1) {
     const gi = Math.floor(i / threadSize);
     for (let j = i + 1; j < size; j += 1) {
@@ -256,8 +258,6 @@ test('the vectorized engine reproduces the reference receipt byte for byte', () 
       const keyB = 'u' + String(j).padStart(4, '0');
       if (gi === gj) {
         pairs.push({ a: keyA, b: keyB, linkScore: 0.9 - 0.01 * ((i * 7 + j * 13) % 3), pairType: 'x' });
-      } else if ((i * 31 + j * 17) % 97 === 0) {
-        pairs.push({ a: keyA, b: keyB, linkScore: 0.2, pairType: 'x' });
       }
     }
   }
@@ -271,6 +271,40 @@ test('the vectorized engine reproduces the reference receipt byte for byte', () 
   const fast = run([...base, '--engine', 'fast', '--out', fastOut]);
   assert.equal(fast.status, 0, fast.stderr);
   assert.deepEqual(fs.readFileSync(fastOut), fs.readFileSync(refOut));
+});
+
+test('an npz pair table produces the same receipt as the json pair table', () => {
+  const w = world('npz', {
+    units: ['a', 'b', 'c', 'd'].map((k) => ({ key: k, theme: 't', textPreview: k })),
+    pairs: [
+      { a: 'a', b: 'b', linkScore: 0.5, pairType: 'x' },
+      { a: 'c', b: 'd', linkScore: 0.5, pairType: 'x' },
+      { a: 'b', b: 'c', linkScore: 0.25, pairType: 'x' },
+    ],
+    threads: { a: 't1', b: 't1', c: 't2', d: 't2' },
+  });
+  const npzFile = path.join(w.dir, 'pairs.npz');
+  const helper = path.join(w.dir, 'mk-pairs-npz.py');
+  fs.writeFileSync(helper, [
+    'import sys',
+    'import numpy as np',
+    "keys = np.asarray(['a', 'b', 'c', 'd'])",
+    'a = np.asarray([0, 2, 1], dtype=np.int32)',
+    'b = np.asarray([1, 3, 2], dtype=np.int32)',
+    'score = np.asarray([0.5, 0.5, 0.25], dtype=np.float32)',
+    'np.savez(sys.argv[1], unitKeys=keys, a=a, b=b, linkScore=score)',
+  ].join('\n'));
+  const made = spawnSync(PYTHON, [helper, npzFile], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(made.status, 0, made.stderr);
+  const base = ['--mode', 'run', '--units', w.units, '--threads', w.threads,
+    '--engine', 'fast', '--thresholds', '0.4'];
+  const jsonOut = path.join(w.dir, 'json-receipt.json');
+  const npzOut = path.join(w.dir, 'npz-receipt.json');
+  const jsonRun = run([...base, '--pairs', w.pairs, '--out', jsonOut]);
+  assert.equal(jsonRun.status, 0, jsonRun.stderr);
+  const npzRun = run([...base, '--pairs', npzFile, '--out', npzOut]);
+  assert.equal(npzRun.status, 0, npzRun.stderr);
+  assert.deepEqual(fs.readFileSync(npzOut), fs.readFileSync(jsonOut));
 });
 
 test('two runs against the same inputs are byte-identical', () => {

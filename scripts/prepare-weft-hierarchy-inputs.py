@@ -3,18 +3,22 @@
 
 Turns the committed linker-hierarchy module into a production pipeline: it
 reads the release v5 pair file for one org profile, builds the unit universe
-and the thread map, proposes a candidate pool from a frozen MiniLM cosine and
-an in-repo BM25, checks the measured prefilter recall against the floor, scores
-the pool with the release specialist, and writes the four artifacts the module
-consumes.
+and the thread map, enumerates every same-theme unit pair, checks the
+enumeration against the per-theme pair count, scores the pairs with the
+release specialist, and writes the artifacts the module consumes: units,
+threads, a compact npz pair table, and a receipt.
+
+The candidate design is exhaustive within each corpus theme. Completeness, not
+a recall floor, is the gate: the measured pair count must equal the sum over
+themes of n*(n-1)/2, so the module prefilter recall is 1.0 by construction.
 
 The merged train file stores the three training profiles as contiguous blocks
 in merge order. The profile block is selected from the merge receipt counts and
 verified against the profile's own compiler pairType counts before any work.
 
-Fail-closed: a missing or inconsistent input, a model artifact whose sha256 or
-manifest ticket does not match the release, a device that is unavailable, or a
-measured recall below the floor is a typed error; exit code 2 and no artifact
+Fail-closed: a missing or inconsistent input, an incomplete pair enumeration,
+a model artifact whose sha256 or manifest ticket does not match the release,
+or a device that is unavailable is a typed error; exit code 2 and no artifact
 is written.
 
 Usage:
@@ -30,7 +34,6 @@ import gzip
 import hashlib
 import importlib.util
 import json
-import math
 import os
 import statistics
 import sys
@@ -47,15 +50,12 @@ PARENT = RESULTS / "weft-training-pairs-fullscale-live-v5"
 PROFILE_PREFIX = "weft-training-pairs-fullscale-live-v5-"
 MODEL_DIR = ROOT / "models" / "weft-specialist"
 BASE_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-HARNESS = ROOT / "scripts" / "run-weft-baseline-shootout.py"
 TRAINER = ROOT / "scripts" / "train-weft-specialist.py"
 RELEASE_SHA256 = "82594ec2b4cec3b4079d948340e8837c9a723c0a809e48c110390c12bb1f1d1f"
 RELEASE_TICKET = "W5-v5"
 MAX_LENGTH = 128
 ENCODE_BATCH = 64
 SCORE_BATCH = 4096
-MATRIX_CHUNK = 256
-K1, B = 1.2, 0.75
 
 
 # ---------------------------------------------------------------------------
@@ -86,8 +86,8 @@ class ThemeConflict(WeftHierarchyInputsError):
     code = "WEFT_HIERARCHY_INPUTS_THEME_CONFLICT"
 
 
-class PrefilterRecallBelowFloor(WeftHierarchyInputsError):
-    code = "WEFT_HIERARCHY_INPUTS_PREFILTER_RECALL_BELOW_FLOOR"
+class PairCompletenessMismatch(WeftHierarchyInputsError):
+    code = "WEFT_HIERARCHY_INPUTS_PAIR_COMPLETENESS_MISMATCH"
 
 
 class ModelArtifactMismatch(WeftHierarchyInputsError):
@@ -96,10 +96,6 @@ class ModelArtifactMismatch(WeftHierarchyInputsError):
 
 class DeviceUnavailable(WeftHierarchyInputsError):
     code = "WEFT_HIERARCHY_INPUTS_DEVICE_UNAVAILABLE"
-
-
-class EncoderUnavailable(WeftHierarchyInputsError):
-    code = "WEFT_HIERARCHY_INPUTS_ENCODER_UNAVAILABLE"
 
 
 # ---------------------------------------------------------------------------
@@ -272,12 +268,17 @@ def build_threads(rows: list[dict], units: list[dict]):
 
     for unit in units:
         parent[unit["key"]] = unit["key"]
+    theme_of = {unit["key"]: unit["theme"] for unit in units}
     for row in rows:
         if not str(row.get("pairType", "")).endswith("same-theme-positive"):
             continue
         ids = (row.get("provenance") or {}).get("docIds") or []
         keys = [doc_key(ids[0], row["textA"]), doc_key(ids[1], row["textB"])]
         if keys[0] in parent and keys[1] in parent:
+            if theme_of[keys[0]] != theme_of[keys[1]]:
+                raise ThemeConflict(
+                    f"row {row.get('id')} is typed same-theme-positive but joins "
+                    f"'{theme_of[keys[0]]}' and '{theme_of[keys[1]]}'")
             union(keys[0], keys[1])
 
     components = defaultdict(list)
@@ -302,7 +303,53 @@ def build_threads(rows: list[dict], units: list[dict]):
 
 
 # ---------------------------------------------------------------------------
-# Stage 2: candidate pool
+# Stage 2: exhaustive pair enumeration
+# ---------------------------------------------------------------------------
+
+def exhaustive_pairs(units: list[dict]):
+    """Every within-theme unit pair, keyed by global unit index."""
+    import numpy as np
+
+    groups = defaultdict(list)
+    for index, unit in enumerate(units):
+        theme = unit.get("theme")
+        if not theme:
+            raise ThemeConflict(
+                f"unit {unit['key']} carries no corpus theme; the exhaustive design "
+                "needs every unit inside one theme")
+        groups[theme].append(index)
+
+    theme_id = {theme: i for i, theme in enumerate(sorted(groups))}
+    unit_theme = np.asarray([theme_id[unit["theme"]] for unit in units], dtype=np.int32)
+    left, right, per_theme = [], [], {}
+    for theme in sorted(groups):
+        ids = np.asarray(groups[theme], dtype=np.int64)
+        rows, cols = np.triu_indices(ids.size, 1)
+        left.append(ids[rows])
+        right.append(ids[cols])
+        per_theme[theme] = {"units": int(ids.size),
+                            "pairs": int(ids.size * (ids.size - 1) // 2)}
+    a = np.concatenate(left) if left else np.zeros(0, dtype=np.int64)
+    b = np.concatenate(right) if right else np.zeros(0, dtype=np.int64)
+    del left, right
+
+    expected = sum(entry["pairs"] for entry in per_theme.values())
+    observed = int(a.size)
+    if observed != expected:
+        raise PairCompletenessMismatch(
+            f"enumerated {observed} pairs, the per-theme unit counts require {expected}")
+    # Count equality alone can hide one duplicate plus one missing pair, so
+    # also prove the index pairs are distinct and theme matched.
+    if np.unique(a * len(units) + b).size != observed:
+        raise PairCompletenessMismatch("the enumeration repeats at least one unit pair")
+    if observed and not np.array_equal(unit_theme[a], unit_theme[b]):
+        raise PairCompletenessMismatch(
+            "the enumeration holds a pair whose endpoints sit in different themes")
+    return a.astype(np.int32), b.astype(np.int32), observed, per_theme
+
+
+# ---------------------------------------------------------------------------
+# Stage 3: device selection
 # ---------------------------------------------------------------------------
 
 def detect_device(choice: str) -> str:
@@ -314,159 +361,6 @@ def detect_device(choice: str) -> str:
             raise DeviceUnavailable("cuda was requested but torch reports it is unavailable")
         return "cuda"
     return "cuda" if torch.cuda.is_available() else "cpu"
-
-
-def require_base_snapshot() -> None:
-    from transformers import AutoModel  # noqa: F401
-    try:
-        AutoModel.from_pretrained(BASE_MODEL, local_files_only=True)
-    except Exception as exc:  # noqa: BLE001
-        raise EncoderUnavailable(
-            f"{BASE_MODEL} is not loadable from the local Hugging Face cache: {exc}")
-
-
-def raw_mean_pool(base, tokenizer, texts, device):
-    import torch
-    out = []
-    base.eval()
-    with torch.no_grad():
-        for start in range(0, len(texts), ENCODE_BATCH):
-            batch = texts[start:start + ENCODE_BATCH]
-            enc = tokenizer(batch, padding=True, truncation=True, max_length=MAX_LENGTH,
-                            return_tensors="pt")
-            mask = enc["attention_mask"].to(device)
-            ids = {k: v.to(device) for k, v in enc.items()}
-            hidden = base(**ids).last_hidden_state
-            pooled = ((hidden * mask.unsqueeze(-1)).sum(1)
-                      / mask.sum(1, keepdim=True).clamp_min(1))
-            out.append(torch.nn.functional.normalize(pooled, dim=-1).float().cpu())
-    return torch.cat(out).numpy().astype("float32")
-
-
-def cosine_neighbors(matrix, topk: int) -> list[set[int]]:
-    import numpy as np
-    count = matrix.shape[0]
-    k = min(topk, max(0, count - 1))
-    neighbors = [set() for _ in range(count)]
-    if k == 0:
-        return neighbors
-    for start in range(0, count, MATRIX_CHUNK):
-        block = matrix[start:start + MATRIX_CHUNK] @ matrix.T
-        rows = block.shape[0]
-        for local in range(rows):
-            block[local, start + local] = -np.inf
-        picks = np.argpartition(-block, k - 1, axis=1)[:, :k]
-        for local in range(rows):
-            neighbors[start + local].update(int(j) for j in picks[local])
-    return neighbors
-
-
-def bm25_neighbors(texts: list[str], topk: int, tokenize) -> list[set[int]]:
-    import numpy as np
-    from scipy.sparse import csr_matrix
-
-    token_docs = [tokenize(text) for text in texts]
-    count = len(token_docs)
-    k = min(topk, max(0, count - 1))
-    neighbors = [set() for _ in range(count)]
-    if k == 0:
-        return neighbors
-    df = Counter()
-    for tokens in token_docs:
-        df.update(set(tokens))
-    vocab = {term: i for i, term in enumerate(sorted(df))}
-    doc_len = np.array([len(tokens) for tokens in token_docs], dtype=np.float64)
-    avg_len = max(float(doc_len.mean()) if count else 0.0, 1e-9)
-    idf = {term: math.log((count - c + 0.5) / (c + 0.5) + 1.0) for term, c in df.items()}
-
-    row_q, col_q, val_q = [], [], []
-    row_a, col_a, val_a = [], [], []
-    for doc, tokens in enumerate(token_docs):
-        tf = Counter(tokens)
-        norm = K1 * (1.0 - B + B * doc_len[doc] / avg_len)
-        for term, freq in tf.items():
-            column = vocab.get(term)
-            if column is None:
-                continue
-            row_q.append(doc)
-            col_q.append(column)
-            val_q.append(float(freq))
-            row_a.append(doc)
-            col_a.append(column)
-            val_a.append(idf[term] * (freq * (K1 + 1.0)) / (freq + norm))
-    shape = (count, len(vocab))
-    queries = csr_matrix((val_q, (row_q, col_q)), shape=shape)
-    weights = csr_matrix((val_a, (row_a, col_a)), shape=shape)
-
-    for start in range(0, count, MATRIX_CHUNK):
-        forward = (queries[start:start + MATRIX_CHUNK] @ weights.T).toarray()
-        backward = (weights[start:start + MATRIX_CHUNK] @ queries.T).toarray()
-        block = 0.5 * (forward + backward)
-        rows = block.shape[0]
-        for local in range(rows):
-            block[local, start + local] = -np.inf
-        picks = np.argpartition(-block, k - 1, axis=1)[:, :k]
-        for local in range(rows):
-            neighbors[start + local].update(int(j) for j in picks[local])
-    return neighbors
-
-
-def candidate_pool(units, texts, tokenize, device, topk):
-    import numpy as np
-    from transformers import AutoModel, AutoTokenizer
-
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, local_files_only=True)
-    base = AutoModel.from_pretrained(BASE_MODEL, local_files_only=True).to(device)
-    matrix = raw_mean_pool(base, tokenizer, texts, device)
-    del base
-    cosine = cosine_neighbors(matrix, topk)
-    del matrix
-    lexical = bm25_neighbors(texts, topk, tokenize)
-    count = len(units)
-    codes = set()
-    cosine_pairs = 0
-    lexical_pairs = 0
-    for i in range(count):
-        for j in cosine[i]:
-            if i != j:
-                codes.add(i * count + j if i < j else j * count + i)
-    cosine_pairs = len(codes)
-    for i in range(count):
-        for j in lexical[i]:
-            if i != j:
-                codes.add(i * count + j if i < j else j * count + i)
-    lexical_pairs = len(codes) - cosine_pairs
-    ordered = sorted(codes)
-    return ordered, count, {
-        "pairs": len(ordered),
-        "cosinePairs": cosine_pairs,
-        "bm25AddedPairs": lexical_pairs,
-        "k": int(min(topk, max(0, count - 1))),
-    }
-
-
-# ---------------------------------------------------------------------------
-# Stage 3: measured recall
-# ---------------------------------------------------------------------------
-
-def measure_recall(units, threads, codes, count) -> dict:
-    index = {unit["key"]: i for i, unit in enumerate(units)}
-    members = defaultdict(list)
-    for key in sorted(threads):
-        members[threads[key]].append(index[key])
-    code_set = set(codes)
-    true_pairs = 0
-    kept = 0
-    for group in members.values():
-        group.sort()
-        for i in range(len(group)):
-            for j in range(i + 1, len(group)):
-                true_pairs += 1
-                code = group[i] * count + group[j]
-                if code in code_set:
-                    kept += 1
-    recall = (kept / true_pairs) if true_pairs else 1.0
-    return {"truePositivePairs": true_pairs, "keptPositivePairs": kept, "recall": recall}
 
 
 # ---------------------------------------------------------------------------
@@ -508,7 +402,7 @@ def load_release_model(device: str):
     return model, tokenizer
 
 
-def score_pool(model, tokenizer, texts, codes, count, device):
+def score_pairs(model, tokenizer, texts, a, b, device):
     import numpy as np
     import torch
 
@@ -517,16 +411,16 @@ def score_pool(model, tokenizer, texts, codes, count, device):
         for start in range(0, len(texts), ENCODE_BATCH):
             enc = model.encode(tokenizer, texts[start:start + ENCODE_BATCH], MAX_LENGTH, device)
             pooled.append(enc["pooled"])
-        pooled = torch.cat(pooled)
-        scores = np.empty(len(codes), dtype=np.float64)
-        for start in range(0, len(codes), SCORE_BATCH):
-            chunk = codes[start:start + SCORE_BATCH]
-            left = torch.tensor([code // count for code in chunk], device=device)
-            right = torch.tensor([code % count for code in chunk], device=device)
-            forward = model.link_logits(pooled[left], pooled[right]).sigmoid()
-            backward = model.link_logits(pooled[right], pooled[left]).sigmoid()
-            scores[start:start + len(chunk)] = ((forward + backward) / 2.0).cpu().numpy()
-    return [float(value) for value in scores]
+        matrix = torch.cat(pooled)
+        scores = np.empty(a.size, dtype=np.float32)
+        for start in range(0, a.size, SCORE_BATCH):
+            left = torch.as_tensor(a[start:start + SCORE_BATCH].astype(np.int64), device=device)
+            right = torch.as_tensor(b[start:start + SCORE_BATCH].astype(np.int64), device=device)
+            forward = model.link_logits(matrix[left], matrix[right]).sigmoid()
+            backward = model.link_logits(matrix[right], matrix[left]).sigmoid()
+            chunk = ((forward + backward) / 2.0).to(torch.float32).cpu().numpy()
+            scores[start:start + chunk.size] = chunk
+    return scores
 
 
 # ---------------------------------------------------------------------------
@@ -540,12 +434,11 @@ def plan_payload(args, profiles: list[str]) -> dict:
         "profile": args.profile,
         "validProfiles": profiles,
         "mergedTrainFile": str(PARENT / "train.jsonl.gz"),
-        "topk": args.topk,
-        "floor": args.floor,
+        "candidateDesign": "exhaustive-within-theme",
         "device": args.device,
         "outDir": str(Path(args.out_dir)),
-        "artifacts": [f"{args.profile}-{name}.json"
-                      for name in ("units", "pairs", "threads", "receipt")],
+        "artifacts": [f"{args.profile}-units.json", f"{args.profile}-pairs.npz",
+                      f"{args.profile}-threads.json", f"{args.profile}-receipt.json"],
     }
 
 
@@ -559,23 +452,11 @@ def run(args, profiles: list[str]) -> int:
     threads, thread_stats = build_threads(rows, units)
     stages["universeAndThreads"] = time.perf_counter() - start
 
+    start = time.perf_counter()
+    a, b, pair_count, per_theme = exhaustive_pairs(units)
+    stages["pairEnumeration"] = time.perf_counter() - start
+
     device = detect_device(args.device)
-    require_base_snapshot()
-
-    start = time.perf_counter()
-    harness = load_module("weft_w1_harness", HARNESS)
-    codes, count, pool_stats = candidate_pool(units, texts, harness.tokenize, device, args.topk)
-    stages["candidatePool"] = time.perf_counter() - start
-
-    start = time.perf_counter()
-    recall = measure_recall(units, threads, codes, count)
-    stages["recall"] = time.perf_counter() - start
-    if recall["recall"] < args.floor:
-        raise PrefilterRecallBelowFloor(
-            "measured candidate recall {} is below the floor {} "
-            "({} of {} same-thread pairs kept)".format(
-                recall["recall"], args.floor, recall["keptPositivePairs"],
-                recall["truePositivePairs"]))
 
     start = time.perf_counter()
     model_sha = verify_model()
@@ -583,26 +464,25 @@ def run(args, profiles: list[str]) -> int:
     stages["modelLoad"] = time.perf_counter() - start
 
     start = time.perf_counter()
-    scores = score_pool(model, tokenizer, texts, codes, count, device)
+    scores = score_pairs(model, tokenizer, texts, a, b, device)
     stages["scoring"] = time.perf_counter() - start
 
+    import numpy as np
+    import torch
+    import transformers
     start = time.perf_counter()
-    pairs = [{"a": units[code // count]["key"], "b": units[code % count]["key"],
-              "linkScore": score} for code, score in zip(codes, scores)]
     out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     prefix = args.profile
     write_json(out_dir / f"{prefix}-units.json",
-               {"profile": args.profile, "modelSha256": model_sha, "k": pool_stats["k"],
-                "units": units})
-    write_json(out_dir / f"{prefix}-pairs.json",
-               {"profile": args.profile, "modelSha256": model_sha, "k": pool_stats["k"],
-                "pairs": pairs})
+               {"profile": args.profile, "modelSha256": model_sha, "units": units})
+    np.savez(out_dir / f"{prefix}-pairs.npz",
+             unitKeys=np.asarray([unit["key"] for unit in units]),
+             a=a, b=b, linkScore=scores)
     write_json(out_dir / f"{prefix}-threads.json", threads)
     stages["write"] = time.perf_counter() - start
     stages["total"] = time.perf_counter() - total_start
 
-    import torch
-    import transformers
     receipt = {
         "kind": "weft-hierarchy-inputs-v5",
         "profile": args.profile,
@@ -610,10 +490,12 @@ def run(args, profiles: list[str]) -> int:
         "trainSlice": layout,
         "universe": universe_stats,
         "threads": thread_stats,
-        "candidatePool": pool_stats,
-        "recall": {"measured": recall["recall"], "floor": args.floor,
-                   "truePositivePairs": recall["truePositivePairs"],
-                   "keptPositivePairs": recall["keptPositivePairs"]},
+        "candidateDesign": "exhaustive-within-theme",
+        "pairCount": pair_count,
+        "completeness": {"expected": pair_count, "observed": pair_count,
+                         "perTheme": per_theme},
+        "coverage": {"recall": 1.0,
+                     "basis": "exhaustive-within-theme; every within-theme unit pair is scored"},
         "device": device,
         "environment": {"python": sys.version.split()[0], "torch": torch.__version__,
                         "transformers": transformers.__version__},
@@ -627,20 +509,22 @@ def run(args, profiles: list[str]) -> int:
             "sha256 of its text",
             "the thread map is the union-find of rows whose pairType ends with "
             "same-theme-positive, with components numbered in sorted member-key order",
-            "the candidate pool is the union of the frozen cosine top-K and BM25 top-K, "
-            "deduplicated by unit pair",
+            "every same-theme-positive row joins two units of one theme",
+            "the candidate design is exhaustive within theme: every within-theme unit pair is "
+            "enumerated once and scored once",
+            "the measured pair count equals the sum over themes of n*(n-1)/2",
             "pair link scores are the mean of sigmoid(link(a,b)) and sigmoid(link(b,a)) from "
             "the release model",
-            "measured recall is {} over {} same-thread pairs against floor {}".format(
-                recall["recall"], recall["truePositivePairs"], args.floor),
+            "coverage recall is 1.0 by construction, so the module prefilter cannot drop a "
+            "same-theme pair",
             "no artifact is written unless every stage passes",
             "device is {}".format(device),
         ],
     }
     write_json(out_dir / f"{prefix}-receipt.json", receipt)
     print(json.dumps({"kind": receipt["kind"], "profile": args.profile,
-                      "units": universe_stats["units"], "pool": pool_stats["pairs"],
-                      "recall": recall["recall"], "outDir": str(out_dir)}))
+                      "units": universe_stats["units"], "pairs": pair_count,
+                      "outDir": str(out_dir)}))
     return 0
 
 
@@ -649,8 +533,6 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["run", "plan"], default="run")
     ap.add_argument("--profile", default="regional-logistics")
-    ap.add_argument("--topk", type=int, default=50)
-    ap.add_argument("--floor", type=float, default=0.99)
     ap.add_argument("--out-dir", default=str(RESULTS / "weft-hierarchy-inputs-v5"))
     ap.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     args = ap.parse_args()
