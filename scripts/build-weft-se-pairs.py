@@ -20,6 +20,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import hashlib
 import json
 import random
@@ -138,26 +139,38 @@ def sample_same_theme(side_units: dict, cap: int, rng: random.Random):
                     pairs.append((anchor, candidate))
         return pairs, size
 
-    # Round-robin one pair per thread pair so no single thread pair dominates.
-    rng.shuffle(thread_pairs)
-    cursors = {}
-    pairs = []
-    while len(pairs) < k:
-        progressed = False
+    # Uniform over the exhaustive cross-thread same-theme unit-pair population:
+    # draw a thread pair weighted by its unit count, then a unit from each side.
+    cumulative, running = [], 0
+    for theme, thread_a, thread_b in thread_pairs:
+        running += len(by_theme[theme][thread_a]) * len(by_theme[theme][thread_b])
+        cumulative.append(running)
+
+    seen, pairs, draws = set(), [], 0
+    limit = max(1000 * k, 100000)
+    while len(pairs) < k and draws < limit:
+        draws += 1
+        index = bisect.bisect_right(cumulative, rng.randrange(size))
+        theme, thread_a, thread_b = thread_pairs[index]
+        keys_a, keys_b = by_theme[theme][thread_a], by_theme[theme][thread_b]
+        pair = (keys_a[rng.randrange(len(keys_a))],
+                keys_b[rng.randrange(len(keys_b))])
+        if pair in seen:
+            continue
+        seen.add(pair)
+        pairs.append(pair)
+    if len(pairs) < k:
+        # shortcut: near-exhaustive caps defeat rejection sampling; sorted scan only then
         for theme, thread_a, thread_b in thread_pairs:
-            thread_map = by_theme[theme]
-            keys_a, keys_b = thread_map[thread_a], thread_map[thread_b]
-            index = cursors.get((theme, thread_a, thread_b), 0)
-            if index >= len(keys_a) * len(keys_b):
-                continue
-            cursors[(theme, thread_a, thread_b)] = index + 1
-            i, j = divmod(index, len(keys_b))
-            pairs.append((keys_a[i], keys_b[j]))
-            progressed = True
-            if len(pairs) == k:
-                break
-        if not progressed:
-            break
+            keys_a, keys_b = by_theme[theme][thread_a], by_theme[theme][thread_b]
+            for anchor in keys_a:
+                for candidate in keys_b:
+                    if (anchor, candidate) in seen:
+                        continue
+                    seen.add((anchor, candidate))
+                    pairs.append((anchor, candidate))
+                    if len(pairs) == k:
+                        return pairs, size
     return pairs, size
 
 

@@ -1,0 +1,349 @@
+{
+  "kind": "weft-specialist-training",
+  "schemaVersion": 1,
+  "appendOnly": true,
+  "entries": [
+    {
+      "runId": "17828715365fb302a933033f34ce621585e43dbf5bdf70445748d6d0566f3486",
+      "ticket": "SE1-linker-10ep",
+      "status": "ran",
+      "createdAt": "2026-11-30T07:23:38.869870+00:00",
+      "seeds": {
+        "python": 20261130,
+        "numpy": 20261130,
+        "torch": 20261130,
+        "evaluation": 20261130,
+        "resampleSeed": 20261130
+      },
+      "baseEncoder": {
+        "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+        "digest": "c45358b5788ba09030325a414213b3d0fba26804780985481934cf95a505a8df",
+        "license": "Apache-2.0",
+        "licenseVerifiedFrom": "results/weft-baselines.json entry 2 (W1), model digest recorded there",
+        "parameterCount": 23156610,
+        "initialization": "fine-tuned from local open-encoder weights, never from scratch"
+      },
+      "trainingData": {
+        "trainPath": "results/weft-se-pairs-sqa/train.jsonl",
+        "trainSha256": "5c5763a890388a081787f28834ba04bd6bc9bddfa44ed197f6d887c8dc0543ac",
+        "trainRawSha256": "5c5763a890388a081787f28834ba04bd6bc9bddfa44ed197f6d887c8dc0543ac",
+        "receiptPath": "results/weft-se-pairs-sqa/receipt.json",
+        "receiptSha256": "f403e18dfaa15f108597381e8e6e0e8fecda9b3d4d0613224594dcd58dad5e43",
+        "lineEndings": "LF-normalized digest (matches the W2 receipt on a CRLF checkout)",
+        "pairCount": 150000,
+        "scale": "se-fullscale",
+        "byPairType": {
+          "se-different-theme-negative": 50000,
+          "se-same-theme-different-thread-negative": 50000,
+          "se-same-thread-positive": 50000
+        }
+      },
+      "hyperparameters": {
+        "epochs": 10,
+        "batchSize": 16,
+        "learningRateBase": 5e-05,
+        "learningRateHeads": 0.001,
+        "weightDecay": 0.01,
+        "gradClip": 1.0,
+        "maxLength": 128,
+        "optimizer": "AdamW",
+        "temperature": 0.07,
+        "positiveWeight": 1.5,
+        "hardNegativeTopK": 3,
+        "hubPower": 0.5,
+        "lossWeights": {
+          "linkBce": 1.0,
+          "crossclrContrastive": 0.5,
+          "evidenceProxy": 0.2
+        },
+        "themeDim": 128,
+        "headHidden": 256,
+        "anchorSetMax": 4,
+        "architecture": "MiniLM-L6 encoder + anchor-set pooling + link-logit MLP + theme projection + token evidence head",
+        "excludedByTicket": "identity adversary, set-conditioning term, triangle term"
+      },
+      "environment": {
+        "device": "cuda",
+        "cudaAvailable": true,
+        "cudaVersion": "12.6",
+        "gpuCount": 1,
+        "gpuNames": [
+          "NVIDIA GeForce RTX 4070 Laptop GPU"
+        ],
+        "torch": "2.9.1+cu126",
+        "transformers": "4.57.6",
+        "python": "3.12.4",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "kaggle": false,
+        "computeDisclosure": "GPU run on 1 x NVIDIA GeForce RTX 4070 Laptop GPU; Kaggle recipe uses 2x Tesla T4"
+      },
+      "training": {
+        "epochsRun": 10,
+        "lossHistory": [
+          {
+            "epoch": 1,
+            "loss": 1.6296240722052255,
+            "linkBce": 0.3758314798740546,
+            "crossclr": 0.8249509650993347,
+            "evidence": 4.206585485712687
+          },
+          {
+            "epoch": 2,
+            "loss": 1.458536959848404,
+            "linkBce": 0.2564117192062239,
+            "crossclr": 0.7216435246658325,
+            "evidence": 4.206517334302267
+          },
+          {
+            "epoch": 3,
+            "loss": 1.3633571507851283,
+            "linkBce": 0.19116097979856034,
+            "crossclr": 0.6601506015984218,
+            "evidence": 4.210604290568034
+          },
+          {
+            "epoch": 4,
+            "loss": 1.2991577695131302,
+            "linkBce": 0.14930515348660914,
+            "crossclr": 0.6159236922415098,
+            "evidence": 4.20945378557841
+          },
+          {
+            "epoch": 5,
+            "loss": 1.259073608563741,
+            "linkBce": 0.12285872783940247,
+            "crossclr": 0.5892458310842514,
+            "evidence": 4.207959762903849
+          },
+          {
+            "epoch": 6,
+            "loss": 1.2254921765025457,
+            "linkBce": 0.10469927413710828,
+            "crossclr": 0.5564895866648356,
+            "evidence": 4.212740487111409
+          },
+          {
+            "epoch": 7,
+            "loss": 1.1929217331425348,
+            "linkBce": 0.08822622424212352,
+            "crossclr": 0.5254159242550532,
+            "evidence": 4.20993767133077
+          },
+          {
+            "epoch": 8,
+            "loss": 1.174713455394109,
+            "linkBce": 0.08118211823007385,
+            "crossclr": 0.5031663687769572,
+            "evidence": 4.209740702870687
+          },
+          {
+            "epoch": 9,
+            "loss": 1.1526249904839199,
+            "linkBce": 0.07134412953551587,
+            "crossclr": 0.47815527442177136,
+            "evidence": 4.211016058019002
+          },
+          {
+            "epoch": 10,
+            "loss": 1.137634916156133,
+            "linkBce": 0.0680916013402716,
+            "crossclr": 0.4565073446456591,
+            "evidence": 4.206448148231506
+          }
+        ],
+        "wallSeconds": 6887.7593059999635,
+        "parameters": 23156610
+      },
+      "evaluation": null,
+      "artifact": {
+        "path": "models/weft-specialist-se",
+        "bytes": 93611046,
+        "fileCount": 6,
+        "sha256": "2e497fc82f4c2f87863c51de3f7e8fe1bb986069178a830bcc23300612de9400",
+        "unquantized": true,
+        "note": "Quantization-aware export is W5; this artifact is the un-quantized specialist."
+      },
+      "notes": [
+        "Bare specialist only: no identity adversary, no set-conditioning term, no triangle term.",
+        "Anchors are one chunk per pair in this run; the interface accepts up to four.",
+        "W2 pairs carry no evidence-span labels, so the evidence head is trained with a token-similarity proxy; no evidence-F1 is claimed.",
+        "Threshold selection is in-sample on the evaluation pairs for both sides (W1 convention, disclosed)."
+      ],
+      "harnessEval": "skipped (--skip-harness-eval), SE lane #83",
+      "args": {
+        "skipHarnessEval": true
+      }
+    },
+    {
+      "runId": "b2911ff2e308614e4b7bee0e213bce4b2b78b3d55f12e972e5e936a0a697c464",
+      "ticket": "SE2-linker-10ep",
+      "status": "ran",
+      "createdAt": "2026-11-30T09:28:30.564214+00:00",
+      "seeds": {
+        "python": 20261130,
+        "numpy": 20261130,
+        "torch": 20261130,
+        "evaluation": 20261130,
+        "resampleSeed": 20261130
+      },
+      "baseEncoder": {
+        "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+        "digest": "c45358b5788ba09030325a414213b3d0fba26804780985481934cf95a505a8df",
+        "license": "Apache-2.0",
+        "licenseVerifiedFrom": "results/weft-baselines.json entry 2 (W1), model digest recorded there",
+        "parameterCount": 23156610,
+        "initialization": "fine-tuned from local open-encoder weights, never from scratch"
+      },
+      "trainingData": {
+        "trainPath": "results/weft-se-pairs-sqa/train.jsonl",
+        "trainSha256": "c609326f38c5b142086e647a99f147e64fd7dfc928bf07f47ca286184be80088",
+        "trainRawSha256": "c609326f38c5b142086e647a99f147e64fd7dfc928bf07f47ca286184be80088",
+        "receiptPath": "results/weft-se-pairs-sqa/receipt.json",
+        "receiptSha256": "f403e18dfaa15f108597381e8e6e0e8fecda9b3d4d0613224594dcd58dad5e43",
+        "lineEndings": "LF-normalized digest (matches the W2 receipt on a CRLF checkout)",
+        "pairCount": 150000,
+        "scale": "se-fullscale",
+        "byPairType": {
+          "se-different-theme-negative": 50000,
+          "se-same-theme-different-thread-negative": 50000,
+          "se-same-thread-positive": 50000
+        }
+      },
+      "hyperparameters": {
+        "epochs": 10,
+        "batchSize": 16,
+        "learningRateBase": 5e-05,
+        "learningRateHeads": 0.001,
+        "weightDecay": 0.01,
+        "gradClip": 1.0,
+        "maxLength": 128,
+        "optimizer": "AdamW",
+        "temperature": 0.07,
+        "positiveWeight": 1.5,
+        "hardNegativeTopK": 3,
+        "hubPower": 0.5,
+        "lossWeights": {
+          "linkBce": 1.0,
+          "crossclrContrastive": 0.5,
+          "evidenceProxy": 0.2
+        },
+        "themeDim": 128,
+        "headHidden": 256,
+        "anchorSetMax": 4,
+        "architecture": "MiniLM-L6 encoder + anchor-set pooling + link-logit MLP + theme projection + token evidence head",
+        "excludedByTicket": "identity adversary, set-conditioning term, triangle term"
+      },
+      "environment": {
+        "device": "cuda",
+        "cudaAvailable": true,
+        "cudaVersion": "12.6",
+        "gpuCount": 1,
+        "gpuNames": [
+          "NVIDIA GeForce RTX 4070 Laptop GPU"
+        ],
+        "torch": "2.9.1+cu126",
+        "transformers": "4.57.6",
+        "python": "3.12.4",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "kaggle": false,
+        "computeDisclosure": "GPU run on 1 x NVIDIA GeForce RTX 4070 Laptop GPU; Kaggle recipe uses 2x Tesla T4"
+      },
+      "training": {
+        "epochsRun": 10,
+        "lossHistory": [
+          {
+            "epoch": 1,
+            "loss": 1.6947396717007954,
+            "linkBce": 0.4199744506675005,
+            "crossclr": 0.8670245392290751,
+            "evidence": 4.206264694163004
+          },
+          {
+            "epoch": 2,
+            "loss": 1.5581456157430014,
+            "linkBce": 0.3214091510305802,
+            "crossclr": 0.7896165394496918,
+            "evidence": 4.209640913759867
+          },
+          {
+            "epoch": 3,
+            "loss": 1.4719786149644851,
+            "linkBce": 0.25585427359307805,
+            "crossclr": 0.7480891521215439,
+            "evidence": 4.210398767369588
+          },
+          {
+            "epoch": 4,
+            "loss": 1.407071108229955,
+            "linkBce": 0.206594253428448,
+            "crossclr": 0.7166788920911153,
+            "evidence": 4.210686984405518
+          },
+          {
+            "epoch": 5,
+            "loss": 1.3556753827349346,
+            "linkBce": 0.17052000571003495,
+            "crossclr": 0.6868504353109995,
+            "evidence": 4.208650738449097
+          },
+          {
+            "epoch": 6,
+            "loss": 1.3192266031249364,
+            "linkBce": 0.14522301908564889,
+            "crossclr": 0.6649258436584473,
+            "evidence": 4.207703247833252
+          },
+          {
+            "epoch": 7,
+            "loss": 1.2883982867129644,
+            "linkBce": 0.12692813093943764,
+            "crossclr": 0.6394309927781423,
+            "evidence": 4.208773238194784
+          },
+          {
+            "epoch": 8,
+            "loss": 1.2626447582054139,
+            "linkBce": 0.11264132325359309,
+            "crossclr": 0.6160926459614435,
+            "evidence": 4.209785500488281
+          },
+          {
+            "epoch": 9,
+            "loss": 1.2417476387055715,
+            "linkBce": 0.10203243476845748,
+            "crossclr": 0.595749295009772,
+            "evidence": 4.209202721328736
+          },
+          {
+            "epoch": 10,
+            "loss": 1.2220544592761993,
+            "linkBce": 0.09555809701304674,
+            "crossclr": 0.5710429687094688,
+            "evidence": 4.204874331817627
+          }
+        ],
+        "wallSeconds": 6623.790784900077,
+        "parameters": 23156610
+      },
+      "evaluation": null,
+      "artifact": {
+        "path": "models/weft-specialist-se",
+        "bytes": 93611046,
+        "fileCount": 6,
+        "sha256": "e56acb2099d1f6aa7fa13a5f0963e27b57de52d29dac1670c949a516dd379b43",
+        "unquantized": true,
+        "note": "Quantization-aware export is W5; this artifact is the un-quantized specialist."
+      },
+      "notes": [
+        "Bare specialist only: no identity adversary, no set-conditioning term, no triangle term.",
+        "Anchors are one chunk per pair in this run; the interface accepts up to four.",
+        "W2 pairs carry no evidence-span labels, so the evidence head is trained with a token-similarity proxy; no evidence-F1 is claimed.",
+        "Threshold selection is in-sample on the evaluation pairs for both sides (W1 convention, disclosed)."
+      ],
+      "harnessEval": "skipped (--skip-harness-eval), SE lane #83",
+      "args": {
+        "skipHarnessEval": true
+      }
+    }
+  ]
+}

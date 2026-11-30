@@ -1,0 +1,602 @@
+{
+  "args": {
+    "batchSize": 8192,
+    "corpusDir": "results/weft-se-corpus-sqa",
+    "modelDir": "models/weft-specialist-se",
+    "out": "results/weft-se-scores-sqa"
+  },
+  "corpusReceiptSha256": "49fa22a236106bc2a46b08f35755b56da5ded8cf97c8bc0950bf7d72ef9079f3",
+  "device": "cuda",
+  "kind": "weft-se-scores-v1",
+  "linkScore": "0.5*(sigmoid(link(a,b))+sigmoid(link(b,a)))",
+  "modelSha256": "c7347c76c70066ccc64c86a53678592f41fd03393fb7b15998885683229c3885",
+  "pairCount": 35657368,
+  "perTheme": {
+    "acceptance-testing": {
+      "pairs": 18915,
+      "units": 195
+    },
+    "agile": {
+      "pairs": 108345,
+      "units": 466
+    },
+    "agile-testing": {
+      "pairs": 55278,
+      "units": 333
+    },
+    "android": {
+      "pairs": 112575,
+      "units": 475
+    },
+    "android-automation": {
+      "pairs": 19503,
+      "units": 198
+    },
+    "angular": {
+      "pairs": 45150,
+      "units": 301
+    },
+    "api": {
+      "pairs": 29403,
+      "units": 243
+    },
+    "api-testing": {
+      "pairs": 40470,
+      "units": 285
+    },
+    "appium": {
+      "pairs": 134940,
+      "units": 520
+    },
+    "application-software-testing": {
+      "pairs": 38781,
+      "units": 279
+    },
+    "assert": {
+      "pairs": 28920,
+      "units": 241
+    },
+    "automated-testing": {
+      "pairs": 3069003,
+      "units": 2478
+    },
+    "aws": {
+      "pairs": 15753,
+      "units": 178
+    },
+    "bdd": {
+      "pairs": 56953,
+      "units": 338
+    },
+    "browser-automation": {
+      "pairs": 856086,
+      "units": 1309
+    },
+    "browsers": {
+      "pairs": 88831,
+      "units": 422
+    },
+    "bug-report": {
+      "pairs": 224785,
+      "units": 671
+    },
+    "c#": {
+      "pairs": 780625,
+      "units": 1250
+    },
+    "career-development": {
+      "pairs": 120295,
+      "units": 491
+    },
+    "certification": {
+      "pairs": 31375,
+      "units": 251
+    },
+    "chrome": {
+      "pairs": 72390,
+      "units": 381
+    },
+    "chromedriver": {
+      "pairs": 200661,
+      "units": 634
+    },
+    "coded-ui-tests": {
+      "pairs": 21945,
+      "units": 210
+    },
+    "continuous-integration": {
+      "pairs": 84666,
+      "units": 412
+    },
+    "coverage": {
+      "pairs": 52975,
+      "units": 326
+    },
+    "cross-browser-testing": {
+      "pairs": 39060,
+      "units": 280
+    },
+    "css-selectors": {
+      "pairs": 57291,
+      "units": 339
+    },
+    "csv-file": {
+      "pairs": 17955,
+      "units": 190
+    },
+    "cucumber": {
+      "pairs": 110685,
+      "units": 471
+    },
+    "cypress": {
+      "pairs": 85905,
+      "units": 415
+    },
+    "data-driven": {
+      "pairs": 26106,
+      "units": 229
+    },
+    "database": {
+      "pairs": 47586,
+      "units": 309
+    },
+    "debugging": {
+      "pairs": 37128,
+      "units": 273
+    },
+    "defect-tracking": {
+      "pairs": 162165,
+      "units": 570
+    },
+    "desktop-application": {
+      "pairs": 28680,
+      "units": 240
+    },
+    "development-process": {
+      "pairs": 69378,
+      "units": 373
+    },
+    "documentation": {
+      "pairs": 93528,
+      "units": 433
+    },
+    "e2e": {
+      "pairs": 30381,
+      "units": 247
+    },
+    "eclipse": {
+      "pairs": 121278,
+      "units": 493
+    },
+    "email": {
+      "pairs": 23436,
+      "units": 217
+    },
+    "end-to-end": {
+      "pairs": 23436,
+      "units": 217
+    },
+    "excel": {
+      "pairs": 44253,
+      "units": 298
+    },
+    "exception": {
+      "pairs": 53301,
+      "units": 327
+    },
+    "exploratory": {
+      "pairs": 75855,
+      "units": 390
+    },
+    "firefoxdriver": {
+      "pairs": 56616,
+      "units": 337
+    },
+    "functional": {
+      "pairs": 83845,
+      "units": 410
+    },
+    "grid": {
+      "pairs": 12561,
+      "units": 159
+    },
+    "gui": {
+      "pairs": 40755,
+      "units": 286
+    },
+    "hp-alm": {
+      "pairs": 9180,
+      "units": 136
+    },
+    "hp-uft": {
+      "pairs": 10878,
+      "units": 148
+    },
+    "integration-testing": {
+      "pairs": 64620,
+      "units": 360
+    },
+    "interview": {
+      "pairs": 309291,
+      "units": 787
+    },
+    "ios": {
+      "pairs": 55611,
+      "units": 334
+    },
+    "istqb": {
+      "pairs": 54946,
+      "units": 332
+    },
+    "jasmine": {
+      "pairs": 27966,
+      "units": 237
+    },
+    "java": {
+      "pairs": 2926990,
+      "units": 2420
+    },
+    "javascript": {
+      "pairs": 261003,
+      "units": 723
+    },
+    "jenkins": {
+      "pairs": 90525,
+      "units": 426
+    },
+    "jira": {
+      "pairs": 11935,
+      "units": 155
+    },
+    "jmeter": {
+      "pairs": 958420,
+      "units": 1385
+    },
+    "jmeter-plugins": {
+      "pairs": 134940,
+      "units": 520
+    },
+    "json": {
+      "pairs": 18528,
+      "units": 193
+    },
+    "junit": {
+      "pairs": 146611,
+      "units": 542
+    },
+    "katalon": {
+      "pairs": 17955,
+      "units": 190
+    },
+    "learning": {
+      "pairs": 243951,
+      "units": 699
+    },
+    "load-testing": {
+      "pairs": 533028,
+      "units": 1033
+    },
+    "loadrunner": {
+      "pairs": 11026,
+      "units": 149
+    },
+    "management": {
+      "pairs": 63903,
+      "units": 358
+    },
+    "manual-testing": {
+      "pairs": 1481781,
+      "units": 1722
+    },
+    "maven": {
+      "pairs": 35511,
+      "units": 267
+    },
+    "metrics": {
+      "pairs": 74305,
+      "units": 386
+    },
+    "mobile": {
+      "pairs": 193753,
+      "units": 623
+    },
+    "mobile-automation": {
+      "pairs": 79800,
+      "units": 400
+    },
+    "mock": {
+      "pairs": 14706,
+      "units": 172
+    },
+    "mstest": {
+      "pairs": 12403,
+      "units": 158
+    },
+    "mtm": {
+      "pairs": 4095,
+      "units": 91
+    },
+    "nodejs": {
+      "pairs": 20503,
+      "units": 203
+    },
+    "nunit": {
+      "pairs": 41041,
+      "units": 287
+    },
+    "open-source": {
+      "pairs": 20503,
+      "units": 203
+    },
+    "page-factory": {
+      "pairs": 21736,
+      "units": 209
+    },
+    "page-objects": {
+      "pairs": 416328,
+      "units": 913
+    },
+    "performance": {
+      "pairs": 149331,
+      "units": 547
+    },
+    "performance-testing": {
+      "pairs": 105111,
+      "units": 459
+    },
+    "php": {
+      "pairs": 16110,
+      "units": 180
+    },
+    "pom": {
+      "pairs": 19701,
+      "units": 199
+    },
+    "postman": {
+      "pairs": 48516,
+      "units": 312
+    },
+    "programmer-relations": {
+      "pairs": 263175,
+      "units": 726
+    },
+    "protractor": {
+      "pairs": 183315,
+      "units": 606
+    },
+    "python": {
+      "pairs": 1157481,
+      "units": 1522
+    },
+    "qa-developer": {
+      "pairs": 86736,
+      "units": 417
+    },
+    "qa-process": {
+      "pairs": 50721,
+      "units": 319
+    },
+    "qa-role": {
+      "pairs": 172578,
+      "units": 588
+    },
+    "qtp": {
+      "pairs": 24753,
+      "units": 223
+    },
+    "quality-assessment": {
+      "pairs": 43956,
+      "units": 297
+    },
+    "quality-assurance": {
+      "pairs": 84666,
+      "units": 412
+    },
+    "quality-center": {
+      "pairs": 41328,
+      "units": 288
+    },
+    "ranorex": {
+      "pairs": 6786,
+      "units": 117
+    },
+    "regression-testing": {
+      "pairs": 165025,
+      "units": 575
+    },
+    "requirements-validation": {
+      "pairs": 30628,
+      "units": 248
+    },
+    "rest": {
+      "pairs": 36585,
+      "units": 271
+    },
+    "rest-api": {
+      "pairs": 20706,
+      "units": 204
+    },
+    "rest-assured": {
+      "pairs": 26565,
+      "units": 231
+    },
+    "robotframework": {
+      "pairs": 152628,
+      "units": 553
+    },
+    "ruby": {
+      "pairs": 44551,
+      "units": 299
+    },
+    "scrum": {
+      "pairs": 85905,
+      "units": 415
+    },
+    "security-testing": {
+      "pairs": 61425,
+      "units": 351
+    },
+    "selenium": {
+      "pairs": 3386503,
+      "units": 2603
+    },
+    "selenium-ide": {
+      "pairs": 226801,
+      "units": 674
+    },
+    "selenium-webdriver": {
+      "pairs": 3488761,
+      "units": 2642
+    },
+    "selenium-webdriver-c#": {
+      "pairs": 84255,
+      "units": 411
+    },
+    "selenium2": {
+      "pairs": 1631721,
+      "units": 1807
+    },
+    "selenium3": {
+      "pairs": 66795,
+      "units": 366
+    },
+    "soapui": {
+      "pairs": 13530,
+      "units": 165
+    },
+    "specflow": {
+      "pairs": 22366,
+      "units": 212
+    },
+    "sql": {
+      "pairs": 29890,
+      "units": 245
+    },
+    "standards": {
+      "pairs": 17205,
+      "units": 186
+    },
+    "stress-testing": {
+      "pairs": 17766,
+      "units": 189
+    },
+    "tdd": {
+      "pairs": 40186,
+      "units": 284
+    },
+    "team": {
+      "pairs": 48828,
+      "units": 313
+    },
+    "team-management": {
+      "pairs": 53628,
+      "units": 328
+    },
+    "techniques": {
+      "pairs": 45753,
+      "units": 303
+    },
+    "terminology": {
+      "pairs": 334153,
+      "units": 818
+    },
+    "test-automation-framework": {
+      "pairs": 451725,
+      "units": 951
+    },
+    "test-data": {
+      "pairs": 73153,
+      "units": 383
+    },
+    "test-design": {
+      "pairs": 695610,
+      "units": 1180
+    },
+    "test-management": {
+      "pairs": 421821,
+      "units": 919
+    },
+    "test-planning": {
+      "pairs": 94395,
+      "units": 435
+    },
+    "test-report": {
+      "pairs": 33930,
+      "units": 261
+    },
+    "test-strategy": {
+      "pairs": 231540,
+      "units": 681
+    },
+    "testcase": {
+      "pairs": 277140,
+      "units": 745
+    },
+    "testing-team": {
+      "pairs": 79800,
+      "units": 400
+    },
+    "testlink": {
+      "pairs": 15753,
+      "units": 178
+    },
+    "testng": {
+      "pairs": 952890,
+      "units": 1381
+    },
+    "tfs": {
+      "pairs": 19701,
+      "units": 199
+    },
+    "tools": {
+      "pairs": 395605,
+      "units": 890
+    },
+    "training": {
+      "pairs": 62128,
+      "units": 353
+    },
+    "uiautomation": {
+      "pairs": 114003,
+      "units": 478
+    },
+    "unit-tests": {
+      "pairs": 220116,
+      "units": 664
+    },
+    "user-acceptance-testing": {
+      "pairs": 52003,
+      "units": 323
+    },
+    "visualstudio": {
+      "pairs": 73153,
+      "units": 383
+    },
+    "web": {
+      "pairs": 52326,
+      "units": 324
+    },
+    "web-application": {
+      "pairs": 215496,
+      "units": 657
+    },
+    "web-service": {
+      "pairs": 27730,
+      "units": 236
+    },
+    "webdriver": {
+      "pairs": 930930,
+      "units": 1365
+    },
+    "windows": {
+      "pairs": 21528,
+      "units": 208
+    },
+    "xpath": {
+      "pairs": 1540890,
+      "units": 1756
+    }
+  },
+  "themeCount": 146,
+  "unitCount": 74406
+}

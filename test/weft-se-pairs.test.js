@@ -242,13 +242,13 @@ test('two seeded runs are byte-identical', () => {
   const w = allTypes();
   const args = ['--pairs-per-type', '2', '--eval-pairs-per-type', '2'];
   assert.equal(runWorld(w, args).status, 0);
-  const first = {};
+  const baseline = {};
   for (const name of ['train.jsonl', 'eval.jsonl', 'receipt.json']) {
-    first[name] = fs.readFileSync(path.join(w.out, name));
+    baseline[name] = fs.readFileSync(path.join(w.out, name));
   }
   assert.equal(runWorld(w, args).status, 0);
-  for (const name of Object.keys(first)) {
-    assert.deepEqual(fs.readFileSync(path.join(w.out, name)), first[name], name);
+  for (const name of Object.keys(baseline)) {
+    assert.deepEqual(fs.readFileSync(path.join(w.out, name)), baseline[name], name);
   }
 });
 
@@ -309,7 +309,38 @@ test('every emitted row matches the trainer pair contract', () => {
     for (const theme of row.provenance.themes) assert.equal(typeof theme, 'string');
     assert.equal(typeof row.pairType, 'string');
   }
-  const first = rows[0];
-  assert.ok(first.id.startsWith('train-'));
-  assert.equal(typeof first.provenance.themes[0], 'string');
+  const headRow = rows[0];
+  assert.ok(headRow.id.startsWith('train-'));
+  assert.equal(typeof headRow.provenance.themes[0], 'string');
+});
+
+// --- Cycle 9: same-theme negatives span deep units, not only heads ------
+// Each train alpha thread has one head unit (a0/b0/c0, the lowest key) plus
+// four deep units, so the cross-thread population is 75 pairs. Under the
+// retired round-robin cursor the fifteen pairs it reached before advancing an
+// anchor all kept a head unit on the anchor side; uniform sampling has no such
+// head bias, so a cap of fifteen must reach deep/deep pairs (fixed seed).
+const deepWorld = () => corpusWorld('deep-units', {
+  threads: [
+    { key: 'a', theme: 'alpha', side: 'train', units: ['a0', 'a1', 'a2', 'a3', 'a4'].map((key) => ({ key })) },
+    { key: 'b', theme: 'alpha', side: 'train', units: ['b0', 'b1', 'b2', 'b3', 'b4'].map((key) => ({ key })) },
+    { key: 'c', theme: 'alpha', side: 'train', units: ['c0', 'c1', 'c2', 'c3', 'c4'].map((key) => ({ key })) },
+    { key: 'd', theme: 'beta', side: 'train', units: ['d0', 'd1', 'd2', 'd3', 'd4'].map((key) => ({ key })) },
+    { key: 'f', theme: 'alpha', side: 'eval', units: ['f0', 'f1', 'f2', 'f3', 'f4'].map((key) => ({ key })) },
+    { key: 'g', theme: 'alpha', side: 'eval', units: ['g0', 'g1', 'g2', 'g3', 'g4'].map((key) => ({ key })) },
+    { key: 'i', theme: 'beta', side: 'eval', units: ['i0', 'i1', 'i2', 'i3', 'i4'].map((key) => ({ key })) },
+  ],
+});
+
+test('same-theme negatives sample deep units, not only each thread head', () => {
+  const w = deepWorld();
+  const r = runWorld(w, ['--pairs-per-type', '15', '--eval-pairs-per-type', '15']);
+  assert.equal(r.status, 0, r.stderr);
+  const sameTheme = readJsonl(w, 'train.jsonl')
+    .filter((row) => row.pairType === 'se-same-theme-different-thread-negative');
+  assert.equal(sameTheme.length, 15);
+  const heads = new Set(['a0', 'b0', 'c0']);
+  const deepPairs = sameTheme.filter((row) => pairKeys(row).every((key) => !heads.has(key)));
+  assert.ok(deepPairs.length > 0,
+    'expected at least one deep/deep pair, got ' + sortedPairs(sameTheme).join(', '));
 });
