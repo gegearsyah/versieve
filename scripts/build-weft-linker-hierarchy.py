@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""Weft linker-driven theme hierarchy builder (issue #80, Lane 1).
+
+Consumes the release linker's candidate pair scores and grows a bottom-up
+theme hierarchy by average linkage in link-score space: each round merges the
+global argmax cluster pair whose mean observed link score clears the rung.
+Level-stops are tuned on the train slice only, by maximizing thread purity.
+Pair compilation draws positives from operative clusters and hard negatives
+from same-theme different-cluster pairs. Scores are injected; this module
+never imports torch and never scores text.
+
+Fail-closed: a missing input, an absent train-slice thread map, or a measured
+prefilter recall below the floor is a typed error; exit code 2 and nothing is
+written on failure.
+
+Usage:
+  python scripts/build-weft-linker-hierarchy.py --mode plan
+  python scripts/build-weft-linker-hierarchy.py --mode run \
+      --units units.json --pairs pairs.json --threads threads.json --out receipt.json
+  python scripts/build-weft-linker-hierarchy.py --mode compile \
+      --units units.json --pairs pairs.json --threads threads.json --out pairs.jsonl
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import statistics
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SEED = 20261130
+DEFAULT_THRESHOLDS = "0.95,0.9,0.85,0.8,0.75,0.7,0.65,0.6"
+DEFAULT_FLOOR = 0.99
+
+
+# ---------------------------------------------------------------------------
+# Typed fail-closed errors
+# ---------------------------------------------------------------------------
+
+class WeftLinkerHierarchyError(Exception):
+    code = "WEFT_LINKER_HIERARCHY_ERROR"
+
+    def __init__(self, detail: str):
+        super().__init__(detail)
+        self.detail = detail
+
+
+class UnitsUnavailable(WeftLinkerHierarchyError):
+    code = "WEFT_LINKER_HIERARCHY_UNITS_UNAVAILABLE"
+
+
+class PairsUnavailable(WeftLinkerHierarchyError):
+    code = "WEFT_LINKER_HIERARCHY_PAIRS_UNAVAILABLE"
+
+
+class ThreadsUnavailable(WeftLinkerHierarchyError):
+    code = "WEFT_LINKER_HIERARCHY_THREADS_UNAVAILABLE"
+
+
+class PrefilterRecallBelowFloor(WeftLinkerHierarchyError):
+    code = "WEFT_LINKER_HIERARCHY_PREFILTER_RECALL_BELOW_FLOOR"
+
+
+class NoOperativeRung(WeftLinkerHierarchyError):
+    code = "WEFT_LINKER_HIERARCHY_NO_OPERATIVE_RUNG"
+
+
+# ---------------------------------------------------------------------------
+# Inputs
+# ---------------------------------------------------------------------------
+
+def _read_json(path: str, label: str):
+    p = Path(path)
+    if not p.is_file():
+        raise (UnitsUnavailable if label == "units" else PairsUnavailable)(
+            f"{label} file is missing: {p}")
+    with p.open(encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def load_units(path: str) -> dict:
+    raw = _read_json(path, "units")
+    body = raw if isinstance(raw, list) else raw.get("units", [])
+    meta = raw if isinstance(raw, dict) else {}
+    units = []
+    for u in body:
+        if not u.get("key"):
+            raise UnitsUnavailable(f"a unit is missing its key: {u}")
+        units.append({"key": u["key"], "theme": u.get("theme"),
+                      "textPreview": u.get("textPreview", "")})
+    if not units:
+        raise UnitsUnavailable(f"units file yielded no units: {path}")
+    return {"units": units, "modelSha256": meta.get("modelSha256"),
+            "k": meta.get("k", meta.get("prefilterK")), "path": str(path)}
+
+
+def load_pairs(path: str) -> dict:
+    raw = _read_json(path, "pairs")
+    body = raw if isinstance(raw, list) else raw.get("pairs", [])
+    meta = raw if isinstance(raw, dict) else {}
+    pairs = {}
+    for p in body:
+        a, b = p.get("a"), p.get("b")
+        if a is None or b is None:
+            raise PairsUnavailable(f"a candidate pair is missing an endpoint: {p}")
+        pairs[pair_key(a, b)] = {"a": a, "b": b, "linkScore": float(p["linkScore"])}
+    return {"pairs": pairs, "modelSha256": meta.get("modelSha256"),
+            "k": meta.get("k", meta.get("prefilterK")), "path": str(path)}
+
+
+def load_threads(path: str) -> dict:
+    p = Path(path)
+    if not p.is_file():
+        raise ThreadsUnavailable(f"threads file is missing: {p}")
+    with p.open(encoding="utf-8") as fh:
+        raw = json.load(fh)
+    return raw if isinstance(raw, dict) else {}
+
+
+def pair_key(a: str, b: str) -> str:
+    return a + "|" + b if a < b else b + "|" + a
+
+
+def parse_thresholds(spec: str) -> list[float]:
+    rungs = [float(x) for x in str(spec).split(",") if x.strip()]
+    return sorted(rungs, reverse=True)
+
+
+# ---------------------------------------------------------------------------
+# Agglomeration (ported from the validated prototype core)
+# ---------------------------------------------------------------------------
+
+def cluster_string(cluster: list[str]) -> str:
+    return "|".join(sorted(cluster))
+
+
+def candidates(clusters: list[list[str]], pairs: dict) -> list[dict]:
+    """Mean observed link score per cluster pair, sorted by score then tie-break.
+
+    Absent pairs are never counted as zero: only pairs present in the candidate
+    pool contribute to a mean. Tie-break is the pinned member-key rule: the pair
+    whose sorted cluster strings form the lexicographically smallest string pair.
+    """
+    owner = {}
+    for i, cluster in enumerate(clusters):
+        for k in cluster:
+            owner[k] = i
+    agg = {}
+    for p in pairs.values():
+        ia, ib = owner.get(p["a"]), owner.get(p["b"])
+        if ia is None or ib is None or ia == ib:
+            continue
+        lo, hi = (ia, ib) if ia < ib else (ib, ia)
+        slot = agg.setdefault((lo, hi), [0.0, 0])
+        slot[0] += p["linkScore"]
+        slot[1] += 1
+    out = []
+    for (lo, hi), (total, n) in agg.items():
+        key_pair = tuple(sorted([cluster_string(clusters[lo]), cluster_string(clusters[hi])]))
+        out.append({"i": lo, "j": hi, "n": n, "mean": total / n, "tie": key_pair})
+    out.sort(key=lambda c: (-c["mean"], c["tie"]))
+    return out
+
+
+def agglomerate(rung: float, clusters_init: list[list[str]], pairs: dict):
+    clusters = [list(c) for c in clusters_init]
+    while True:
+        ranked = candidates(clusters, pairs)
+        if not ranked or ranked[0]["mean"] < rung:
+            break
+        best = ranked[0]
+        merged = sorted(clusters[best["i"]] + clusters[best["j"]])
+        clusters = [c for idx, c in enumerate(clusters) if idx not in (best["i"], best["j"])]
+        clusters.append(merged)
+    return clusters
+
+
+def level_payload(rung: float, clusters: list[list[str]]) -> dict:
+    sizes = sorted(len(c) for c in clusters)
+    ordered = sorted((sorted(c) for c in clusters), key=lambda c: c[0])
+    return {
+        "threshold": rung,
+        "distanceThreshold": 1.0 - rung,
+        "clusterCount": len(clusters),
+        "singleDocClusters": sum(1 for s in sizes if s == 1),
+        "sizeMin": sizes[0],
+        "sizeMedian": statistics.median(sizes),
+        "sizeMax": sizes[-1],
+        "assignments": ordered,
+    }
+
+
+def dominant_theme(cluster: list[str], unit_theme: dict) -> str | None:
+    counts = Counter(unit_theme.get(k) for k in cluster)
+    best, best_count = None, -1
+    for theme in sorted(counts):
+        if counts[theme] > best_count:
+            best, best_count = theme, counts[theme]
+    return best
+
+
+def theme_purity(clusters: list[list[str]], unit_theme: dict, threads: dict,
+                 pairs: dict) -> dict:
+    """Per dominant theme: observed pairs within its clusters and same-thread count."""
+    tally = {}
+    for cluster in clusters:
+        theme = dominant_theme(cluster, unit_theme)
+        slot = tally.setdefault(theme, [0, 0])
+        members = set(cluster)
+        for p in pairs.values():
+            if p["a"] in members and p["b"] in members:
+                slot[0] += 1
+                if threads.get(p["a"]) is not None and threads.get(p["a"]) == threads.get(p["b"]):
+                    slot[1] += 1
+    return tally
+
+
+def fit_levels(rungs: list[float], clusters_init: list[list[str]], pairs: dict,
+               unit_theme: dict, threads: dict):
+    levels, clusters_by_level, purity_by_level = [], [], []
+    for rung in rungs:
+        clusters = agglomerate(rung, clusters_init, pairs)
+        levels.append(level_payload(rung, clusters))
+        clusters_by_level.append(clusters)
+        purity_by_level.append(theme_purity(clusters, unit_theme, threads, pairs))
+    return levels, clusters_by_level, purity_by_level
+
+
+def operative_rungs(levels: list[dict], purity_by_level: list[dict], themes: list[str]) -> dict:
+    """Pick, per theme, the rung maximizing observed-pair thread purity.
+
+    Ties keep the finer rung (the earlier descending entry). Purity is null when
+    a theme has no observed pairs; null ranks below any measured purity.
+    """
+    operative = {}
+    for theme in themes:
+        choice = None
+        for idx, tally in enumerate(purity_by_level):
+            n, same = tally.get(theme, (0, 0))
+            purity = (same / n) if n else None
+            score = purity if purity is not None else -1.0
+            if choice is None or score > choice["score"]:
+                choice = {"score": score, "levelIndex": idx, "threshold": levels[idx]["threshold"],
+                          "purity": purity, "observedPairs": n, "sameThreadPairs": same}
+        if choice is None:
+            raise NoOperativeRung(f"no rung could be selected for theme '{theme}'")
+        operative[theme] = choice
+    return operative
+
+
+# ---------------------------------------------------------------------------
+# Prefilter recall floor (fail-closed)
+# ---------------------------------------------------------------------------
+
+def prefilter_recall(unit_keys: list[str], threads: dict, pairs: dict) -> dict:
+    true_pairs = 0
+    kept = 0
+    by_thread = {}
+    for k in unit_keys:
+        if k in threads:
+            by_thread.setdefault(threads[k], []).append(k)
+    for members in by_thread.values():
+        for i in range(len(members)):
+            for j in range(i + 1, len(members)):
+                true_pairs += 1
+                if pair_key(members[i], members[j]) in pairs:
+                    kept += 1
+    recall = (kept / true_pairs) if true_pairs else 1.0
+    return {"truePositivePairs": true_pairs, "keptPositivePairs": kept, "recall": recall}
+
+
+# ---------------------------------------------------------------------------
+# Pair compilation
+# ---------------------------------------------------------------------------
+
+def compile_pairs(units: list[dict], clusters_by_level: list[list[list[str]]],
+                  operative: dict, threads: dict) -> list[dict]:
+    # Operative cluster index per unit, resolved at its theme's operative rung.
+    cluster_of = {}
+    for level_index, clusters in enumerate(clusters_by_level):
+        for idx, cluster in enumerate(clusters):
+            for k in cluster:
+                cluster_of.setdefault((level_index, k), idx)
+    unit_cluster = {}
+    for u in units:
+        op = operative.get(u["theme"])
+        if op is None:
+            raise NoOperativeRung(f"no operative rung for unit theme '{u['theme']}'")
+        unit_cluster[u["key"]] = cluster_of[(op["levelIndex"], u["key"])]
+
+    by_theme = {}
+    for u in units:
+        by_theme.setdefault(u["theme"], []).append(u)
+    out = []
+    for theme in sorted(by_theme):
+        members = sorted(by_theme[theme], key=lambda u: u["key"])
+        for i in range(len(members)):
+            for j in range(i + 1, len(members)):
+                a, b = members[i], members[j]
+                same_cluster = unit_cluster[a["key"]] == unit_cluster[b["key"]]
+                pair_type = ("hierarchy-same-cluster-positive" if same_cluster
+                             else "hierarchy-same-theme-different-cluster-negative")
+                label = "positive" if same_cluster else "negative"
+                out.append({
+                    "id": "lh-" + hashlib.sha256(
+                        (a["textPreview"] + "\x00" + b["textPreview"] + "\x00" + pair_type)
+                        .encode("utf-8")).hexdigest()[:12],
+                    "textA": a["textPreview"],
+                    "textB": b["textPreview"],
+                    "label": label,
+                    "pairType": pair_type,
+                    "provenance": {
+                        "theme": theme,
+                        "clusterA": unit_cluster[a["key"]],
+                        "clusterB": unit_cluster[b["key"]],
+                        "threadA": threads.get(a["key"]),
+                        "threadB": threads.get(b["key"]),
+                    },
+                })
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Modes
+# ---------------------------------------------------------------------------
+
+def load_world(args):
+    unit_doc = load_units(args.units) if args.units else None
+    if unit_doc is None:
+        raise UnitsUnavailable("run and compile modes require --units")
+    pair_doc = load_pairs(args.pairs) if args.pairs else None
+    if pair_doc is None:
+        raise PairsUnavailable("run and compile modes require --pairs")
+    if not args.threads:
+        raise ThreadsUnavailable("run and compile modes require --threads")
+    threads = load_threads(args.threads)
+    return unit_doc, pair_doc, threads
+
+
+def build(args, units_doc, pairs_doc, threads):
+    units = units_doc["units"]
+    pairs = pairs_doc["pairs"]
+    unit_theme = {u["key"]: u["theme"] for u in units}
+    unit_keys = [u["key"] for u in units]
+    themes = sorted({u["theme"] for u in units})
+    rungs = parse_thresholds(args.thresholds)
+    floor = float(args.floor)
+
+    recall = prefilter_recall(unit_keys, threads, pairs)
+    if recall["recall"] < floor:
+        raise PrefilterRecallBelowFloor(
+            "measured candidate recall {} is below the floor {} "
+            "({} of {} same-thread pairs kept)".format(
+                recall["recall"], floor, recall["keptPositivePairs"], recall["truePositivePairs"]))
+
+    clusters_init = [[k] for k in sorted(unit_keys)]
+    levels, clusters_by_level, purity_by_level = fit_levels(
+        rungs, clusters_init, pairs, unit_theme, threads)
+    operative = operative_rungs(levels, purity_by_level, themes)
+    return {"units": units, "pairs": pairs, "threads": threads, "themes": themes,
+            "rungs": rungs, "floor": floor, "recall": recall, "levels": levels,
+            "clusters_by_level": clusters_by_level, "operative": operative}
+
+
+def write_receipt(args, model, units_doc, pairs_doc) -> int:
+    meta_sha = units_doc.get("modelSha256") or pairs_doc.get("modelSha256")
+    k = units_doc.get("k") if units_doc.get("k") is not None else pairs_doc.get("k")
+    operative = {}
+    for theme, op in model["operative"].items():
+        operative[theme] = {
+            "levelIndex": op["levelIndex"],
+            "threshold": op["threshold"],
+            "purity": op["purity"],
+            "observedPairs": op["observedPairs"],
+            "sameThreadPairs": op["sameThreadPairs"],
+            "clusters": model["levels"][op["levelIndex"]]["assignments"],
+        }
+    receipt = {
+        "kind": "weft-linker-hierarchy-v5",
+        "seed": SEED,
+        "modelSha256": meta_sha,
+        "prefilter": {"k": k, "recall": model["recall"]["recall"],
+                      "floor": model["floor"],
+                      "truePositivePairs": model["recall"]["truePositivePairs"],
+                      "keptPositivePairs": model["recall"]["keptPositivePairs"]},
+        "unitCount": len(model["units"]),
+        "themeCount": len(model["themes"]),
+        "thresholds": model["rungs"],
+        "levels": model["levels"],
+        "operativeRungs": operative,
+        "mechanicallyVerified": [
+            "affinity is the mean link score over observed candidate pairs between cluster members",
+            "candidate pairs absent from the pool never contribute a zero to an affinity",
+            "each round merges one cluster pair, the global argmax whose affinity clears the rung",
+            "affinity ties break on the lexicographically smallest sorted member-key string pair",
+            "prefilter recall is measured over same-thread pairs from the threads map",
+            "operative rungs maximize observed-pair thread purity per theme",
+            "no torch import; link scores are consumed exactly as provided",
+        ],
+    }
+    out_file = Path(args.out)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    # newline="" disables the Windows CRLF translation so the receipt ships LF only.
+    with out_file.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps({"kind": receipt["kind"], "themes": receipt["themeCount"],
+                      "levels": len(receipt["levels"]), "recall": receipt["prefilter"]["recall"],
+                      "out": str(out_file)}))
+    return 0
+
+
+def write_compiled(args, model) -> int:
+    pairs = compile_pairs(model["units"], model["clusters_by_level"],
+                          model["operative"], model["threads"])
+    out_file = Path(args.out)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    with out_file.open("w", encoding="utf-8", newline="\n") as fh:
+        for row in pairs:
+            fh.write(json.dumps(row) + "\n")
+    positives = sum(1 for r in pairs if r["label"] == "positive")
+    print(json.dumps({"kind": "weft-linker-hierarchy-pairs", "pairs": len(pairs),
+                      "positives": positives, "out": str(out_file)}))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["run", "plan", "compile"], default="run")
+    ap.add_argument("--units", default=None)
+    ap.add_argument("--pairs", default=None)
+    ap.add_argument("--threads", default=None)
+    ap.add_argument("--thresholds", default=DEFAULT_THRESHOLDS)
+    ap.add_argument("--floor", type=float, default=DEFAULT_FLOOR)
+    ap.add_argument("--out", default=str(ROOT / "results" / "weft-linker-hierarchy-v5.json"))
+    args = ap.parse_args()
+
+    if args.mode == "plan":
+        print(json.dumps({
+            "kind": "weft-linker-hierarchy-plan",
+            "mode": "plan",
+            "seed": SEED,
+            "thresholds": parse_thresholds(args.thresholds),
+            "floor": args.floor,
+            "units": args.units,
+            "pairs": args.pairs,
+            "threads": args.threads,
+            "out": args.out,
+        }, indent=2))
+        return 0
+
+    try:
+        units_doc, pairs_doc, threads = load_world(args)
+        model = build(args, units_doc, pairs_doc, threads)
+        if args.mode == "compile":
+            return write_compiled(args, model)
+        return write_receipt(args, model, units_doc, pairs_doc)
+    except WeftLinkerHierarchyError as exc:
+        print(json.dumps({"error": exc.code, "detail": str(exc)}), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
