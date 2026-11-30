@@ -1,0 +1,52 @@
+{
+  "args": {
+    "corpusDir": "results/weft-se-corpus-sqa",
+    "evalPairsPerType": 2000,
+    "out": "results/weft-se-pairs-sqa",
+    "pairsPerType": 50000,
+    "seed": 20261130
+  },
+  "corpusReceiptSha256": "49fa22a236106bc2a46b08f35755b56da5ded8cf97c8bc0950bf7d72ef9079f3",
+  "counts": {
+    "eval": {
+      "se-different-theme-negative": 2000,
+      "se-same-theme-different-thread-negative": 2000,
+      "se-same-thread-positive": 2000
+    },
+    "train": {
+      "se-different-theme-negative": 50000,
+      "se-same-theme-different-thread-negative": 50000,
+      "se-same-thread-positive": 50000
+    }
+  },
+  "gates": {
+    "threadSplitClean": true,
+    "typeInvariantsHold": true
+  },
+  "kind": "weft-se-pairs-v1",
+  "poolSizes": {
+    "eval": {
+      "se-different-theme-negative": 27298116,
+      "se-same-theme-different-thread-negative": 415348,
+      "se-same-thread-positive": 11717
+    },
+    "train": {
+      "se-different-theme-negative": 2212661252,
+      "se-same-theme-different-thread-negative": 28706373,
+      "se-same-thread-positive": 352736
+    }
+  },
+  "seed": 20261130,
+  "shortfalls": {
+    "eval": {
+      "se-different-theme-negative": 0,
+      "se-same-theme-different-thread-negative": 0,
+      "se-same-thread-positive": 0
+    },
+    "train": {
+      "se-different-theme-negative": 0,
+      "se-same-theme-different-thread-negative": 0,
+      "se-same-thread-positive": 0
+    }
+  }
+}

@@ -60,6 +60,10 @@ results/weft-se-corpus-*/*
 !results/weft-se-corpus-*/*receipt.json
 !results/weft-se-corpus-*/*splits.json
 
+# Stack Exchange pair text is CC BY-SA and never committed; receipts stay trackable
+results/weft-se-pairs-*/*
+!results/weft-se-pairs-*/*receipt.json
+
 # trained weights live on disk for local analysis; digests are recorded in results/
 models/
 
