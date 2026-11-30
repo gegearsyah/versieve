@@ -235,6 +235,44 @@ test('the receipt carries the pinned fields and only measured claims', () => {
   assert.ok(receipt.mechanicallyVerified.every((s) => typeof s === 'string'));
 });
 
+test('the vectorized engine reproduces the reference receipt byte for byte', () => {
+  const units = [];
+  const threads = {};
+  const pairs = [];
+  const size = 300;
+  const threadSize = 6;
+  for (let i = 0; i < size; i += 1) {
+    const key = 'u' + String(i).padStart(4, '0');
+    const thread = Math.floor(i / threadSize);
+    units.push({ key, theme: 't', textPreview: 'unit ' + key });
+    threads[key] = 'th-' + String(thread).padStart(3, '0');
+  }
+  // Quantized scores keep exact ties frequent, exercising the pinned tie-break.
+  for (let i = 0; i < size; i += 1) {
+    const gi = Math.floor(i / threadSize);
+    for (let j = i + 1; j < size; j += 1) {
+      const gj = Math.floor(j / threadSize);
+      const keyA = 'u' + String(i).padStart(4, '0');
+      const keyB = 'u' + String(j).padStart(4, '0');
+      if (gi === gj) {
+        pairs.push({ a: keyA, b: keyB, linkScore: 0.9 - 0.01 * ((i * 7 + j * 13) % 3), pairType: 'x' });
+      } else if ((i * 31 + j * 17) % 97 === 0) {
+        pairs.push({ a: keyA, b: keyB, linkScore: 0.2, pairType: 'x' });
+      }
+    }
+  }
+  const w = world('equivalence', { units, pairs, threads });
+  const refOut = path.join(w.dir, 'reference.json');
+  const fastOut = path.join(w.dir, 'fast.json');
+  const base = ['--mode', 'run', '--units', w.units, '--pairs', w.pairs,
+    '--threads', w.threads, '--thresholds', '0.9,0.7'];
+  const ref = run([...base, '--engine', 'reference', '--out', refOut]);
+  assert.equal(ref.status, 0, ref.stderr);
+  const fast = run([...base, '--engine', 'fast', '--out', fastOut]);
+  assert.equal(fast.status, 0, fast.stderr);
+  assert.deepEqual(fs.readFileSync(fastOut), fs.readFileSync(refOut));
+});
+
 test('two runs against the same inputs are byte-identical', () => {
   const w = world('determinism', {
     units: ['a', 'b', 'c'].map((k) => ({ key: k, theme: 't', textPreview: k })),

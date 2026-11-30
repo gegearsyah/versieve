@@ -16,7 +16,8 @@ written on failure.
 Usage:
   python scripts/build-weft-linker-hierarchy.py --mode plan
   python scripts/build-weft-linker-hierarchy.py --mode run \
-      --units units.json --pairs pairs.json --threads threads.json --out receipt.json
+      --units units.json --pairs pairs.json --threads threads.json --out receipt.json \
+      [--engine auto|reference|fast]
   python scripts/build-weft-linker-hierarchy.py --mode compile \
       --units units.json --pairs pairs.json --threads threads.json --out pairs.jsonl
 """
@@ -24,6 +25,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import hashlib
 import json
 import statistics
@@ -179,6 +181,102 @@ def agglomerate(rung: float, clusters_init: list[list[str]], pairs: dict):
     return clusters
 
 
+def agglomerate_ladder(rungs: list[float], clusters_init: list[list[str]], pairs: dict):
+    """One vectorized merge pass that snapshots the cluster state at every rung.
+
+    Greedy average linkage is threshold free: every rung walks the same merge
+    sequence and stops at the state where the global argmax drops below its
+    rung. One pass therefore yields all rung states as prefixes, instead of
+    rescanning the pool once per rung. np.add.at accumulates each group in the
+    input pair order, which is the reference accumulation order, so the group
+    sums and means equal the reference bit for bit. Ties then follow the pinned
+    member-key rule: the winner is the smallest cluster string appearing in a
+    top-mean pair, then the smallest partner string, read off a list kept in
+    string order instead of rescanning every tied code in Python.
+    """
+    import numpy as np
+
+    ordered_rungs = sorted((float(r) for r in rungs), reverse=True)
+    snapshots = []
+    keys = sorted(k for c in clusters_init for k in c)
+    index = {k: i for i, k in enumerate(keys)}
+    members = {i: sorted(c) for i, c in enumerate(clusters_init)}
+    strings = {i: cluster_string(members[i]) for i in members}
+    order = sorted((s, cid) for cid, s in strings.items())
+    lab = np.zeros(len(keys), dtype=np.int64)
+    for i, cluster in enumerate(clusters_init):
+        if cluster:
+            lab[[index[k] for k in cluster]] = i
+    if not pairs:
+        state = lambda: [sorted(m) for m in members.values()]
+        return [state() for _ in ordered_rungs]
+    ia = np.fromiter((index[p["a"]] for p in pairs.values()), dtype=np.int64, count=len(pairs))
+    ib = np.fromiter((index[p["b"]] for p in pairs.values()), dtype=np.int64, count=len(pairs))
+    score = np.fromiter((p["linkScore"] for p in pairs.values()), dtype=np.float64, count=len(pairs))
+    span = max(1, len(clusters_init))
+    level = 0
+    merges = 0
+
+    while level < len(ordered_rungs):
+        ca, cb = lab[ia], lab[ib]
+        keep = ca != cb
+        if not keep.any():
+            while level < len(ordered_rungs):
+                snapshots.append([sorted(m) for m in members.values()])
+                level += 1
+            break
+        lo = np.minimum(ca[keep], cb[keep])
+        hi = np.maximum(ca[keep], cb[keep])
+        code = lo * span + hi
+        uniq, inverse = np.unique(code, return_inverse=True)
+        sums = np.zeros(uniq.size, dtype=np.float64)
+        np.add.at(sums, inverse, score[keep])
+        counts = np.bincount(inverse, minlength=uniq.size)
+        means = sums / counts
+        top = float(means.max())
+        top_codes = uniq[means == top]
+        top_lo, top_hi = top_codes // span, top_codes % span
+        incident = set(np.unique(np.concatenate((top_lo, top_hi))).tolist())
+        for _, candidate in order:
+            if candidate in incident:
+                best_lo = candidate
+                break
+        partners = set(np.unique(np.where(
+            top_lo == best_lo, top_hi,
+            np.where(top_hi == best_lo, top_lo, -1))).tolist())
+        partners.discard(-1)
+        for _, candidate in order:
+            if candidate in partners:
+                best_hi = candidate
+                break
+        while level < len(ordered_rungs) and top < ordered_rungs[level]:
+            snapshots.append([sorted(m) for m in members.values()])
+            level += 1
+        if level == len(ordered_rungs):
+            break
+        merged = sorted(members[best_lo] + members[best_hi])
+        members[best_lo] = merged
+        del order[bisect.bisect_left(order, (strings[best_lo], best_lo))]
+        del order[bisect.bisect_left(order, (strings[best_hi], best_hi))]
+        strings[best_lo] = cluster_string(merged)
+        del members[best_hi]
+        del strings[best_hi]
+        bisect.insort(order, (strings[best_lo], best_lo))
+        lab[[index[k] for k in merged]] = best_lo
+        merges += 1
+        # Edges inside one cluster never cross a cluster boundary again, so
+        # periodic compaction keeps the per round scan proportional to the
+        # edges that still matter.
+        if merges % 512 == 0:
+            alive = lab[ia] != lab[ib]
+            ia, ib, score = ia[alive], ib[alive], score[alive]
+    return snapshots
+
+
+def agglomerate_fast(rung: float, clusters_init: list[list[str]], pairs: dict):
+    return agglomerate_ladder([rung], clusters_init, pairs)[0]
+
+
 def level_payload(rung: float, clusters: list[list[str]]) -> dict:
     sizes = sorted(len(c) for c in clusters)
     ordered = sorted((sorted(c) for c in clusters), key=lambda c: c[0])
@@ -205,27 +303,50 @@ def dominant_theme(cluster: list[str], unit_theme: dict) -> str | None:
 
 def theme_purity(clusters: list[list[str]], unit_theme: dict, threads: dict,
                  pairs: dict) -> dict:
-    """Per dominant theme: observed pairs within its clusters and same-thread count."""
+    """Per dominant theme: observed pairs within its clusters and same-thread count.
+
+    One owner scan and one pair scan replace the per cluster pair scan, so the
+    cost stays linear in the pool instead of multiplying by the cluster count.
+    """
+    owner = {}
+    for index, cluster in enumerate(clusters):
+        for key in cluster:
+            owner[key] = index
+    cluster_theme = [dominant_theme(cluster, unit_theme) for cluster in clusters]
     tally = {}
-    for cluster in clusters:
-        theme = dominant_theme(cluster, unit_theme)
-        slot = tally.setdefault(theme, [0, 0])
-        members = set(cluster)
-        for p in pairs.values():
-            if p["a"] in members and p["b"] in members:
-                slot[0] += 1
-                if threads.get(p["a"]) is not None and threads.get(p["a"]) == threads.get(p["b"]):
-                    slot[1] += 1
+    for p in pairs.values():
+        ia, ib = owner.get(p["a"]), owner.get(p["b"])
+        if ia is None or ib is None or ia != ib:
+            continue
+        slot = tally.setdefault(cluster_theme[ia], [0, 0])
+        slot[0] += 1
+        if threads.get(p["a"]) is not None and threads.get(p["a"]) == threads.get(p["b"]):
+            slot[1] += 1
     return tally
 
 
+def resolve_engine(choice: str) -> str:
+    if choice == "reference":
+        return "reference"
+    if choice == "fast":
+        return "fast"
+    try:
+        import numpy  # noqa: F401
+    except ImportError:
+        return "reference"
+    return "fast"
+
+
 def fit_levels(rungs: list[float], clusters_init: list[list[str]], pairs: dict,
-               unit_theme: dict, threads: dict):
-    levels, clusters_by_level, purity_by_level = [], [], []
-    for rung in rungs:
-        clusters = agglomerate(rung, clusters_init, pairs)
+               unit_theme: dict, threads: dict, engine: str = "reference"):
+    ordered = sorted(rungs, reverse=True)
+    if engine == "fast":
+        clusters_by_level = agglomerate_ladder(ordered, clusters_init, pairs)
+    else:
+        clusters_by_level = [agglomerate(rung, clusters_init, pairs) for rung in ordered]
+    levels, purity_by_level = [], []
+    for rung, clusters in zip(ordered, clusters_by_level):
         levels.append(level_payload(rung, clusters))
-        clusters_by_level.append(clusters)
         purity_by_level.append(theme_purity(clusters, unit_theme, threads, pairs))
     return levels, clusters_by_level, purity_by_level
 
@@ -359,7 +480,7 @@ def build(args, units_doc, pairs_doc, threads):
 
     clusters_init = [[k] for k in sorted(unit_keys)]
     levels, clusters_by_level, purity_by_level = fit_levels(
-        rungs, clusters_init, pairs, unit_theme, threads)
+        rungs, clusters_init, pairs, unit_theme, threads, resolve_engine(args.engine))
     operative = operative_rungs(levels, purity_by_level, themes)
     return {"units": units, "pairs": pairs, "threads": threads, "themes": themes,
             "rungs": rungs, "floor": floor, "recall": recall, "levels": levels,
@@ -435,6 +556,7 @@ def main() -> int:
     ap.add_argument("--threads", default=None)
     ap.add_argument("--thresholds", default=DEFAULT_THRESHOLDS)
     ap.add_argument("--floor", type=float, default=DEFAULT_FLOOR)
+    ap.add_argument("--engine", choices=["auto", "reference", "fast"], default="auto")
     ap.add_argument("--out", default=str(ROOT / "results" / "weft-linker-hierarchy-v5.json"))
     args = ap.parse_args()
 
