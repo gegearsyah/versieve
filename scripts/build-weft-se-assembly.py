@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Build the two Stack Exchange training arms for the downstream benchmark (#83).
+
+Compiles one train-side unit multiset into two fine-tune corpora that differ
+only in assembly:
+
+  weft arm    units joined by linker-derived linkage: within each theme an edge
+              exists when the linker link score clears --threshold, connected
+              components become documents, and over-budget components split at
+              unit boundaries. Never thread metadata, never the theme head.
+  random arm  the same units, seeded shuffled, cut into the same per-document
+              unit-count sequence so document count and budget shape match.
+
+Unit text is CC BY-SA and must never be committed; the receipt carries counts,
+hashes and gates only.
+
+Fail-closed: a missing or unreadable input, overlapping split sides, a leaked
+eval unit, an unequal unit multiset, a document-shape mismatch, or a
+theme-incoherent weft document is a typed error; exit code 2 and no receipt is
+written.
+
+Usage:
+  python scripts/build-weft-se-assembly.py --corpus-dir <dir> --pairs-npz <file> \
+      --out <dir> --threshold <float> [--chunk-tokens 1024] [--seed 20261130]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import statistics
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+SEED = 20261130
+REQUIRED_FILES = ("units.json", "threads.json", "splits.json", "receipt.json")
+TOKENIZATION = ("chars // 4 (deterministic character heuristic; the fine-tune "
+                "stage re-tokenizes, this budget only shapes document sizes)")
+
+
+# ---------------------------------------------------------------------------
+# Typed fail-closed errors
+# ---------------------------------------------------------------------------
+
+class WeftSeAssemblyError(Exception):
+    code = "WEFT_SE_ASSEMBLY_ERROR"
+
+    def __init__(self, detail: str):
+        super().__init__(detail)
+        self.detail = detail
+
+
+class CorpusNotFound(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_CORPUS_NOT_FOUND"
+
+
+class CorpusUnreadable(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_CORPUS_UNREADABLE"
+
+
+class PairsUnavailable(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_PAIRS_UNAVAILABLE"
+
+
+class SplitOverlap(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_SPLIT_OVERLAP"
+
+
+class NoTrainUnits(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_NO_TRAIN_UNITS"
+
+
+class EvalUnitLeak(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_EVAL_UNIT_LEAK"
+
+
+class UnitMultisetMismatch(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_UNIT_MULTISET_MISMATCH"
+
+
+class DocumentShapeMismatch(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_DOCUMENT_SHAPE_MISMATCH"
+
+
+class ThemeIncoherent(WeftSeAssemblyError):
+    code = "WEFT_SE_ASSEMBLY_THEME_INCOHERENT"
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise CorpusUnreadable(f"{path.name} is unreadable: {exc}")
+
+
+def write_json(path: Path, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+
+
+def write_jsonl(path: Path, rows) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        for row in rows:
+            fh.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def load_corpus(corpus_dir: str):
+    base = Path(corpus_dir)
+    missing = [name for name in REQUIRED_FILES if not (base / name).is_file()]
+    if not base.is_dir() or missing:
+        raise CorpusNotFound(
+            f"corpus directory {base} is missing: " + (", ".join(missing) or "directory"))
+    return (load_json(base / "units.json"), load_json(base / "threads.json"),
+            load_json(base / "splits.json"))
+
+
+def load_pairs_npz(path: str):
+    import numpy as np
+
+    p = Path(path)
+    if not p.is_file():
+        raise PairsUnavailable(f"pairs npz is missing: {p}")
+    try:
+        with np.load(p, allow_pickle=False) as data:
+            keys = [str(key) for key in data["unitKeys"]]
+            a = np.asarray(data["a"], dtype=np.int64)
+            b = np.asarray(data["b"], dtype=np.int64)
+            score = np.asarray(data["linkScore"], dtype=np.float64)
+    except KeyError as exc:
+        raise PairsUnavailable(f"npz pair table is missing the {exc} array")
+    except Exception as exc:  # noqa: BLE001
+        raise PairsUnavailable(f"npz pair table is unreadable: {exc}")
+    if not (a.size == b.size == score.size):
+        raise PairsUnavailable("npz endpoint and score arrays differ in length")
+    if a.size and (int(a.min()) < 0 or int(b.min()) < 0
+                   or int(a.max()) >= len(keys) or int(b.max()) >= len(keys)):
+        raise PairsUnavailable("npz endpoint index points outside the unit key table")
+    return keys, a, b, score
+
+
+def format_unit(theme: str, unit_type: str, text: str) -> str:
+    return f"## {theme} / {unit_type}\n{text}\n\n"
+
+
+def parse_pieces(text: str) -> list[str]:
+    """Split a document back into its unit pieces.
+
+    Unit text is single-line in the corpus contract (whitespace collapsed), so a
+    piece is exactly three lines: a '## ' header, the text, and a blank line. A
+    text that itself starts with '## ' therefore cannot be mistaken for a header.
+    """
+    parts = text.split("\n")
+    pieces, i = [], 0
+    while i < len(parts):
+        if parts[i] == "" and i == len(parts) - 1:
+            break
+        if (i + 2 >= len(parts) or not parts[i].startswith("## ") or parts[i + 2] != ""):
+            raise CorpusUnreadable("a document cannot be parsed back into unit pieces")
+        pieces.append(parts[i] + "\n" + parts[i + 1] + "\n\n")
+        i += 3
+    if "".join(pieces) != text:
+        raise CorpusUnreadable("a document cannot be parsed back into unit pieces")
+    return pieces
+
+
+# ---------------------------------------------------------------------------
+# Weft grouping
+# ---------------------------------------------------------------------------
+
+def train_groups(train_units: dict, pair_keys, a, b, score, threshold: float):
+    """Connected components per theme over edges whose link score clears the rung.
+
+    Only pairs with both endpoints on the train side and in one theme count, so
+    the corpus's ground-truth thread metadata and the theme head never shape a
+    document. Returns ordered component member-key lists and size stats.
+    """
+    parent = {key: key for key in train_units}
+
+    def find(node: str) -> str:
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    theme_of = {key: unit["theme"] for key, unit in train_units.items()}
+    # Filter in numpy first so a full exhaustive pair table never materializes as
+    # Python lists; only edges clearing the rung reach the union-find loop.
+    mask = score >= threshold
+    for ia, ib in zip(a[mask].tolist(), b[mask].tolist()):
+        ka, kb = pair_keys[ia], pair_keys[ib]
+        if ka not in parent or kb not in parent or theme_of[ka] != theme_of[kb]:
+            continue
+        ra, rb = find(ka), find(kb)
+        if ra != rb:
+            parent[rb] = ra
+
+    grouped = defaultdict(list)
+    for key in sorted(train_units):
+        grouped[find(key)].append(key)
+    # created-at order inside a component, stable tie-break on the unit key.
+    def order(key: str):
+        return (train_units[key].get("createdAt") or "", key)
+
+    components = [sorted(members, key=order) for members in grouped.values()]
+    components.sort(key=lambda members: tuple(members))
+    sizes = [len(members) for members in components]
+    stats = {
+        "components": len(components),
+        "singles": sum(1 for size in sizes if size == 1),
+        "sizeMin": min(sizes) if sizes else 0,
+        "sizeMedian": statistics.median(sizes) if sizes else 0,
+        "sizeMax": max(sizes) if sizes else 0,
+    }
+    return components, stats
+
+
+def split_component(pieces: list[str], budget: int) -> list[list[str]]:
+    """Cut a component into consecutive documents no larger than the budget.
+
+    Units are atomic: a unit is never split across documents. A single unit
+    larger than the budget is its own document.
+    """
+    documents, current, tokens = [], [], 0
+    for piece in pieces:
+        piece_tokens = len(piece) // 4
+        if current and tokens + piece_tokens > budget:
+            documents.append(current)
+            current, tokens = [], 0
+        current.append(piece)
+        tokens += piece_tokens
+    if current:
+        documents.append(current)
+    return documents
+
+
+# ---------------------------------------------------------------------------
+# Arms
+# ---------------------------------------------------------------------------
+
+def build_weft_arm(components, units: dict, budget: int):
+    docs = []  # each: {"keys": [...], "text": str}
+    for members in components:
+        pieces = [format_unit(units[key]["theme"], units[key]["type"], units[key]["text"])
+                  for key in members]
+        # split_component returns pieces only; map them back to keys in order.
+        offset = 0
+        for group in split_component(pieces, budget):
+            members_slice = members[offset:offset + len(group)]
+            offset += len(group)
+            docs.append({"keys": members_slice, "text": "".join(group)})
+        if offset != len(members):
+            raise DocumentShapeMismatch("a component split dropped or repeated units")
+    return [{"id": f"weft-{i:06d}", "text": doc["text"]} for i, doc in enumerate(docs)], docs
+
+
+def build_random_arm(unit_keys: list[str], units: dict, unit_counts: list[int],
+                     seed: int) -> list[dict]:
+    """Seeded shuffle of the same units, cut into the weft arm's unit-count shape."""
+    pieces = [format_unit(units[key]["theme"], units[key]["type"], units[key]["text"])
+              for key in unit_keys]
+    rng = random.Random(seed)
+    rng.shuffle(pieces)
+    docs, offset = [], 0
+    for i, count in enumerate(unit_counts):
+        docs.append({"id": f"random-{i:06d}", "text": "".join(pieces[offset:offset + count])})
+        offset += count
+    if offset != len(pieces):
+        raise DocumentShapeMismatch(
+            f"the random arm consumed {offset} of {len(pieces)} units")
+    return docs
+
+
+# ---------------------------------------------------------------------------
+# Gates
+# ---------------------------------------------------------------------------
+
+def check_arms(weft_docs, random_docs, weft_meta, units: dict,
+               eval_units: set, train_units: set) -> None:
+    # Gate 2: no eval-thread unit reaches either arm. The random arm is built from
+    # these same train keys, and gate 1 pins its multiset, so this covers both.
+    for meta in weft_meta:
+        if any(key in eval_units for key in meta["keys"]):
+            raise EvalUnitLeak("a weft document references an eval-thread unit")
+
+    # Gate 1: parse both emitted arms; the unit multiset must match exactly.
+    weft_counts = Counter()
+    for doc in weft_docs:
+        weft_counts.update(parse_pieces(doc["text"]))
+    random_counts = Counter()
+    for doc in random_docs:
+        random_counts.update(parse_pieces(doc["text"]))
+    if weft_counts != random_counts:
+        raise UnitMultisetMismatch(
+            f"weft carries {sum(weft_counts.values())} pieces across "
+            f"{len(weft_counts)} distinct texts, random carries "
+            f"{sum(random_counts.values())} across {len(random_counts)}")
+    expected = Counter(format_unit(units[key]["theme"], units[key]["type"], units[key]["text"])
+                       for key in train_units)
+    if weft_counts != expected:
+        raise UnitMultisetMismatch(
+            "the assembled arms do not carry exactly the train-side unit multiset")
+
+    # Gate 3: identical document counts and identical per-document unit counts,
+    # which is the budget shape the random arm replays. Identical per-document
+    # char counts are impossible for a genuine regrouping of atomic,
+    # variable-length units; total chars are equal by the shared multiset.
+    weft_units = [len(meta["keys"]) for meta in weft_meta]
+    random_units = [len(parse_pieces(doc["text"])) for doc in random_docs]
+    if len(weft_docs) != len(random_docs) or weft_units != random_units:
+        raise DocumentShapeMismatch(
+            f"document shapes differ: weft {len(weft_docs)}/{weft_units}, "
+            f"random {len(random_docs)}/{random_units}")
+    weft_chars = sum(len(doc["text"]) for doc in weft_docs)
+    random_chars = sum(len(doc["text"]) for doc in random_docs)
+    if weft_chars != random_chars:
+        raise DocumentShapeMismatch(
+            f"total chars differ: weft {weft_chars}, random {random_chars}")
+
+    # Gate 4: every weft document stays inside one theme.
+    for meta in weft_meta:
+        themes = {units[key]["theme"] for key in meta["keys"]}
+        if len(themes) != 1:
+            raise ThemeIncoherent(
+                f"a weft document mixes themes: {sorted(themes)}")
+
+
+# ---------------------------------------------------------------------------
+# Run
+# ---------------------------------------------------------------------------
+
+def run(args) -> int:
+    units, _threads, splits = load_corpus(args.corpus_dir)
+    pair_keys, a, b, score = load_pairs_npz(args.pairs_npz)
+
+    train_threads = set(splits["trainThreadKeys"])
+    eval_threads = set(splits["evalThreadKeys"])
+    if train_threads & eval_threads:
+        raise SplitOverlap("a thread appears on both split sides")
+    eval_units = {key for key, unit in units.items() if unit["thread"] in eval_threads}
+    train_units = {key: unit for key, unit in units.items()
+                   if unit["thread"] in train_threads}
+    if not train_units:
+        raise NoTrainUnits("the train side holds no units")
+
+    components, group_stats = train_groups(
+        train_units, pair_keys, a, b, score, args.threshold)
+
+    weft_documents, weft_meta = build_weft_arm(components, units, args.chunk_tokens)
+    unit_counts = [len(meta["keys"]) for meta in weft_meta]
+    unit_keys = [key for meta in weft_meta for key in meta["keys"]]
+    random_documents = build_random_arm(unit_keys, units, unit_counts, args.seed)
+
+    check_arms(weft_documents, random_documents, weft_meta, units,
+               eval_units, set(train_units))
+
+    receipt = {
+        "kind": "weft-se-assembly-v1",
+        "seed": args.seed,
+        "args": {
+            "corpusDir": args.corpus_dir,
+            "pairsNpz": args.pairs_npz,
+            "out": args.out,
+            "threshold": args.threshold,
+            "chunkTokens": args.chunk_tokens,
+            "seed": args.seed,
+        },
+        "threshold": args.threshold,
+        "chunkTokens": args.chunk_tokens,
+        "tokenization": TOKENIZATION,
+        "corpusReceiptSha256": sha256_file(Path(args.corpus_dir) / "receipt.json"),
+        "pairsNpzSha256": sha256_file(Path(args.pairs_npz)),
+        "counts": {
+            arm: {"documents": len(docs),
+                  "units": sum(len(parse_pieces(doc["text"])) for doc in docs),
+                  "chars": sum(len(doc["text"]) for doc in docs)}
+            for arm, docs in (("weft", weft_documents), ("random", random_documents))
+        },
+        "groupStats": group_stats,
+        "gates": {
+            "unitMultisetEqual": True,
+            "evalUnitsExcluded": True,
+            "documentShapeEqual": True,
+            "themeCoherent": True,
+        },
+        "mechanicallyVerified": [
+            "documents are grouped by link score at or above the threshold, never by "
+            "corpus thread metadata or the theme head",
+            "units inside a group follow createdAt order with the unit key as a stable "
+            "tie-break; groups never pack together",
+            "each group larger than chunk-tokens splits at unit boundaries and an under "
+            "budget group stays underfull",
+            "the random arm replays the weft per-document unit-count sequence, so "
+            "document counts and total chars match; per-document char counts can differ "
+            "because units are atomic and variable length",
+            "every train-side unit appears exactly once in each arm; eval-thread units "
+            "appear in neither arm",
+            "every weft document carries units from one theme",
+            "the receipt carries counts, stats and hashes only, never unit text",
+        ],
+    }
+
+    out_dir = Path(args.out)
+    write_jsonl(out_dir / "weft-documents.jsonl", weft_documents)
+    write_jsonl(out_dir / "random-documents.jsonl", random_documents)
+    write_json(out_dir / "receipt.json", receipt)
+    print(json.dumps({"kind": receipt["kind"],
+                      "weftDocuments": receipt["counts"]["weft"]["documents"],
+                      "randomDocuments": receipt["counts"]["random"]["documents"],
+                      "out": str(out_dir)}))
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--corpus-dir", required=True)
+    parser.add_argument("--pairs-npz", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--threshold", type=float, required=True)
+    parser.add_argument("--chunk-tokens", type=int, default=1024)
+    parser.add_argument("--seed", type=int, default=SEED)
+    args = parser.parse_args()
+    try:
+        return run(args)
+    except WeftSeAssemblyError as exc:
+        print(json.dumps({"error": exc.code, "detail": str(exc)}), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

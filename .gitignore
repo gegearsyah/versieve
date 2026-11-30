@@ -64,6 +64,16 @@ results/weft-se-corpus-*/*
 results/weft-se-pairs-*/*
 !results/weft-se-pairs-*/*receipt.json
 
+# Stack Exchange assembly documents carry CC BY-SA text and are never committed;
+# receipts stay trackable
+results/weft-se-assembly-*/*
+!results/weft-se-assembly-*/*receipt.json
+
+# Stack Exchange corpus scores derive from CC BY-SA text; receipts stay trackable
+results/weft-se-scores-*/*
+!results/weft-se-scores-*/*receipt.json
+!results/weft-se-pairs-*/*receipt.json
+
 # trained weights live on disk for local analysis; digests are recorded in results/
 models/
 
