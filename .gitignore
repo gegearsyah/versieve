@@ -54,6 +54,33 @@ results/*.tmp.json
 results/*.embeddings.tmp.npz
 results/tmp-kaggle/
 
+# Stack Exchange corpus text is CC BY-SA and never committed; receipts and
+# splits carry counts and hashes only and stay trackable
+results/weft-se-corpus-*/*
+!results/weft-se-corpus-*/*receipt.json
+!results/weft-se-corpus-*/*splits.json
+
+# Stack Exchange pair text is CC BY-SA and never committed; receipts stay trackable
+results/weft-se-pairs-*/*
+!results/weft-se-pairs-*/*receipt.json
+
+# Stack Exchange assembly documents carry CC BY-SA text and are never committed;
+# receipts stay trackable
+results/weft-se-assembly-*/*
+!results/weft-se-assembly-*/*receipt.json
+
+# Stack Exchange corpus scores derive from CC BY-SA text; receipts stay trackable
+results/weft-se-scores-*/*
+!results/weft-se-scores-*/*receipt.json
+!results/weft-se-pairs-*/*receipt.json
+
+# Stack Exchange eval questions and benchmark predictions are CC BY-SA text and
+# never committed; receipts stay trackable
+results/weft-se-evalq-*/*
+!results/weft-se-evalq-*/*receipt.json
+results/weft-se-bench-*/*
+!results/weft-se-bench-*/*receipt.json
+
 # trained weights live on disk for local analysis; digests are recorded in results/
 models/
 

@@ -556,7 +556,7 @@ def plan(args) -> dict:
     if snap is not None and weight_path(snap) is not None:
         base_digest = digest_paths(files_without_weights(snap) + [weight_path(snap)])
     harness = Path(args.harness)
-    return {
+    result = {
         "kind": "weft-specialist-plan",
         "schemaVersion": SCHEMA_VERSION,
         "ticket": args.ticket,
@@ -576,6 +576,10 @@ def plan(args) -> dict:
         "deviceRequirement": "CUDA by default; --device cpu is an explicit recorded small-scale run",
         "harness": {"path": display_path(harness), "digest": sha256_file(harness) if harness.is_file() else None},
     }
+    if args.skip_harness_eval:
+        result["harnessEval"] = "skipped (--skip-harness-eval), SE lane #83"
+        result["args"] = {"skipHarnessEval": True}
+    return result
 
 
 def hyperparameters(args) -> dict:
@@ -689,7 +693,7 @@ def run_training(args) -> dict:
         args.batch_size = len(pairs)
     snap, base_digest = require_base_snapshot()
 
-    harness = load_harness(Path(args.harness))
+    harness = None if args.skip_harness_eval else load_harness(Path(args.harness))
 
     seed_everything(args.seed)
     from transformers import AutoModel, AutoTokenizer
@@ -704,7 +708,7 @@ def run_training(args) -> dict:
     parameter_count = sum(p.numel() for p in model.parameters())
 
     history, wall = train(model, tokenizer, pairs, args, device)
-    evaluation = evaluate(model, tokenizer, harness, args, device)
+    evaluation = None if args.skip_harness_eval else evaluate(model, tokenizer, harness, args, device)
 
     if device.type == "cuda":
         disclosure = (f"GPU run on {torch.cuda.device_count()} x "
@@ -778,9 +782,12 @@ def run_training(args) -> dict:
             "Threshold selection is in-sample on the evaluation pairs for both sides (W1 convention, disclosed).",
         ],
     }
+    if args.skip_harness_eval:
+        entry["harnessEval"] = "skipped (--skip-harness-eval), SE lane #83"
+        entry["args"] = {"skipHarnessEval": True}
     written = write_entry(Path(args.out), entry)
     return {"runId": written["entries"][-1]["runId"], "entries": len(written["entries"]),
-            "out": args.out, "gate": evaluation["gate"]}
+            "out": args.out, "gate": evaluation["gate"] if evaluation else None}
 
 
 # ---------------------------------------------------------------------------
@@ -808,6 +815,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--theme-dim", type=int, default=128)
     parser.add_argument("--head-hidden", type=int, default=256)
     parser.add_argument("--resamples", type=int, default=200)
+    parser.add_argument("--skip-harness-eval", action="store_true",
+                        help="skip loading the W1 harness and running evaluate(); the model is "
+                             "still saved and the results entry records the skip (SE lane #83)")
     parser.add_argument("--train-data", default=str(ROOT / "results/weft-training-pairs/train.jsonl"))
     parser.add_argument("--harness", default=str(ROOT / "scripts/run-weft-baseline-shootout.py"))
     parser.add_argument("--out", default=str(ROOT / "results/weft-specialist-training.json"))

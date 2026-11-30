@@ -15,3 +15,6 @@ scripts/*.py text eol=lf
 *.bin binary
 # gzip artifacts are binary; the text filter would corrupt them (issue #59 v5 lane)
 *.gz binary
+
+# binary pair matrices: never normalize line endings
+*.npz binary
