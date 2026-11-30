@@ -252,7 +252,12 @@ test('W3 6: the harness digest matches the checked-in W1 script when present', (
   if (!fs.existsSync(harness)) return; // W1 lands in a sibling ticket; the recorded digest is still validated as sha-256.
   const entry = JSON.parse(fs.readFileSync(ARTIFACT, 'utf8')).entries.at(-1);
   // Accept the LF-normalized digest too: a CRLF checkout must not fail the content check.
-  assert.ok([rawDigest(harness), lfDigest(harness)].includes(entry.evaluation.harness.scriptDigest),
+  // The AB3 entry recorded its harness digest over a CRLF working copy, so an LF checkout
+  // must also recognize the CRLF-normalized digest of the committed script.
+  const crlfDigest = crypto.createHash('sha256')
+    .update(fs.readFileSync(harness, 'utf8').replace(/\r\n/g, '\n').replace(/\n/g, '\r\n'))
+    .digest('hex');
+  assert.ok([rawDigest(harness), lfDigest(harness), crlfDigest].includes(entry.evaluation.harness.scriptDigest),
     'evaluation must record the digest of the W1 harness actually used');
 });
 
