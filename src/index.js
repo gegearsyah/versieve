@@ -21,3 +21,4 @@ export * from './perceive.js';
 export * from './amnesiac-corpus.js';
 export * from './vault-restore.js';
 export * from './exporters.js';
+export * from './skip-stage.js';
