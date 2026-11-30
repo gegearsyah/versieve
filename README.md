@@ -37,6 +37,13 @@ console.log(estate.markdown);   // redacted, reading-order Markdown
 console.log(estate.sftJsonl);   // chat rows ready for LoRA SFT
 ```
 
+**First green run on a fresh machine.** Text and file perception need nothing beyond Node.js; every optional dependency below fails closed with a named error when it is missing.
+
+1. `npm install github:gegearsyah/versieve` (the npm registry release is pending).
+2. Run the example above on a text snippet or a document folder. All five WASM kernels ship inside the package (`vendor/wasm/`), so there is no download step.
+3. `npx versieve audit-wasm` verifies all five kernels load with zero host imports.
+4. Optional, only if you need the feature: `ffmpeg` and `whisper.cpp` / `faster-whisper` on `PATH` for audio/video; `gliner-pii-edge` ONNX weights for neural PII (Stage 3B); `cactus.wasm` weights for scanned-page OCR; Python/PyTorch with a local GPU for LoRA fine-tuning.
+
 `perceiveMulti(inputs, options?)` accepts, in any mix:
 
 | Input | Example |
@@ -49,6 +56,8 @@ console.log(estate.sftJsonl);   // chat rows ready for LoRA SFT
 | Video frames | `{ name: 'demo.mp4', frames: [...] }` |
 
 `perceive(input, options?)` is the single-item form and returns the same shape. You do not label text versus bytes. A string is a path only if it exists, otherwise it is ingested as literal text, so check the path before passing a folder. Unnamed bytes are typed from magic bytes (PDF, PNG, JPEG, WAV, Office/ZIP, TAR, GZIP) and named `inline.<ext>`.
+
+For automation scripts, this exists-check is a two-way trap: a typo'd path that happens to match an existing relative filename is read as that (wrong) file, and a text payload that happens to name an existing file never reaches the redactor as text. When the treatment must be deterministic, pass `{ name, bytes }` (always a file) or a raw `Buffer`/named text object (always bytes/text) instead of a bare string.
 
 Common `options`:
 
@@ -69,6 +78,29 @@ const scoped = await perceiveMulti('./company-drive', {
 });
 console.log(scoped.redactedValues); // [{ value, token, type, category }, ...]
 ```
+
+**One stage only: `redactDataset` and `linkDataset`.** The pipeline splits at the seams, so you can enter at the stage you actually need: no extraction if you already have a dataset, no re-masking if your data is already redacted.
+
+```javascript
+import { redactDataset, linkDataset } from 'versieve';
+
+// "I already have a dataset, just redact it." Raw text blocks, no parsing or corpus build.
+const redacted = redactDataset([
+  'Dr. Elena Vance approved the budget.',
+  { source: 'minutes.txt', text: 'Copied: elena.vance@acme.com' },
+]);
+console.log(redacted.summary);            // { blockCount, piiTotal, secretTotal }
+console.log(redacted.blocks[0].maskedText);
+
+// "My data is already redacted, just make the graph and link themes."
+const linked = await linkDataset([
+  { source: 'decks/a.pptx', blocks: [{ text: '<PII:PERSON_1> approved the budget.' }] },
+  { source: 'minutes/b.txt', blocks: [{ text: 'The budget was approved.' }] },
+], { themeLinking: true });
+console.log(linked.graphSummary, linked.theme);
+```
+
+`redactDataset` fails closed on blocks that already carry masked text (rescanning placeholders would corrupt them). `linkDataset` honors every block as pre-redacted, and `themeLinking` requires blocks from at least two distinct sources or it throws rather than silently returning zero links.
 
 **Advanced `perceiveMulti` options.** Everything below is local, and defaults stay out of the box:
 
@@ -134,13 +166,25 @@ From a clone, use `node bin/versieve.mjs` with the same arguments. `audit-wasm` 
 
 **In plain language:** Pass a folder of mixed enterprise files into one local call. Versieve parses hidden channels (notes, revisions, hidden sheets, email streams, audio/video metadata), catches follow-up or misspelled mentions of a person across documents without keeping plaintext names in memory, and gates every chunk before release: **`KEEP` (`allow`)** releases only when calibration supports the risk budget, **`ABSTAIN` (`redact` / human review)** holds uncertain chunks back for inspection, and **`DROP` (`deny`)** quarantines blocked or secret-bearing chunks. The statistical details below explain how each layer is calibrated and measured.
 
-- **One-Shot Omnimodal Perception (`perceive` & `perceiveMulti`):** Rather than stitching together separate tools for PDFs, Office files, images, emails, audio calls, and screen-recorded videos, Versieve perceives heterogeneous files in a single pass, emitting structured layout/modality blocks (`<DOC><BLOCK...>`), a unified cross-modal **`sceneTimeline`**, clean Markdown, tokenized SFT/LoRA JSONL with **`PT-LM` (Privacy-Token Loss Masking)** metadata (`ptlmSftJsonl`), and a live Dual-CSR knowledge graph.
-- **Pillar 1: Hierarchical Cluster-Robust Conformal Risk Control (`HC-CRC`) & Streaming Conformal Martingales (`E-LTT`):** Paragraph-level non-conformity scores within multi-page legal or clinical documents violate IID exchangeability ($\mathrm{ICC} = 0.1276$, cluster design effect $\mathrm{DEFF} = 2.62$ on `TAB` ECHR court rulings, causing naive paragraph-IID LTT to overshoot $\alpha = 0.10$ at `10.10%` FPR). `HC-CRC` (`src/gatekeeper.js`) corrects the cluster design effect with a conservative Kish-style adjustment, holding held-out FPR below budget at every operating point (`0.18% <= 1%`, `0.92% <= 2%`, `2.53% <= 5%`, `8.19% <= 10%`, `12.57% <= 15%`, `15.77% <= 20%`), while `E-LTT` Ville supermartingales at the supermartingale level $E_t \ge 1/\delta = 20$ certify streaming calibration anytime-validly.
-- **Pillar 2: `SR-MP` (Sparse-Reference Multimodal Perception) 512-Slot Salted Reference Sketch Ring in Zero-Import WASM:** Traditional redactors (Microsoft Presidio, vanilla GLiNER) score each chunk in isolation, missing unprefixed surnames in later paragraphs or homophone/OCR drift (`"Elena Vans"`, `"Pentikalnen"`) in audio and video slides. `versieve_media.wasm` implements a fixed-capacity `512`-slot (`16 KB`, $O(1)$ space) Salted Reference Sketch Ring (`vs_media_srmp_reset`, `vs_media_srmp_seed_anchor`, `vs_media_srmp_query_candidate`) storing only `128`-bit salted Bloom+Soundex sketches (`0` plaintext bytes). Across real `TAB` ECHR court rulings, `WASM SR-MP` lifts GLiNER-Edge Person recall from `85.39% -> 88.41%` at the $\tau=0.50$ operating point and high-precision Person F1 from `27.88% -> 40.78%` at $\tau=0.70$; on real 25-call `faster-whisper` audio (`n=97` planted PII tokens), `WASM SR-MP` cuts cross-model `small.en` attacker leakage from `94.85%` (raw) and `20.62%` (isolated Spoken ITN + GLiNER) down to **`8.25%` (`8/97`, `21/25` zero-leak calls)** at `100.0%` non-PII speech context retention.
-- **Pillar 3: `PT-LM` (Privacy-Token Loss Masking) for Local LoRA Fine-Tuning:** Standard SFT on sanitized text leaves small models (`0.5B–1.7B`) dominated by high-surprisal `<PII:...>` placeholder tokens, which we call **placeholder-token gradient domination**: `40%–85%` of seen-document answers echo tags and `20%–47.5%` of in-scope held-out questions are falsely refused. `PT-LM` (`computePtlmMaskedSpans` in `src/perceive.js`) sets `labels[t] = -100` on placeholder spans and substitutes grammatical-role surrogates in the forward context, cutting tag emission to `0/210` and false refusals to `0.0%`, with seen-document token F1 `+0.194` / `+0.087` / `+0.117`. The effect is attributed to the masking-plus-substitution bundle, not to masking alone, and `Qwen2.5-1.5B` `PT-LM` seen F1 (`0.190`) remains below the untrained base (`0.202`).
-- **Auditable Binary-Level Zero Egress (`imports.length === 0`):** Powered by five standalone `#![no_std]` Rust→WebAssembly kernels (`388,797 B` combined) compiled with **zero host imports**. A WASM module with zero imports has no network, filesystem, or OS syscalls; it can only read and write the memory slice passed to it. Optional host binaries (`ffmpeg`, `whisper`) and offline-cached neural weights (`gliner-pii-edge`, OCR) sit outside this WASM boundary and fail closed when absent.
-- **Forensic Hidden-Channel Extraction:** Automatically extracts and audits hidden leak vectors that standard text parsers ignore: PowerPoint speaker notes & hidden slides, Excel `veryHidden` sheets, cell comments & `pivotCache` records, Word `<w:delText>` tracked deletions, Outlook `.msg` CFBF/OLE2 streams, HAR credentials, K8s Base64 Secrets, RIFF WAV chunks, and $O(1)$ MP4 `udta`/`meta` atoms.
-- **Live Browser Sandbox ([rtio.io/sandbox](https://www.rtio.io/sandbox)):** Run the browser pipeline client-side in your browser tab, including off-thread ONNX Runtime Web proxy Worker speech transcription (`whisper-tiny` `40.8 MB` `q8`, 99 languages, cached in CacheStorage) with DSP Voice Activity Detection across 30s windows, 1080p dark-mode contrast-inverted keyframe slide OCR, and interactive `.wav`/`.mp4`/`.png` redaction studio.
+- **One-Shot Omnimodal Perception (`perceive` & `perceiveMulti`):** PDFs, Office files, images, emails, audio calls, and screen recordings in a single pass: structured `<DOC><BLOCK>` streams, a unified cross-modal `sceneTimeline`, clean Markdown, tokenized SFT/LoRA JSONL with `PT-LM` metadata (`ptlmSftJsonl`), and a live Dual-CSR knowledge graph.
+- **Pillar 1, `HC-CRC` & `E-LTT` gatekeeping:** Paragraphs inside one document are not IID, so naive conformal calibration overshoots its risk budget. `HC-CRC` (`src/gatekeeper.js`) corrects the cluster design effect and holds held-out FPR below budget at every operating point; `E-LTT` certifies streaming calibration anytime-validly. Numbers below.
+- **Pillar 2, `SR-MP` salted sketch ring:** Traditional redactors score each chunk in isolation and miss later bare surnames or homophone/OCR drift (`"Elena Vans"`, `"Pentikalnen"`). A `512`-slot (`16 KB`) ring inside `versieve_media.wasm` stores only `128`-bit salted Bloom+Soundex sketches (`0` plaintext bytes) and couples later noisy mentions to the same vaulted entity. Numbers below.
+- **Pillar 3, `PT-LM` loss masking:** Standard SFT on redacted text leaves small models echoing `<PII:...>` tags and falsely refusing in-scope questions. `PT-LM` masks placeholder spans out of the loss and substitutes grammatical-role surrogates in the forward context, cutting tag emission and false refusals to zero; on `Qwen2.5-1.5B` the `PT-LM` seen F1 (`0.190`) remains below the untrained base (`0.202`). Numbers below.
+- **Auditable Binary-Level Zero Egress (`imports.length === 0`):** Five standalone `#![no_std]` Rust→WebAssembly kernels (`388,797 B` combined) compiled with **zero host imports**, verified at load time (`audit-wasm`): no network, filesystem, or OS surface inside the WASM boundary. Optional host binaries (`ffmpeg`, `whisper`) and offline-cached weights sit outside it and fail closed when absent.
+- **Forensic Hidden-Channel Extraction:** PowerPoint speaker notes & hidden slides, Excel `veryHidden` sheets & comments, Word tracked deletions, Outlook `.msg` OLE streams, HAR credentials, K8s Base64 Secrets, RIFF WAV chunks, and $O(1)$ MP4 `udta`/`meta` atoms, extracted and audited.
+- **Live Browser Sandbox ([rtio.io/sandbox](https://www.rtio.io/sandbox)):** The same byte-identical kernels run client-side in the browser tab, including browser speech transcription (`whisper-tiny`, cached in CacheStorage), dark-mode keyframe slide OCR, and an interactive `.wav`/`.mp4`/`.png` redaction studio.
+
+### Benchmarks at a glance
+
+One headline per paper, honest in both directions (baselines that win are shown winning). Full tables, confidence intervals, and caveats live in the papers in `paper/` and in the Empirical Benchmarks section below; every figure is verified in CI (`node scripts/check-paper-numbers.mjs`).
+
+| Paper | Headline comparison | Versieve | Baseline |
+|---|---|---|---|
+| 1 · Extraction | Cold start to first redacted byte | **`106.22 ms`** (Node+WASM) | `12,917.14 ms` (PyTorch+DuckDB) |
+| 2 · Multimodal | Conditional FPR at a `10%` risk budget | **`8.19%` (`HC-CRC`)** | Naive paragraph-IID LTT `10.10%` (overshoots) |
+| 3 · Training | `<PII>` tag echo after LoRA on redacted text | **`0/210` (`PT-LM`)** | Standard SFT `40%–85%` |
+| 4 · Corpus | Held-out QA exact match, zero training | **Graph-PPR `53.3%`** | BM25 `60.0%` (within noise at `n=60`) |
+| 5 · Theme linking | Held-out profile F1, binding gate (bar `0.75`) | **`0.8160` (Weft specialist)** | BM25 `0.3609` |
 
 ---
 
@@ -412,7 +456,7 @@ Scoped `/ToUnicode` CMap resolution and kerning reconstruction extract `8/8` PMC
 
 ### 3. Paper 2: TAB ECHR, Secrets, and Audio (`127` held-out rulings)
 
-On human-annotated TAB, the honest top line is Microsoft Presidio (`en_core_web_lg`, `401 MB`): `79.26%` F1 with the same ECHR regex, versus `45.91%` for the zero-import hybrid (which reaches `100.00%` DIRECT recall, and is the only arm measured under a zero-import runtime split). Latency from the same sweep: Stage 3A `0.29 ms/doc`, Presidio `30.67 ms/doc`, GLiNER-Edge `510.74 ms/doc`. The gate is the calibrated half of the paper: naive paragraph-IID LTT overshoots its `10.0%` risk budget (`10.10%` conditional FPR), while document-clustered `HC-CRC` holds `8.19%` at the same budget with `65.16%` safe yield, and streaming `E-LTT` stays anytime-valid (`HC-CRC` is a conservative design-effect adjustment, not a proven finite-sample guarantee). The certificate is detector-closed: it bounds release risk against scanner-derived labels, not independent PII truth. On audio (`25` TTS calls, `97` planted tokens), `SR-MP` cuts cross-model attacker leakage from `20.62%` to `8.25%` with `21/25` calls at zero residual leak; plain Jaro-Winkler on the same anchors reaches `7.22%`, so the ring's measured audio contribution is salted anchor privacy, not matching accuracy. On enterprise secrets, Yelp `detect-secrets` leads on F1 (`86.27%` vs `72.25%`) while Stage 3A leads steady-state throughput (`2.51` vs `0.11 MB/s`), and all three scanners score `0/375` clean-file false positives. Unicode anti-evasion (`versieve_media.wasm`) sustains `94.25%` on zero-width spaces where normalized regex catches `35.63%`; salted Bloom+Soundex PPRL matches plaintext Jaro-Winkler at `83.33%` F1 without storing plaintext. Full tables in [Paper 2](paper/versieve-multimodal-sanitization-benchmark.pdf).
+On human-annotated TAB, the honest top line is Microsoft Presidio (`en_core_web_lg`, `401 MB`): `79.26%` F1 with the same ECHR regex, versus `45.91%` for the zero-import hybrid (which reaches `100.00%` DIRECT recall, and is the only arm measured under a zero-import runtime split). Latency from the same sweep: Stage 3A `0.29 ms/doc`, Presidio `30.67 ms/doc`, GLiNER-Edge `510.74 ms/doc`. The gate is the calibrated half of the paper: naive paragraph-IID LTT overshoots its `10.0%` risk budget (`10.10%` conditional FPR), while document-clustered `HC-CRC` holds held-out FPR below budget at every operating point (`0.18% <= 1%`, `0.92% <= 2%`, `2.53% <= 5%`, `8.19% <= 10%`, `12.57% <= 15%`, `15.77% <= 20%`; at the `10%` budget that is `8.19%` at `65.16%` safe yield), and streaming `E-LTT` stays anytime-valid (`HC-CRC` is a conservative design-effect adjustment, not a proven finite-sample guarantee). The certificate is detector-closed: it bounds release risk against scanner-derived labels, not independent PII truth. On audio (`25` TTS calls, `97` planted tokens), `SR-MP` cuts cross-model attacker leakage from `20.62%` to `8.25%` with `21/25` calls at zero residual leak; plain Jaro-Winkler on the same anchors reaches `7.22%`, so the ring's measured audio contribution is salted anchor privacy, not matching accuracy. On enterprise secrets, Yelp `detect-secrets` leads on F1 (`86.27%` vs `72.25%`) while Stage 3A leads steady-state throughput (`2.51` vs `0.11 MB/s`), and all three scanners score `0/375` clean-file false positives. Unicode anti-evasion (`versieve_media.wasm`) sustains `94.25%` on zero-width spaces where normalized regex catches `35.63%`; salted Bloom+Soundex PPRL matches plaintext Jaro-Winkler at `83.33%` F1 without storing plaintext. Full tables in [Paper 2](paper/versieve-multimodal-sanitization-benchmark.pdf).
 
 ### 4. Paper 3: `PT-LM` Training vs Graph-PPR Retrieval (RTX 4070, `results/track-d-ptlm-ablation.json`)
 
