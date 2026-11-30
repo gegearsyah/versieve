@@ -5294,6 +5294,496 @@
         "W2 pairs carry no evidence-span labels, so the evidence head is trained with a token-similarity proxy; no evidence-F1 is claimed.",
         "Threshold selection is in-sample on the evaluation pairs for both sides (W1 convention, disclosed)."
       ]
+    },
+    {
+      "runId": "4933919c94fb0e9c552a5de08c3474b767909a2d9c131183119fe47c6f582ac0",
+      "ticket": "AB3-parentlabel-text-10ep",
+      "status": "ran",
+      "createdAt": "2026-11-30T00:59:00.603554+00:00",
+      "seeds": {
+        "python": 20261130,
+        "numpy": 20261130,
+        "torch": 20261130,
+        "evaluation": 20261130,
+        "resampleSeed": 20261130
+      },
+      "baseEncoder": {
+        "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+        "digest": "c45358b5788ba09030325a414213b3d0fba26804780985481934cf95a505a8df",
+        "license": "Apache-2.0",
+        "licenseVerifiedFrom": "results/weft-baselines.json entry 2 (W1), model digest recorded there",
+        "parameterCount": 23156610,
+        "initialization": "fine-tuned from local open-encoder weights, never from scratch"
+      },
+      "trainingData": {
+        "trainPath": "results/weft-training-pairs-parentlabel-text-v5/train.jsonl",
+        "trainSha256": "0494d33032a7f6ed7bcc6454b4874ce0b1cd5670732216b1e0954ad439e81bca",
+        "trainRawSha256": "0494d33032a7f6ed7bcc6454b4874ce0b1cd5670732216b1e0954ad439e81bca",
+        "receiptPath": "results/weft-training-pairs-parentlabel-text-v5/receipt.json",
+        "receiptSha256": "167e3baaaf68b3504c904df66a7fe04e17a98f7fc5143ae524ad5118cf176c55",
+        "lineEndings": "LF-normalized digest (matches the W2 receipt on a CRLF checkout)",
+        "pairCount": 144000,
+        "scale": "live-v5-fullscale",
+        "byPairType": {
+          "graphaware-cocluster-positive": 29211,
+          "graphaware-cross-cluster-negative": 57393,
+          "graphaware-near-topic-negative": 57396
+        }
+      },
+      "hyperparameters": {
+        "epochs": 10,
+        "batchSize": 16,
+        "learningRateBase": 0.0,
+        "learningRateHeads": 0.001,
+        "weightDecay": 0.01,
+        "gradClip": 1.0,
+        "maxLength": 128,
+        "optimizer": "AdamW",
+        "temperature": 0.07,
+        "positiveWeight": 1.5,
+        "hardNegativeTopK": 3,
+        "hubPower": 0.5,
+        "lossWeights": {
+          "linkBce": 1.0,
+          "crossclrContrastive": 0.5,
+          "evidenceProxy": 0.2
+        },
+        "themeDim": 128,
+        "headHidden": 256,
+        "anchorSetMax": 4,
+        "architecture": "MiniLM-L6 encoder + anchor-set pooling + link-logit MLP + theme projection + token evidence head",
+        "excludedByTicket": "identity adversary, set-conditioning term, triangle term"
+      },
+      "environment": {
+        "device": "cuda",
+        "cudaAvailable": true,
+        "cudaVersion": "12.6",
+        "gpuCount": 1,
+        "gpuNames": [
+          "NVIDIA GeForce RTX 4070 Laptop GPU"
+        ],
+        "torch": "2.9.1+cu126",
+        "transformers": "4.57.6",
+        "python": "3.12.4",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "kaggle": false,
+        "computeDisclosure": "GPU run on 1 x NVIDIA GeForce RTX 4070 Laptop GPU; Kaggle recipe uses 2x Tesla T4"
+      },
+      "training": {
+        "epochsRun": 10,
+        "lossHistory": [
+          {
+            "epoch": 1,
+            "loss": 1.4408227174718762,
+            "linkBce": 0.19246523554195946,
+            "crossclr": 0.7615447724316683,
+            "evidence": 4.337925423012839
+          },
+          {
+            "epoch": 2,
+            "loss": 1.3461716473541325,
+            "linkBce": 0.11385168898301547,
+            "crossclr": 0.7377099910320507,
+            "evidence": 4.317324749178357
+          },
+          {
+            "epoch": 3,
+            "loss": 1.3220042108003465,
+            "linkBce": 0.09340180609676377,
+            "crossclr": 0.7364365457164952,
+            "evidence": 4.301920600175857
+          },
+          {
+            "epoch": 4,
+            "loss": 1.3045134524344983,
+            "linkBce": 0.07718723613729496,
+            "crossclr": 0.7370641696254412,
+            "evidence": 4.2939705987506445
+          },
+          {
+            "epoch": 5,
+            "loss": 1.292674946470393,
+            "linkBce": 0.06745860001508548,
+            "crossclr": 0.7314151087541961,
+            "evidence": 4.297543903774685
+          },
+          {
+            "epoch": 6,
+            "loss": 1.2833343595469682,
+            "linkBce": 0.05877254961992248,
+            "crossclr": 0.7318751829142889,
+            "evidence": 4.2931210356288485
+          },
+          {
+            "epoch": 7,
+            "loss": 1.2759018084593117,
+            "linkBce": 0.05307299983140825,
+            "crossclr": 0.7293002049751166,
+            "evidence": 4.290893471850289
+          },
+          {
+            "epoch": 8,
+            "loss": 1.2719396723177439,
+            "linkBce": 0.048121314609486696,
+            "crossclr": 0.7332398498401356,
+            "evidence": 4.285992105166117
+          },
+          {
+            "epoch": 9,
+            "loss": 1.2693979224620593,
+            "linkBce": 0.04511092791653376,
+            "crossclr": 0.7328377921007988,
+            "evidence": 4.28934043624666
+          },
+          {
+            "epoch": 10,
+            "loss": 1.263410439282035,
+            "linkBce": 0.04186754082907595,
+            "crossclr": 0.7315452661033358,
+            "evidence": 4.2788512647946675
+          }
+        ],
+        "wallSeconds": 7229.648214300047,
+        "parameters": 23156610
+      },
+      "evaluation": {
+        "harness": {
+          "path": "scripts/run-weft-baseline-shootout.py",
+          "scriptDigest": "3880e838a7bea9ca2a1e3fb39d4d224f65c701c3853537ccce63f4f4b9dcbd02",
+          "estateVersion": "weft-synthetic-v1",
+          "estateSeed": 20261130,
+          "estateSha256": "1438beb90a31dadee6af60bc5e990f2fcb5fae7fa4bad240c2182312cb47b1c0",
+          "documents": 240,
+          "pairs": 28680,
+          "thresholdSelection": "in-sample max-F1 sweep on the evaluation pairs (disclosed, same as W1)"
+        },
+        "specialist": {
+          "threshold": 0.9999929070472717,
+          "pairwise": {
+            "precision": 0.508,
+            "recall": 0.1175925925925926,
+            "f1": 0.19097744360902258,
+            "truePositivePairs": 127,
+            "falsePositivePairs": 123,
+            "falseNegativePairs": 953,
+            "truthPositivePairs": 1080,
+            "predictedPositivePairs": 250
+          },
+          "pairwiseF1CI95": [
+            0.16220238095238093,
+            0.2213855421686747
+          ],
+          "falseMerge": {
+            "count": 123,
+            "rate": 0.492,
+            "predictedPositivePairs": 250
+          },
+          "abstainAtTargetError": [
+            {
+              "alpha": 0.05,
+              "coverage": 0.0,
+              "achievedFalseMergeRate": 0.0,
+              "threshold": null,
+              "predictedPositivePairs": 0,
+              "truePositivePairs": 0
+            },
+            {
+              "alpha": 0.1,
+              "coverage": 0.0,
+              "achievedFalseMergeRate": 0.0,
+              "threshold": null,
+              "predictedPositivePairs": 0,
+              "truePositivePairs": 0
+            }
+          ],
+          "buckets": {
+            "cross_department": {
+              "precision": 0.5327510917030568,
+              "recall": 0.1182170542635659,
+              "f1": 0.1934972244250595,
+              "truePositivePairs": 122,
+              "falsePositivePairs": 107,
+              "falseNegativePairs": 910,
+              "truthPositivePairs": 1032,
+              "predictedPositivePairs": 229
+            },
+            "cross_modality": {
+              "precision": 0.5358851674641149,
+              "recall": 0.11666666666666667,
+              "f1": 0.19161676646706588,
+              "truePositivePairs": 112,
+              "falsePositivePairs": 97,
+              "falseNegativePairs": 848,
+              "truthPositivePairs": 960,
+              "predictedPositivePairs": 209
+            },
+            "identity_overlap": {
+              "precision": 0.782608695652174,
+              "recall": 0.125,
+              "f1": 0.2155688622754491,
+              "truePositivePairs": 18,
+              "falsePositivePairs": 5,
+              "falseNegativePairs": 126,
+              "truthPositivePairs": 144,
+              "predictedPositivePairs": 23
+            },
+            "identity_disjoint": {
+              "precision": 0.4801762114537445,
+              "recall": 0.11645299145299146,
+              "f1": 0.1874462596732588,
+              "truePositivePairs": 109,
+              "falsePositivePairs": 118,
+              "falseNegativePairs": 827,
+              "truthPositivePairs": 936,
+              "predictedPositivePairs": 227
+            }
+          },
+          "splits": {
+            "leave_one_department_out": {
+              "Engineering": {
+                "precision": 0.4305555555555556,
+                "recall": 0.11742424242424243,
+                "f1": 0.18452380952380953,
+                "truePositivePairs": 31,
+                "falsePositivePairs": 41,
+                "falseNegativePairs": 233,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 72
+              },
+              "Finance": {
+                "precision": 0.6,
+                "recall": 0.07954545454545454,
+                "f1": 0.14046822742474915,
+                "truePositivePairs": 21,
+                "falsePositivePairs": 14,
+                "falseNegativePairs": 243,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 35
+              },
+              "Legal": {
+                "precision": 0.5964912280701754,
+                "recall": 0.12878787878787878,
+                "f1": 0.2118380062305296,
+                "truePositivePairs": 34,
+                "falsePositivePairs": 23,
+                "falseNegativePairs": 230,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 57
+              },
+              "Operations": {
+                "precision": 0.5161290322580645,
+                "recall": 0.12121212121212122,
+                "f1": 0.19631901840490798,
+                "truePositivePairs": 32,
+                "falsePositivePairs": 30,
+                "falseNegativePairs": 232,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 62
+              },
+              "People": {
+                "precision": 0.5342465753424658,
+                "recall": 0.14772727272727273,
+                "f1": 0.23145400593471813,
+                "truePositivePairs": 39,
+                "falsePositivePairs": 34,
+                "falseNegativePairs": 225,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 73
+              },
+              "Research": {
+                "precision": 0.5194805194805194,
+                "recall": 0.15151515151515152,
+                "f1": 0.23460410557184752,
+                "truePositivePairs": 40,
+                "falsePositivePairs": 37,
+                "falseNegativePairs": 224,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 77
+              },
+              "Sales": {
+                "precision": 0.48148148148148145,
+                "recall": 0.09848484848484848,
+                "f1": 0.16352201257861634,
+                "truePositivePairs": 26,
+                "falsePositivePairs": 28,
+                "falseNegativePairs": 238,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 54
+              },
+              "Support": {
+                "precision": 0.5306122448979592,
+                "recall": 0.09848484848484848,
+                "f1": 0.16613418530351437,
+                "truePositivePairs": 26,
+                "falsePositivePairs": 23,
+                "falseNegativePairs": 238,
+                "truthPositivePairs": 264,
+                "predictedPositivePairs": 49
+              }
+            },
+            "leave_one_modality_out": {
+              "email": {
+                "precision": 0.5789473684210527,
+                "recall": 0.13480392156862744,
+                "f1": 0.21868787276341947,
+                "truePositivePairs": 55,
+                "falsePositivePairs": 40,
+                "falseNegativePairs": 353,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 95
+              },
+              "memo": {
+                "precision": 0.5675675675675675,
+                "recall": 0.10294117647058823,
+                "f1": 0.17427385892116182,
+                "truePositivePairs": 42,
+                "falsePositivePairs": 32,
+                "falseNegativePairs": 366,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 74
+              },
+              "slide": {
+                "precision": 0.5402298850574713,
+                "recall": 0.11519607843137254,
+                "f1": 0.18989898989898987,
+                "truePositivePairs": 47,
+                "falsePositivePairs": 40,
+                "falseNegativePairs": 361,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 87
+              },
+              "ticket": {
+                "precision": 0.42718446601941745,
+                "recall": 0.10784313725490197,
+                "f1": 0.1722113502935421,
+                "truePositivePairs": 44,
+                "falsePositivePairs": 59,
+                "falseNegativePairs": 364,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 103
+              },
+              "transcript": {
+                "precision": 0.51,
+                "recall": 0.125,
+                "f1": 0.20078740157480315,
+                "truePositivePairs": 51,
+                "falsePositivePairs": 49,
+                "falseNegativePairs": 357,
+                "truthPositivePairs": 408,
+                "predictedPositivePairs": 100
+              }
+            }
+          },
+          "evaluatedPairs": 28680,
+          "bCubed": {
+            "precision": 0.8928143479614069,
+            "recall": 0.26916666666666733,
+            "f1": 0.41363130544756105
+          },
+          "conllStyle": {
+            "precision": 0.4742990654205608,
+            "recall": 0.18796296296296297,
+            "f1": 0.2692307692307692,
+            "truePositivePairs": 203,
+            "falsePositivePairs": 225,
+            "falseNegativePairs": 877,
+            "truthPositivePairs": 1080,
+            "predictedPositivePairs": 428
+          },
+          "blastRadius": {
+            "maxThemesPerCluster": 3,
+            "meanThemesPerCluster": 1.0268817204301075,
+            "maxClusterSize": 21,
+            "contaminatedClusters": 4,
+            "contaminatedDocuments": 49
+          },
+          "identityDisjointCrossDepartment": {
+            "precision": 0.5048543689320388,
+            "recall": 0.11711711711711711,
+            "f1": 0.19012797074954296,
+            "truePositivePairs": 104,
+            "falsePositivePairs": 102,
+            "falseNegativePairs": 784,
+            "truthPositivePairs": 888,
+            "predictedPositivePairs": 206
+          },
+          "identityDisjointCrossDepartmentPairs": 23256
+        },
+        "staticBaseline": {
+          "modelId": "minishlab/potion-base-32M",
+          "modelDigest": "aaf609c385b79ed2522651fffab9a975ac6a0202a230c245c427e751b399814c",
+          "license": "MIT",
+          "threshold": 0.6172101835730813,
+          "identityDisjoint": {
+            "precision": 1.0,
+            "recall": 0.9957264957264957,
+            "f1": 0.9978586723768736,
+            "truePositivePairs": 932,
+            "falsePositivePairs": 0,
+            "falseNegativePairs": 4,
+            "truthPositivePairs": 936,
+            "predictedPositivePairs": 932
+          },
+          "identityDisjointCrossDepartment": {
+            "precision": 1.0,
+            "recall": 0.9966216216216216,
+            "f1": 0.9983079526226735,
+            "truePositivePairs": 885,
+            "falsePositivePairs": 0,
+            "falseNegativePairs": 3,
+            "truthPositivePairs": 888,
+            "predictedPositivePairs": 885
+          }
+        },
+        "gate": {
+          "metric": "identity_disjoint_cross_department_pairwise_f1",
+          "specialist": 0.19012797074954296,
+          "baseline": 0.9983079526226735,
+          "delta": -0.8081799818731306,
+          "status": "at_risk_negative_result",
+          "releaseGate": "story 36 (release stays at risk while the delta is not positive)",
+          "thresholdSelection": "in-sample max-F1 sweep, identical for both sides (W1 harness)"
+        },
+        "evidencePointersSample": {
+          "pairIndex": 0,
+          "side": "candidate",
+          "spans": [
+            {
+              "text": "onboard",
+              "start": 7,
+              "end": 14
+            },
+            {
+              "text": "onboard",
+              "start": 44,
+              "end": 51
+            },
+            {
+              "text": "onboard",
+              "start": 121,
+              "end": 128
+            }
+          ]
+        },
+        "latency": {
+          "encodeMsPerDocument": 0.38004041659102467,
+          "pairScoringMsPerPair": 0.0006272524413899512
+        }
+      },
+      "artifact": {
+        "path": "models/weft-ab3-parentlabel-text",
+        "bytes": 93611054,
+        "fileCount": 6,
+        "sha256": "deb1995502cbcabfb66d400ce6fe09fd71440084cbf3b5b09429e5d977592fc2",
+        "unquantized": true,
+        "note": "Quantization-aware export is W5; this artifact is the un-quantized specialist."
+      },
+      "notes": [
+        "Bare specialist only: no identity adversary, no set-conditioning term, no triangle term.",
+        "Anchors are one chunk per pair in this run; the interface accepts up to four.",
+        "W2 pairs carry no evidence-span labels, so the evidence head is trained with a token-similarity proxy; no evidence-F1 is claimed.",
+        "Threshold selection is in-sample on the evaluation pairs for both sides (W1 convention, disclosed)."
+      ]
     }
   ]
 }

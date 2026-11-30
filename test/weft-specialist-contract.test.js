@@ -16,8 +16,8 @@ const SCRIPT = path.join(ROOT, 'scripts', 'train-weft-specialist.py');
 const ARTIFACT = path.join(ROOT, 'results', 'weft-specialist-training.json');
 const TRAIN = path.join(ROOT, 'results', 'weft-training-pairs', 'train.jsonl');
 const RECEIPT = path.join(ROOT, 'results', 'weft-training-pairs', 'receipt.json');
-const FULLSCALE_TRAIN = path.join(ROOT, 'results', 'weft-training-pairs-parentlabel-v5', 'train.jsonl');
-const FULLSCALE_RECEIPT = path.join(ROOT, 'results', 'weft-training-pairs-parentlabel-v5', 'receipt.json');
+const FULLSCALE_TRAIN = path.join(ROOT, 'results', 'weft-training-pairs-parentlabel-text-v5', 'train.jsonl');
+const FULLSCALE_RECEIPT = path.join(ROOT, 'results', 'weft-training-pairs-parentlabel-text-v5', 'receipt.json');
 const PYTHON = process.env.PYTHON || 'python';
 const BUCKETS = ['cross_department', 'cross_modality', 'identity_overlap', 'identity_disjoint'];
 // Built from fragments so this compliance check does not carry the literal terms.
@@ -122,7 +122,7 @@ test('W3 4: committed artifact schema — seeds, digests, licences, hyperparamet
 
   const entry = artifact.entries[artifact.entries.length - 1];
   assert.ok(isDigest(entry.runId));
-  assert.equal(entry.ticket, 'AB2-parentlabel-10ep', 'the newest entry is the parent-label ablation arm');
+  assert.equal(entry.ticket, 'AB3-parentlabel-text-10ep', 'the newest entry is the text-space parent-label ablation arm');
   assert.equal(entry.status, 'ran');
   assert.ok(entry.createdAt && !Number.isNaN(Date.parse(entry.createdAt)));
 
