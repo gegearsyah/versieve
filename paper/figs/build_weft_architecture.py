@@ -56,19 +56,19 @@ def draw(seed, dash_off):
     r._seed(seed)
     k7.GIF_W, k7.GIF_H = 1400, 780
     fig, ax = _canvas()
-    _txt(ax, 52, k7.GIF_H - 44, "Weft: theme linking across sources",
+    _txt(ax, 52, k7.GIF_H - 44, "Weft v1: theme linking across sources",
          24.0, bold=True, ha="left")
     _txt(ax, 52, k7.GIF_H - 82,
-         "paper 5: the ruled gate, a certified abstain path, "
+         "the v5-trained specialist · gate 2 is the binding generalist gate · "
          "identity as a measured property", 12.0, ha="left")
 
     # Two lines per title and sub keeps all five nodes equal height; the blank
     # title line pads the one-word stage.
     row = [
-        (_icon_envelope, ["Estate", ""], ["240 docs ·", "24 themes"], FILL),
-        (_icon_plates, ["Pair", "compiler"], ["50k pairs ·", "6 voices"], FILL),
-        (_icon_db, ["Weft", "specialist"], ["frozen MiniLM ·", "int8 heads"], FILL),
-        (_icon_lock, ["Certified", "abstain"], ["LTT ·", "fails closed"], FILL),
+        (_icon_envelope, ["Estate", ""], ["4 live profiles ·", "10 themes each"], FILL),
+        (_icon_plates, ["Pair", "compiler"], ["live teacher ·", "145,883 train pairs"], FILL),
+        (_icon_db, ["Weft v1", "specialist"], ["frozen MiniLM ·", "v5 pairs · 20 ep"], FILL),
+        (_icon_lock, ["Certified", "abstain"], ["LTT certified ·", "fails closed"], FILL),
         (_icon_graph, ["Theme", "nodes"], ["links +", "evidence spans"], GREEN),
     ]
     boxes = [_node(ax, c - NODE_W / 2, Y_ROW, NODE_W, *row[i][:3], fc=row[i][3])
@@ -82,17 +82,17 @@ def draw(seed, dash_off):
              for i, c in enumerate(CENTERS)]
 
     details = [
-        (["synthetic-theme estate"],
-         ["8 departments · 5 modalities", "seeded ASR/OCR noise on ~35%",
-          "sha-256 pinned estate"]),
+        (["live full-scale estate"],
+         ["4 profiles · 6,250 docs each", "10 project themes per profile",
+          "sha-256 pinned corpus"]),
         (["green-only licence gate"],
          ["dropped sources emit zero pairs", "teacher live · fail-closed",
-          "48,000 train / 2,000 eval pairs"]),
+          "145,883 train · 2,200 heldout"]),
         (["shipped artifacts"],
-         ["int4 ONNX 20,458,033 B · F1 0.9572",
-          "int8 ref 23,642,917 B · F1 0.9652", "sha-256 pinned · fails closed"]),
+         ["int4 ONNX 20,442,972 B",
+          "int8 reference 23,627,830 B", "sha-256 pinned · fails closed"]),
         (["certified abstain"],
-         ["threshold 0.5000 at alpha 0.05", "answers 16.1% of pairs",
+         ["threshold 0.5000 at alpha 0.05", "answers 21.9% of pairs",
           "the rest routes to review"]),
         (["one theme link"],
          ["same talking point, different sources",
@@ -104,16 +104,16 @@ def draw(seed, dash_off):
         det_bottom = _card(ax, c - CARD_W / 2, Y_DETAIL, title, body, rects)
 
     sides = [
-        (2, ["H2 probe: identity is measured"],
-         ["MLP 0.45 vs 0.10 chance on int4", "RBF-SVM at or below chance",
-          "no removal claim"]),
+        (2, ["links cosine cannot rank"],
+         ["heldout positives sit at cos 0.35", "raw cosine F1 0.48 · BM25 0.36",
+          "the shipped linker scores 0.82"]),
         (3, ["claim audit"],
          ["40 traced claims · 40 passes", "content-addressed runIds",
           "append-only ledgers"]),
         (4, ["the honest limits"],
-         ["BM25 scores 1.0 on the gate bucket:",
-          "lexical overlap, not just theme",
-          "paraphrase-hard stratum pending #59"]),
+         ["tree-compiled pairs lose gate 2:",
+          "0.70 vs 0.82 · three arms",
+          "single seed · in-sample thresholds"]),
     ]
     for col, title, body in sides:
         _vlink(ax, CENTERS[col], det_bottom, Y_SIDE, dash_off)
@@ -128,18 +128,18 @@ def draw(seed, dash_off):
     _stroke(ax, k7._rrect_pts(sx, yy, sw, sh, 10), lw=1.8, close=True)
     rects.append((sx, sy, sw, sh))
     _txt(ax, 84, k7.GIF_H - sy - 24,
-         "The ruled gate: identity_disjoint pairwise F1", 11.0, bold=True,
+         "The binding gate: gate 2, heldout pairwise F1", 11.0, bold=True,
          ha="left")
     _txt(ax, 84, k7.GIF_H - sy - 44,
-         "founder ruling 2026-11-28: theme linking is the product case",
+         "founder ruling 2026-11-29: gate 2 is the binding generalist gate",
          9.5, ha="left")
     chips = [
-        ("static baseline", "0.9973", INK_G, BG),
-        ("BERTopic-style", "1.0", INK_G, BG),
-        ("LLM judge", "0.6667", INK_G, BG),
-        ("BM25", "1.0 · lexical", BAD, BG),
-        ("link head", "0.3617 · rescoped", INK_G, BG),
-        ("pooled cosine", "0.9989 · ruled", OK, GREEN),
+        ("BM25", "0.3609", BAD, BG),
+        ("pooled cosine", "0.4817", INK_G, BG),
+        ("tree student AB1", "0.6653", BAD, BG),
+        ("tree student AB3", "0.7016", BAD, BG),
+        ("stitched twin", "0.8261 · 10 ep", INK_G, BG),
+        ("Weft v1 shipped", "0.8160 · v5 pairs", OK, GREEN),
     ]
     ctop = sy + sh - 18 - 62
     for j, (label, value, vc, fc) in enumerate(chips):

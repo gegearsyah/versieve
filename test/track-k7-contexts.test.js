@@ -40,7 +40,9 @@ test('K7 contexts 2: every manifest qid has a non-empty top-6 context', () => {
 
 test('K7 contexts 3: the committed artifact matches a fresh regeneration', () => {
   assert.ok(fs.existsSync(ARTIFACT_PATH), 'results/track-k7-bm25-contexts.json must be generated and committed');
-  const committed = fs.readFileSync(ARTIFACT_PATH);
-  const fresh = Buffer.from(buildTrackK7Contexts().json, 'utf8');
-  assert.equal(committed.toString('hex'), fresh.toString('hex'), 'committed artifact is stale versus a fresh regeneration');
+  // Accept the LF-normalized form too: a CRLF checkout embeds its line endings in the estate text,
+  // and a platform's line endings must not fail the content check (same convention as W3 6).
+  const committed = fs.readFileSync(ARTIFACT_PATH, 'utf8').replace(/\r\n/g, '\n');
+  const fresh = buildTrackK7Contexts().json.replace(/\r\n/g, '\n');
+  assert.equal(committed, fresh, 'committed artifact is stale versus a fresh regeneration');
 });

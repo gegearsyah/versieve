@@ -1414,6 +1414,541 @@
         "bannedHits": []
       },
       "createdAt": "2026-11-29T05:41:44.057Z"
+    },
+    {
+      "runId": "b8df7a392f87d7f3221d16cd12e230377992995e661f6f94602b97a4e6486eea",
+      "ticket": "W7",
+      "kind": "weft-claim-audit",
+      "card": "release/weft-specialist-v1/MODEL_CARD.md",
+      "claims": [
+        {
+          "id": "quality-int4-f1",
+          "statement": "The shipped int4 artifact evaluates at pairwise F1 0.9572 on the 2000-pair v4 live holdout (precision 0.9765, recall 0.9387)",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "quality-int8-f1",
+          "statement": "The int8 dynamic reference evaluates at pairwise F1 0.9652 on the same 2000-pair holdout (precision 0.9932)",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "quality-int4-clean-runtime",
+          "statement": "Re-scored through onnxruntime, the int4 artifact scores F1 0.9655 on the 200-pair sample",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "size-int4",
+          "statement": "The int4 artifact is 20458033 bytes, under the 30 MB cap",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "size-int8",
+          "statement": "The int8 reference is 23642917 bytes",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "artifact-sha256-int4",
+          "statement": "The int4 artifact sha256 is 4690c5d459974b147afefe90531de14ebc0a705865c134259a14eb0a0eda2372",
+          "trace": {
+            "kind": "measured",
+            "source": "models/weft-specialist-quantized/weft-int4.onnx",
+            "digest": "4690c5d459974b147afefe90531de14ebc0a705865c134259a14eb0a0eda2372"
+          }
+        },
+        {
+          "id": "artifact-sha256-int8",
+          "statement": "The int8 reference sha256 is c8ebc947d4e10154053d77a4360d5e28fb725450b9d6a10dc1a6fa53ff36e5af",
+          "trace": {
+            "kind": "measured",
+            "source": "models/weft-specialist-quantized/weft-int8-reference.onnx",
+            "digest": "c8ebc947d4e10154053d77a4360d5e28fb725450b9d6a10dc1a6fa53ff36e5af"
+          }
+        },
+        {
+          "id": "latency-verification-box",
+          "statement": "On this box, through onnxruntime, the int8 reference runs 11.9 ms per pair and the int4 artifact 17.2 ms per pair on the 200-pair sample",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "judge-reference",
+          "statement": "The W1 judge reference Qwen2.5-0.5B-Instruct scores pairwise F1 0.6667 at 691.6 to 877.3 ms per pair",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-baselines.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "conformal-threshold",
+          "statement": "The certified conformal threshold is 0.5000 at both alpha 0.05 and 0.10",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "conformal-coverage",
+          "statement": "The certified rule answers 16.1 percent of the 2000-pair eval (310 positives)",
+          "trace": {
+            "kind": "measured",
+            "source": "docs/research-notes/2026-11-28-w5-quantized-export-results.md",
+            "digest": null
+          }
+        },
+        {
+          "id": "conformal-test-half",
+          "statement": "The certificate: false-merge rate at most alpha with probability at least 0.95 over the calibration draw; the independent test half measures 11 false merges in 161 answered pairs (0.0683), a wide-noise point estimate around the bound",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "ood-tripwire",
+          "statement": "The OOD tripwire (k=1024, int8 bank) passes 0.95 of the eval by construction and flags 0.0669 of documents",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "ood-style-blindness",
+          "statement": "On the unseen voice the tripwire carries no signal about the style-voice gap: the transfer cell measures F1 0.6695 and the base encoder reads in-coverage English prose",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-specialist-analysis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "masked-eval",
+          "statement": "Under the v4 masked eval (40 identity-masked positives of 2000), the 4-bit model scores F1 0.9635 against 0.9572 unmasked",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-export-latency.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "story36-static-baseline",
+          "statement": "In the identity_disjoint bucket of the W1 shootout, the model2vec static embedding baseline scores F1 0.9973",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-baselines.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "story36-link-head",
+          "statement": "The specialist's ruled link-head scoring path scores F1 0.3617 on the W1 estate",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-specialist-analysis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "story36-pooled-cosine",
+          "statement": "The pooled cosine path scores F1 0.9989 on the same estate",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-specialist-analysis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "single-voice-collapse",
+          "statement": "A single-voice-trained specialist collapses to F1 0.4798 under style variance",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-specialist-analysis.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "length-envelope",
+          "statement": "The corpus tops out at 240 words and no long-document competence claim is made",
+          "trace": {
+            "kind": "measured",
+            "source": "docs/research-notes/2026-11-28-w5-quantized-export-results.md",
+            "digest": null
+          }
+        },
+        {
+          "id": "theme-estate-run",
+          "statement": "On the synthetic company estate the agglomeration emits 1 theme node (30 members) from 383 scored pairs (287 joins, 96 abstains): construction validation on a topically homogeneous corpus, not a quality claim",
+          "trace": {
+            "kind": "measured",
+            "source": "results/company-brain-slice.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "theme-disagreement",
+          "statement": "The estate run records 97 identity-disjoint joins and 69 disagreements with scores attached for human review",
+          "trace": {
+            "kind": "measured",
+            "source": "results/company-brain-slice.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "licence-multi-news",
+          "statement": "Multi-News is dropped from the public recipe: the LILY Lab agreement limits use to non-commercial research and educational purposes only and grants no IP licence, and the HF licence field is other",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-licence-audit.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "licence-release-set",
+          "statement": "The released corpus is restricted to project-generated synthetic estates with permissively-licensed open-weight teacher outputs only; uCDCR is cited only, never redistributed; Wikipedia-derived pairs are excluded from the public set by the binding default",
+          "trace": {
+            "kind": "measured",
+            "source": "results/weft-licence-audit.json",
+            "digest": null
+          }
+        },
+        {
+          "id": "novelty-conjunction",
+          "statement": "The Weft conjunction is not found in prior art as of this audit, with no single component claimed as new and the audit's recorded limits carried",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#2",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-elazar-2018",
+          "statement": "Elazar and Goldberg EMNLP 2018 D18-1002 arXiv:1808.06640: the in-training adversary reaches chance while a post-hoc attacker persists above chance; Weft does not claim removal",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-coavoux-2018",
+          "statement": "Coavoux Narayan and Cohen EMNLP 2018 D18-1001 arXiv:1808.09408: defensive training improves the attackability-utility trade-off without a guarantee",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-inlp-2020",
+          "statement": "Ravfogel et al. ACL 2020 2020.acl-main.647 arXiv:2004.07667: iterative nullspace projection, the canonical baseline, with probe-family-specific nonlinear recovery",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-erasure-line",
+          "statement": "RLACE (ICML 2022, arXiv:2201.12091), kernel-space erasure (EMNLP 2022, arXiv:2201.12191), and LEACE (2023, arXiv:2306.03819) are the linear-erasure follow-up line",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-diffusion-line",
+          "statement": "arXiv:2303.07345, arXiv:2308.14761, and SPEED arXiv:2503.07392 are fine-tuning and closed-form concept editing, not nullspace projection of encoders",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-hin-2020",
+          "statement": "Wang et al. AAAI 2020 arXiv:2002.09803: generated negatives serve disambiguation accuracy, Versieve's salting negatives serve privacy, Weft's identity-matched theme-different pairs serve theme discrimination",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-aspect",
+          "statement": "AspectSim (arXiv:2601.03435, non-peer-reviewed preprint) and AspectCSE (RANLP 2023, arXiv:2307.07851): KG entity-property supervision versus Weft's identity-orthogonal document-graph structure",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-conformal-abstention",
+          "statement": "arXiv:2405.01563: conformal abstention calibrated over sampled generations of one LLM; Weft reuses the LTT machinery at application level with no affiliation printed",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-cdcr-family",
+          "statement": "P19-1409, arXiv:2104.05022, arXiv:2603.00621, and 2021.eacl-main.21 are the benchmark substrate, not a competitor",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-routing-anchors",
+          "statement": "arXiv:1904.06019, arXiv:2204.06507, and arXiv:2006.01862 anchor conformal under covariate shift, kNN OOD, and learning to defer",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#1",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-clear",
+          "statement": "CLEAR (OpenAlex W7133344427): nullspace projection of a shared visual and textual subspace for multimodal recommendation, the closest mechanical neighbour",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#2",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-isp",
+          "statement": "ISP (OpenAlex W7151731895): one-shot linear removal of an identity subspace from image encoders",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#2",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-lancer-deconfounding",
+          "statement": "LANCER (OpenAlex W4404782582) and the document-deconfounding line (OpenAlex W4416035283, follow-up OpenAlex W7235661832): erasure serving text retrieval and document similarity",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#2",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-spd-jvsb",
+          "statement": "SPD (OpenAlex W7106715728) and JVSB (OpenAlex W4413145477): bias-subspace erasure on CLIP with no linking task",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#2",
+            "digest": null
+          }
+        },
+        {
+          "id": "cite-task-conditional-leakage",
+          "statement": "Task-conditional leakage (OpenAlex W7237077535): marginal and task-conditional guardedness conflict, cited for the H2 probe framing",
+          "trace": {
+            "kind": "citation",
+            "source": "docs/research-notes/2026-11-28-w7-fulltext-verification-record.md#2",
+            "digest": null
+          }
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "quality-int4-f1",
+          "verdict": "pass"
+        },
+        {
+          "id": "quality-int8-f1",
+          "verdict": "pass"
+        },
+        {
+          "id": "quality-int4-clean-runtime",
+          "verdict": "pass"
+        },
+        {
+          "id": "size-int4",
+          "verdict": "pass"
+        },
+        {
+          "id": "size-int8",
+          "verdict": "pass"
+        },
+        {
+          "id": "artifact-sha256-int4",
+          "verdict": "pass"
+        },
+        {
+          "id": "artifact-sha256-int8",
+          "verdict": "pass"
+        },
+        {
+          "id": "latency-verification-box",
+          "verdict": "pass"
+        },
+        {
+          "id": "judge-reference",
+          "verdict": "pass"
+        },
+        {
+          "id": "conformal-threshold",
+          "verdict": "pass"
+        },
+        {
+          "id": "conformal-coverage",
+          "verdict": "pass"
+        },
+        {
+          "id": "conformal-test-half",
+          "verdict": "pass"
+        },
+        {
+          "id": "ood-tripwire",
+          "verdict": "pass"
+        },
+        {
+          "id": "ood-style-blindness",
+          "verdict": "pass"
+        },
+        {
+          "id": "masked-eval",
+          "verdict": "pass"
+        },
+        {
+          "id": "story36-static-baseline",
+          "verdict": "pass"
+        },
+        {
+          "id": "story36-link-head",
+          "verdict": "pass"
+        },
+        {
+          "id": "story36-pooled-cosine",
+          "verdict": "pass"
+        },
+        {
+          "id": "single-voice-collapse",
+          "verdict": "pass"
+        },
+        {
+          "id": "length-envelope",
+          "verdict": "pass"
+        },
+        {
+          "id": "theme-estate-run",
+          "verdict": "pass"
+        },
+        {
+          "id": "theme-disagreement",
+          "verdict": "pass"
+        },
+        {
+          "id": "licence-multi-news",
+          "verdict": "pass"
+        },
+        {
+          "id": "licence-release-set",
+          "verdict": "pass"
+        },
+        {
+          "id": "novelty-conjunction",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-elazar-2018",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-coavoux-2018",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-inlp-2020",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-erasure-line",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-diffusion-line",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-hin-2020",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-aspect",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-conformal-abstention",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-cdcr-family",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-routing-anchors",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-clear",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-isp",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-lancer-deconfounding",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-spd-jvsb",
+          "verdict": "pass"
+        },
+        {
+          "id": "cite-task-conditional-leakage",
+          "verdict": "pass"
+        }
+      ],
+      "sweep": {
+        "filesScanned": 5,
+        "bannedHits": []
+      },
+      "createdAt": "2026-11-29T06:22:23.661Z"
     }
   ]
 }

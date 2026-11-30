@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -26,8 +27,14 @@ const BANNED = ['mathematically' + ' grounded', 'elimin' + 'ates', 'fir' + 'st']
 const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
 const isDigest = (x) => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x);
 
+function readTextOrGzip(file) {
+  // The full-scale pair sets commit only train.jsonl.gz; the digest is over the decompressed bytes.
+  if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
+  return zlib.gunzipSync(fs.readFileSync(`${file}.gz`)).toString('utf8');
+}
+
 function lfDigest(file) {
-  return crypto.createHash('sha256').update(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+  return crypto.createHash('sha256').update(readTextOrGzip(file).replace(/\r\n/g, '\n')).digest('hex');
 }
 
 function rawDigest(file) {

@@ -772,11 +772,12 @@ const K7X = j('track-k7-bm25-contexts.json');
   ok('k7:ci.base', `base $${P(emAll(KH.arms.base))}$ ($${baslo}$ to $${bashi}$). Interval overlap`, CG);
   ok('k7:bm25.params', `(Okapi BM25~\\cite{robertson2009bm25}, $k_1{=}${K7X.bm25.k1}$, $b{=}${K7X.bm25.b}$, $${K7X.pool.passages}$ passages`, CG);
   ok('k7:setcover', `greedy set-cover over the $${K7.cacheUnit.questionPersons}$ unique question persons`, CG);
-  ok('k7:abstract.controls', `Retrieval over the entity graph, with no fine-tuning, answers $${P(emAll(KH.arms.retrieval))}$ exactly ($${P(f1(emOf(KH.arms.retrieval, 'Q2')))}$ on the 24-question cross-document stratum); a lexical BM25 control answers $${P(f1(k7(B7, 'all')))}$, numerically above it and within noise at $n{=}${K7.estate.questions}$`, CG);
+  ok('k7:abstract.controls', `retrieval over the entity graph, with no fine-tuning, answers $${P(emAll(KH.arms.retrieval))}$ exactly ($${P(f1(emOf(KH.arms.retrieval, 'Q2')))}$ on the 24-question cross-document stratum)`, CG);
+  ok('k7:abstract.bm25', `a lexical BM25 control answers $${P(f1(k7(B7, 'all')))}$, numerically above the graph retriever and within noise at $n{=}${K7.estate.questions}$`, CG);
   ok('k7:abstract.cag', `It ties the retrieval arms overall, within noise at $n{=}${K7.estate.questions}$ ($${P(f1(k7(C7, 'all')))}$ against $${P(f1(graphEm))}$ and $${P(f1(k7(B7, 'all')))}$)`, CG);
-  ok('k7:abstract.hybrid', `answers $${P(k7(H7, 'all'))}$; that is an upper bound on the router`, CG);
-  ok('k7:abstract.router', `the graph pays off as a retrieval index, not as a training format`, CG);
-  ok('k7:conclusion.router', `and, in the routing upper bound, as a router ($${P(k7(H7, 'all'))}$ when each question's cache is prefilled from the asked person's own records, given a correctly resolved identity rather than doing retrieval, against $${P(f1(k7(B7, 'all')))}$ for the lexical control)`, CG);
+  ok('k7:abstract.hybrid', `answers $${P(k7(H7, 'all'))}$, an upper bound on the router`, CG);
+  ok('k7:abstract.router', `the graph pays off as a retrieval index, not as a training format, at this scale`, CG);
+  ok('k7:conclusion.router', `as a router, it reaches $${P(k7(H7, 'all'))}$ when each question's cache is prefilled from the asked person's own records given a correctly resolved subject, against $${P(f1(k7(B7, 'all')))}$ for the lexical control`, CG);
 
   // Exact McNemar over the committed per-question rows, Holm-corrected per claim family
   const mcnemarP = (Aa, Bb) => {
@@ -888,7 +889,7 @@ const ALL_BIBS = [BIB_E, BIB_M, BIB_L, BIB_CG, BIB_W].join('\n');
   }
   ok('readme:wasm.total', `${commaPlain(wasmTotal)} B`, README);
   ok('paperA:wasm.total', `$${comma(wasmTotal)}$\\,B`, E);
-  ok('paperA:wasm.five', 'Five standalone WASM binaries', E);
+  ok('paperA:wasm.five', 'five standalone WASM binaries', E);
   ok('paperA:wasm.allFive', 'All five WebAssembly modules', E);
 
   const mcpSrc = readFileSync(new URL('src/mcp-server.js', ROOT), 'utf8');
@@ -1339,12 +1340,12 @@ ok('u3:cpa.calibration', `calibrated at seed $${CPAU3.seed}$ with resamples and 
 ok('u3:cpa.attacker', `\\texttt{qwen2.5:7b}, $7.6$B Q4\\_K\\_M`, M);
 
 const U3rel = CPAU3.released, U3wth = CPAU3.withheld;
-ok('u3:cpa.released.item', `$${U3rel.top1ReIdCount}/${U3rel.n} = \\mathbf{${f2(U3rel.top1ReIdRatePct)}\\%}$ top-1 re-identification (Clopper--Pearson $95\\%$ CI $[${f2(U3rel.top1ClopperPearson95CI[0])}\\%, ${f2(U3rel.top1ClopperPearson95CI[1])}\\%]$), mean ambiguity-set size $${f2(U3rel.meanAmbiguitySetSize)}$, residual detector leak $${U3rel.residualDetectorLeakPct}\\%$, zero singleton singling-out, empirical ambiguity coverage $${U3rel.empiricalCoveragePct}\\%$`, M);
-ok('u3:cpa.withheld.item', `$${U3wth.top1ReIdCount}/${U3wth.n} = \\mathbf{${f2(U3wth.top1ReIdRatePct)}\\%}$ top-1 re-identification (Clopper--Pearson $95\\%$ CI $[${f2(U3wth.top1ClopperPearson95CI[0])}\\%, ${f2(U3wth.top1ClopperPearson95CI[1])}\\%]$), mean ambiguity-set size $${f2(U3wth.meanAmbiguitySetSize)}$, residual detector leak $${U3wth.residualDetectorLeakPct}\\%$, zero singleton singling-out, coverage $${U3wth.empiricalCoveragePct}\\%$`, M);
+ok('u3:cpa.released.item', `Released paragraphs read $${U3rel.top1ReIdCount}/${U3rel.n} = \\mathbf{${f2(U3rel.top1ReIdRatePct)}\\%}$ top-1 re-identification (Clopper--Pearson $95\\%$ CI $[${f2(U3rel.top1ClopperPearson95CI[0])}\\%, ${f2(U3rel.top1ClopperPearson95CI[1])}\\%]$), with mean ambiguity-set size $${f2(U3rel.meanAmbiguitySetSize)}$, residual detector leak $${U3rel.residualDetectorLeakPct}\\%$, zero singleton singling-out, and empirical ambiguity coverage $${U3rel.empiricalCoveragePct}\\%$`, M);
+ok('u3:cpa.withheld.item', `withheld paragraphs read $${U3wth.top1ReIdCount}/${U3wth.n} = \\mathbf{${f2(U3wth.top1ReIdRatePct)}\\%}$ (Clopper--Pearson $95\\%$ CI $[${f2(U3wth.top1ClopperPearson95CI[0])}\\%, ${f2(U3wth.top1ClopperPearson95CI[1])}\\%]$), with mean ambiguity-set size $${f2(U3wth.meanAmbiguitySetSize)}$, residual detector leak $${U3wth.residualDetectorLeakPct}\\%$, zero singleton singling-out, and $${U3wth.empiricalCoveragePct}\\%$ coverage`, M);
 const U3hyp = CPAU3.hypothesisTests;
 checks++;
 if (U3hyp.withheldMinusReleasedTop1Pp !== 28 || U3hyp.fisherExactTop1.pValueTwoSided !== 0.000016) { fails++; console.error('FAIL [u3:cpa.hyp.artifact] gap/fisher mismatch'); }
-ok('u3:cpa.gap', `$${f2(U3hyp.withheldMinusReleasedTop1Pp)}$\\,pp (bootstrap $95\\%$ CI $[${U3hyp.withheldMinusReleasedTop1Bootstrap95CI[0]}, ${U3hyp.withheldMinusReleasedTop1Bootstrap95CI[1]}]$); Fisher exact two-sided $p = ${f1(U3hyp.fisherExactTop1.pValueTwoSided * 1e5)}\\times 10^{-5}$; within-ruling paired audit on $100$ pairs: $${U3hyp.withinRulingPairedAudit.releasedOnlyReId}$ released-only versus $${U3hyp.withinRulingPairedAudit.withheldOnlyReId}$ withheld-only re-identifications, McNemar $p = ${f1(U3hyp.withinRulingPairedAudit.mcnemarTwoSidedPValue * 1e5)}\\times 10^{-5}$; ambiguity-set mean difference $+${f2(U3hyp.withinRulingPairedAudit.ambiguitySetMeanDiff)}$ (paired permutation $p{=}${U3hyp.withinRulingPairedAudit.pairedAmbiguityPermutationPValue}$)`, M);
+ok('u3:cpa.gap', `The $${f2(U3hyp.withheldMinusReleasedTop1Pp)}$\\,pp gap (bootstrap $95\\%$ CI $[${U3hyp.withheldMinusReleasedTop1Bootstrap95CI[0]}, ${U3hyp.withheldMinusReleasedTop1Bootstrap95CI[1]}]$) is significant by three independent tests: Fisher exact two-sided $p = ${f1(U3hyp.fisherExactTop1.pValueTwoSided * 1e5)}\\times 10^{-5}$; a within-ruling paired audit on $100$ pairs with $${U3hyp.withinRulingPairedAudit.releasedOnlyReId}$ released-only versus $${U3hyp.withinRulingPairedAudit.withheldOnlyReId}$ withheld-only re-identifications (McNemar $p = ${f1(U3hyp.withinRulingPairedAudit.mcnemarTwoSidedPValue * 1e5)}\\times 10^{-5}$); and an ambiguity-set mean difference of $+${f2(U3hyp.withinRulingPairedAudit.ambiguitySetMeanDiff)}$ (paired permutation $p{=}${U3hyp.withinRulingPairedAudit.pairedAmbiguityPermutationPValue}$)`, M);
 ok('u3:cpa.floor', `The released residual sits $${f2(U3rel.top1ReIdRatePct - CPAU3.protocol.chanceTop1Pct)}$\\,pp above the $${CPAU3.protocol.chanceTop1Pct}\\%$ chance floor`, M);
 
 const U3acBase = ACU3.baselines.hcCrcSingleChannel.metrics, U3acW = ACU3.weightSweep.w_05_05.metrics, U3acD = ACU3.deltasVsBaselines.w_05_05_vs_hc_crc;
@@ -1427,166 +1428,213 @@ ok('u3:ib.sideRaw', `Raw canary exposure changes by $${f2(U3dIB.rawCanaryMeanBit
 ok('u3:ib.sideF1', `seen-document token F1 by $+${f2(U3dIB.seenDocTokenF1Pct.mean)}$\\,pp, and tag echo by $+${f2(U3dIB.tagEchoRatePct.mean)}$\\,pp versus \\texttt{Masking-only}`, L);
 ok('u3:ib.exploratory', "The checked-in artifact carries this arm's status as exploratory.", L);
 
-/* ---- Paper 5 (Weft theme linking): W1/W4/W5/W7 committed ledgers + release manifest ---- */
-const WEXP = j('weft-export-latency.json');
-const WBASE = j('weft-baselines.json');
-const WANAL = j('weft-specialist-analysis.json');
+/* ---- Paper 5 (Weft theme linking): v5 ledgers, release manifest, claim audit ---- */
+const WEXP5 = j('weft-export-latency-v5.json');
+const WGATE = j('weft-v5-gate-evaluation.json');
+const WBC = j('weft-v5-baseline-comparison.json');
+const WDIAG = j('weft-v5-gate34-diagnosis.json');
+const WMERGE = j('weft-training-pairs-fullscale-live-v5/merge-receipt.json');
+const WTRAIN5 = j('weft-specialist-training.json');
 const WH2 = j('weft-h2-identity-probe.json');
 const WAUD = j('weft-claim-audit.json');
-const WSLICE = j('company-brain-slice.json');
-const WREC4 = j('weft-training-pairs-fullscale-live-v4/receipt.json');
-const WMASKREC = j('weft-masked-eval-v4/receipt.json');
-const WMAN = JSON.parse(readFileSync(new URL('release/weft-specialist-v1/RELEASE-MANIFEST.json', ROOT), 'utf8'));
+const WMAN5 = JSON.parse(readFileSync(new URL('release/weft-specialist-v5/RELEASE-MANIFEST.json', ROOT), 'utf8'));
 {
-  // content-addressed runId prefixes pin the exact ledger entries the paper quotes
-  const wExp = pfx => WEXP.entries.find(e => e.runId.startsWith(pfx));
-  const q4 = wExp('f24dd768'); // int4: 2000-pair holdout quality, LTT calibration, OOD, embedding table
-  const r4 = wExp('0e7e832e'); // int4: clean-runtime re-score on the verification box (200 pairs)
-  const q8 = wExp('eb1f9f09'); // int8 reference: 2000-pair holdout quality
-  const r8 = wExp('132d758f'); // int8 reference: clean-runtime re-score (200 pairs)
-  const wbase = WBASE.entries.find(e => e.sources?.synthetic?.baselines?.model2vec_static_threshold?.status === 'ran');
-  const estat = wbase.estate, SB = wbase.sources.synthetic;
-  const w4v4 = WANAL.runs.find(r => r.ticket === 'W4-v4');
+  const bw = w => WEXP5.entries.find(e => e.bitWidth === w);
+  const e2 = bw(2), e3 = bw(3), e4 = bw(4), e8 = bw(8);
+  const g1 = WGATE.gate1WithinCoverage, g2 = WGATE.gate2HeldoutShape;
+  const hb = WGATE.hardBuckets, g6 = WGATE.gate6NonKnowledge, ppt = WGATE.perPairType;
+  const bm = WBC.baselines.bm25, pc = WBC.baselines.pooledCosine;
+  const d3 = WDIAG.gate3, d4 = WDIAG.gate4, ts = d3.twoSidedRule;
+  const w5 = WTRAIN5.entries.find(e => e.ticket === 'W5-v5');
+  const ca = WAUD.entries.find(e => e.runId.startsWith('424eb1c0'));
   const h2 = WH2.entries[0];
-  const ca = WAUD.entries[0];
-  const th = WSLICE.theme;
-  const NOTE_W4V4 = readFileSync(new URL('docs/research-notes/2026-11-28-w4-v4-corpus-reaudit-and-launch.md', ROOT), 'utf8');
-  const NOTE_W5 = readFileSync(new URL('docs/research-notes/2026-11-28-w5-quantized-export-results.md', ROOT), 'utf8');
+  const c05 = e4.conformal.find(c => c.alpha === 0.05), c10 = e4.conformal.find(c => c.alpha === 0.1);
+  const t60 = d3.thresholdReaching60PctCoverage, maxcov = d3.maxCoverageAtFmrLe05OnFullEval;
+  const pptScore = (k, pos) => pos ? ppt[k].meanScorePositive : ppt[k].meanScoreNegative;
+  const pptOv = (k, pos) => pos ? ppt[k].lexicalOverlap.positiveMean : ppt[k].lexicalOverlap.negativeMean;
+  const pptN = k => ppt[k].linkHead.pairs;
+  const NOTE_E2E = readFileSync(new URL('docs/research-notes/2026-11-29-w5-v5-end-to-end-handoff.md', ROOT), 'utf8');
+  const NOTE_STAGE = readFileSync(new URL('docs/research-notes/2026-11-29-w5-v5-stage-close.md', ROOT), 'utf8');
+  const ER = ['regional-logistics', 'hospital-network', 'municipal-office'].flatMap(p => [1, 2].map(n => j(`weft-private-unit-erasure-${p}-${n}-receipt.json`)));
+  const ovByProfile = p => j(`weft-paraphrase-strata-v5-${p}/receipt.json`).lexicalOverlap.positivesSourceToParaphrase;
+  const pooledOv = ['regional-logistics', 'hospital-network', 'municipal-office', 'university-campus'].map(ovByProfile).reduce((a, b) => a + b, 0) / 4;
+  const answerEverything = f4(2 * d3.evalPositiveRate / (1 + d3.evalPositiveRate));
 
-  // tab:artifacts: every cell traces to the W5 export ledger; the manifest pins the same bytes/sha
-  ok('w5:int4.bytes', `$${comma(q4.artifact.bytes)}$`, W);
-  ok('w5:int8.bytes', `$${comma(q8.artifact.bytes)}$`, W);
-  ok('w5:int4.holdoutF1', `Holdout F1 & $${f4(q4.quality.f1)}$ & $${f4(q8.quality.f1)}$`, W);
-  ok('w5:int4.prec', `Precision & $${f4(q4.quality.precision)}$ & $${f4(q8.quality.precision)}$`, W);
-  ok('w5:int4.recall', `Recall & $${f4(q4.quality.recall)}$ & $${f4(q8.quality.recall)}$`, W);
-  ok('w5:int4.runtimeF1', `Runtime F1 & $${f4(r4.quality.f1)}$ & $${f4(r8.quality.f1)}$`, W);
-  ok('w5:int4.ms', `ms per pair & $${f1(r4.latency.pairScoringMsPerPair)}$ & $${f1(r8.latency.pairScoringMsPerPair)}$`, W);
-  ok('w5:int4.sha', `\\texttt{${q4.artifact.sha256.slice(0, 8)}}`, W);
-  ok('w5:int8.sha', `\\texttt{${q8.artifact.sha256.slice(0, 8)}}`, W);
+  // corpus + training run (abstract + sec:specialist)
+  ok('w5:corpus.train', `($${comma(WMERGE.counts.train)}$ train, $${comma(WMERGE.counts.eval)}$ eval, and $${comma(WMERGE.counts.heldout)}$ held-out pairs`, W);
+  ok('w5:corpus.ledger', `$${comma(WMERGE.counts.train)}$ train, $${comma(WMERGE.counts.eval)}$ eval, and $${comma(WMERGE.counts.heldout)}$ held-out pairs across twelve pair types, $${w5.training.epochsRun}$ epochs at seed $${w5.seeds.evaluation}$ on two Tesla T4 GPUs`, W);
   checks++;
-  const manA4 = WMAN.artifacts.find(a => a.id === 'weft-int4'), manA8 = WMAN.artifacts.find(a => a.id === 'weft-int8-reference');
-  if (manA4.bytes !== q4.artifact.bytes || manA8.bytes !== q8.artifact.bytes
-    || manA4.sha256 !== q4.artifact.sha256 || manA8.sha256 !== q8.artifact.sha256) {
+  if (WMERGE.counts.train !== w5.trainingData.pairCount || WMERGE.counts.eval !== WGATE.counts.eval || WMERGE.counts.heldout !== WGATE.counts.heldout || e4.quality.pairCount !== WGATE.counts.eval) {
+    fails++; console.error('FAIL [w5:corpus.ledger] merge receipt, training ledger, and gate receipt disagree on the corpus counts');
+  }
+  checks++;
+  if (Object.keys(WMERGE.byPairType).length !== 12) { fails++; console.error('FAIL [w5:corpus.types] merge receipt no longer carries twelve pair types'); }
+  checks++;
+  if (w5.environment.gpuCount !== 2 || !w5.environment.gpuNames.every(n => n === 'Tesla T4')) { fails++; console.error('FAIL [w5:train.gpu] the W5-v5 run is not the disclosed 2x Tesla T4 run'); }
+  ok('w5:train.fp32sha', `sha-256 \\texttt{${WMAN5.model.fp32Source.sha256.slice(0, 8)}$\\ldots$})`, W);
+  ok('w5:eval.pairs', `the $${comma(WGATE.counts.eval)}$-pair eval`, W);
+
+  // shipped artifacts (abstract + sec:specialist + tab:artifacts)
+  ok('w5:int4.bytes', `($${comma(e4.artifact.bytes)}$\\,B)`, W);
+  ok('w5:int8.bytes', `($${comma(e8.artifact.bytes)}$\\,B)`, W);
+  ok('w5:artifacts.rows', `Bytes & $${comma(e4.artifact.bytes)}$ & $${comma(e8.artifact.bytes)}$`, W);
+  ok('w5:int4.f1', `Eval F1 & $${f4(e4.quality.f1)}$ & $${f4(e8.quality.f1)}$`, W);
+  ok('w5:int4.prec', `Precision & $${f4(e4.quality.precision)}$ & $${f4(e8.quality.precision)}$`, W);
+  ok('w5:int4.recall', `Recall & $${f4(e4.quality.recall)}$ & $${f4(e8.quality.recall)}$`, W);
+  ok('w5:int4.ms', `ms per pair & $${f2(e4.latency.pairScoringMsPerPair)}$ & $${f2(e8.latency.pairScoringMsPerPair)}$`, W);
+  ok('w5:int4.sha', `sha-256 prefix & \\texttt{${e4.artifact.sha256.slice(0, 8)}} & \\texttt{${e8.artifact.sha256.slice(0, 8)}}`, W);
+  checks++;
+  const manA4 = WMAN5.artifacts.find(a => a.id === 'weft-int4-v5'), manA8 = WMAN5.artifacts.find(a => a.id === 'weft-int8-reference-v5');
+  if (manA4.bytes !== e4.artifact.bytes || manA8.bytes !== e8.artifact.bytes
+    || manA4.sha256 !== e4.artifact.sha256 || manA8.sha256 !== e8.artifact.sha256) {
     fails++; console.error('FAIL [w5:manifest.artifact] release manifest artifact pins diverge from the export ledger');
   }
-  ok('w5:emb.rows', `$${comma(q4.embedding.rows)}$ rows`, W);
   checks++;
-  if (r8.quality.pairCount !== 200 || r4.quality.pairCount !== 200) {
-    fails++; console.error('FAIL [w5:runtime.pairCount] clean-runtime rows are not the disclosed 200-pair sample');
+  const gs = WMAN5.gateReceipt.summary;
+  if (Number(f4(g1.f1)) !== gs.gate1WithinCoverage.f1 || Number(f4(g2.f1)) !== gs.gate2HeldoutShape.f1
+    || gs.gate5Bm25Saturation.strataHead !== Number(f4(hb['strata-paraphrase'].linkHead.f1))) {
+    fails++; console.error('FAIL [w5:manifest.gates] release manifest gate summary diverges from the gate receipt');
   }
 
-  // abstract + tab:artifacts runtime disclosure: ms/pair travels with the measurement box
+  // in-file embedding table + OOD bank + bit-width ladder (sec:specialist)
+  ok('w5:emb.rows', `($${comma(e4.embedding.rows)}$ rows)`, W);
+  ok('w5:ood.inline', `($k{=}${e4.ood.k}$, $${comma(e4.ood.bankBytes)}$\\,B)`, W);
+  ok('w5:ladder.23', `probes read $${f4(e2.quality.f1)}$ and $${f4(e3.quality.f1)}$`, W);
   checks++;
-  if (r4.latency.platform !== r8.latency.platform || !r4.latency.platform.includes('Windows')) {
-    fails++; console.error('FAIL [w5:runtime.platform] runtime rows no longer carry the shared verification box');
+  if (!e4.artifact.withinCap || e4.artifact.sizeCapBytes !== 31457280) { fails++; console.error('FAIL [w5:int4.cap] the int4 artifact no longer sits under the disclosed 30 MB cap'); }
+  ok('w5:int4.eval', `$${f4(e4.quality.f1)}$ on the full eval`, W);
+  ok('w5:qat', `(${e4.qat.epochs} epochs of head retraining at head learning rate $${f3(e4.qat.headLr)}$, seed $${e4.seeds.fakeQuant}$)`, W);
+  ok('w5:emb.iso', `measured in isolation on a $${e4.embedding.pairCount}$-pair sample (F1 $${f4(e4.embedding.beforeF1)}$ before and after, delta $${f4(e4.embedding.deltaF1)}$)`, W);
+  ok('w5:int8.vs', `($${f4(e8.quality.f1)}$ against $${f4(e4.quality.f1)}$)`, W);
+  ok('w5:int4.latency', `($${f2(e4.latency.pairScoringMsPerPair)}$ against $${f2(e8.latency.pairScoringMsPerPair)}$\\,ms per pair)`, W);
+  ok('w5:int4.cost', `the 4-bit cost ($${f4(e8.quality.f1 - e4.quality.f1)}$ F1)`, W);
+
+  // the five acceptance gates (tab:gates)
+  ok('w5:gate1', `$${f4(g1.f1)}$ at threshold $${f4(g1.threshold)}$ ($${comma(g1.pairs)}$ within-coverage eval pairs, $${g1.positives}$ positives; precision $${f4(g1.precision)}$, recall $${f4(g1.recall)}$)`, W);
+  ok('w5:gate2', `$${f4(g2.f1)}$ on $${comma(g2.pairs)}$ pairs ($${g2.positives}$ positives; precision $${f4(g2.precision)}$, recall $${f4(g2.recall)}$)`, W);
+  ok('w5:gate3.row', `answers $${f3(c05.coverage)}$ of the test half at $\\alpha=0.05$ ($${f3(c10.coverage)}$ at $\\alpha=0.10$), precision among accepted $${f3(1 - c05.falseMergeRate)}$ ($${f3(1 - c10.falseMergeRate)}$)`, W);
+  ok('w5:gate3.ceiling', `(threshold $${f1(t60.threshold)}$, false-merge rate $${f2(t60.falseMergeRate)}$)`, W);
+  ok('w5:gate4', `strata bucket: link head $${f4(hb['strata-paraphrase'].linkHead.f1)}$ vs BM25 $${f4(hb['strata-paraphrase'].bm25.f1)}$; compliance bucket: link head $${f4(hb['compliance-control'].linkHead.f1)}$ vs BM25 $${f4(hb['compliance-control'].bm25.f1)}$`, W);
+  ok('w5:gate5', `false-link rate $${f1(g6['non-knowledge-negative'].falseLinkRateAtGate1Threshold)}$ at the gate-1 threshold on both chatter classes (mean score $${f3(g6['non-knowledge-negative'].meanScoreNegative)}$ on non-knowledge, $${f3(g6['non-knowledge-vs-knowledge-negative'].meanScoreNegative)}$ on non-knowledge-versus-knowledge)`, W);
+  checks++;
+  for (const k of ['non-knowledge-negative', 'non-knowledge-vs-knowledge-negative']) {
+    if (g6[k].falseLinkRateAtGate1Threshold !== 0) { fails++; console.error(`FAIL [w5:gate6.${k}] false-link rate is not zero`); }
   }
 
-  // Learn-Then-Test certificate (abstract + sec:calibration)
-  const c05 = q4.conformal.find(c => c.alpha === 0.05), c10 = q4.conformal.find(c => c.alpha === 0.1);
-  ok('w5:ltt.threshold', `threshold of $${f4(c05.threshold)}$`, W);
-  ok('w5:ltt.coverage', P(f1(100 * c05.coverage)), W);
+  // the baseline comparison (intro + sec:benchmark + tab:comparison)
+  ok('w5:intro.baselines', `BM25's best swept F1 over the full eval is $${f4(bm.eval.overall.f1)}$, barely above the $${answerEverything}$ an answer-everything scorer earns`, W);
+  ok('w5:intro.cos', `pooled cosine over the same encoder's representation reaches $${f4(pc.eval.overall.f1)}$`, W);
+  ok('w5:intro.reads', `The instrument reads $${f4(g1.f1)}$ within coverage against a $0.90$ bar and $${f4(g2.f1)}$ on the held-out unseen profile`, W);
+  ok('w5:bm25.eval', `BM25's best swept F1 is $${f4(bm.eval.overall.f1)}$`, W);
+  ok('w5:bm25.threshold', `($${f4(bm.eval.overall.threshold)}$)`, W);
+  ok('w5:bm25.accept', `accepting $${P(f0(100 * bm.eval.overall.recall))}$ of the positives at precision $${f4(bm.eval.overall.precision)}$ against the $${f4(d3.evalPositiveRate)}$ base rate`, W);
+  ok('w5:answer.everything', `$${answerEverything}$ an answer-everything scorer earns`, W);
+  ok('w5:cos.eval', `Pooled cosine reaches $${f4(pc.eval.overall.f1)}$ at threshold $${f4(pc.eval.overall.threshold)}$`, W);
+  ok('w5:heldout.order', `$${f4(bm.heldout.overall.f1)}$ and $${f4(pc.heldout.overall.f1)}$ against $${f4(g2.f1)}$`, W);
+  ok('w5:cmp.bm25', `BM25 (lexical) & $${f4(bm.eval.overall.f1)}$ & $${f4(bm.heldout.overall.f1)}$ & $${f4(bm.eval.strataParaphrase.f1)}$ & $${f4(bm.eval.complianceControl.f1)}$`, W);
+  ok('w5:cmp.cos', `Pooled cosine & $${f4(pc.eval.overall.f1)}$ & $${f4(pc.heldout.overall.f1)}$ & $${f4(pc.eval.strataParaphrase.f1)}$ & $${f4(pc.eval.complianceControl.f1)}$`, W);
+  ok('w5:cmp.weft', `Weft link head & $${f4(e4.quality.f1)}$ & $${f4(g2.f1)}$ & $${f4(hb['strata-paraphrase'].linkHead.f1)}$ & $${f4(hb['compliance-control'].linkHead.f1)}$`, W);
+  ok('w5:strata.overlap', `positives share $${f3(pptOv('source-disjoint-same-theme-positive', true))}$ mean lexical overlap on the eval pairs while near-topic negatives deliberately share $${f3(pptOv('source-disjoint-near-topic-negative', false))}$`, W);
+  ok('w5:strata.overlap.abstract', `with positives sharing $${f3(pptOv('source-disjoint-same-theme-positive', true))}$ mean lexical overlap while same-theme near-topic negatives deliberately share $${f3(pptOv('source-disjoint-near-topic-negative', false))}$`, W);
+  ok('w5:buckets.collapse', `both read $${f4(bm.eval.strataParaphrase.f1)}$ on the strata bucket and $${f4(bm.eval.complianceControl.f1)}$ on the compliance control`, W);
   checks++;
-  if (c05.threshold !== c10.threshold) { fails++; console.error('FAIL [w5:ltt.sameThreshold] the two alphas no longer stop at the same threshold'); }
-  // test-half point estimate: the ledger falseMergeRate decomposes into merges/answered pairs
-  const answered = Math.round(c05.coverage * q4.quality.pairCount / 2);
-  checks++;
-  if (answered !== 161) { fails++; console.error(`FAIL [w5:ltt.answered] derived test-half answered count ${answered} is not 161`); }
-  const merges = Math.round(c05.falseMergeRate * answered);
-  ok('w5:ltt.testHalf', `$${merges}$ false merges in $${f0(answered)}$ answered pairs ($${f4(c05.falseMergeRate)}$)`, W);
-
-  // OOD tripwire (abstract + sec:calibration)
-  ok('w5:ood.k', `$k{=}${q4.ood.k}$`, W);
-  ok('w5:ood.bankBytes', `$${comma(q4.ood.bankBytes)}$\\,B`, W);
-  ok('w5:ood.pass', `$${f2(q4.ood.evalPassRate)}$ of the eval`, W);
-  ok('w5:ood.flag', `flags $${String(q4.ood.oodFlagRate).slice(0, 6)}$ of documents`, W);
-
-  // estate + ruled gate (abstract + sec:benchmark), baselines entry with the model2vec arm on record
-  ok('w5:estate.core', `$${f0(SB.documents)}$ documents, $${f0(estat.themes)}$ themes, $${f0(estat.departments)}$ departments, $${f0(estat.modalities)}$ modalities`, W);
-  ok('w5:estate.pairs', `$${comma(SB.pairs)}$ pairs in total`, W);
-  ok('w5:estate.seed', String(estat.seed), W);
-  ok('w5:estate.sha', `\\texttt{${estat.estateSha256.slice(0, 8)}$\\ldots$${estat.estateSha256.slice(-5)}}`, W);
-  checks++;
-  if (!estat.noise.includes('~35%')) { fails++; console.error(`FAIL [w5:estate.noise] ledger noise note changed: ${estat.noise}`); }
-  ok('w5:estate.noise', 'roughly $35\\%$ of documents', W);
-  const idF1 = k => SB.baselines[k].buckets.identity_disjoint.f1;
-  ok('w5:gate.model2vec', `$${f4(idF1('model2vec_static_threshold'))}$`, W); // 0.9973 size-matched static baseline
-  ok('w5:gate.minilm', `$${f4(idF1('minilm_l6_cosine'))}$`, W); // 0.9968
-  ok('w5:gate.bertopic', `$${f1(idF1('bertopic_style'))}$`, W); // 1.0
-  ok('w5:gate.judge', `the local LLM judge $${f1(idF1('local_llm_judge'))}$`, W); // 0.6
-  ok('w5:gate.linkHead', `$${f4(w4v4.fixtureGate.linkHead.maxF1)}$ on this bucket`, W); // 0.3617
-  ok('w5:gate.pooled', `$${f4(w4v4.fixtureGate.pooledCosine.maxF1)}$ against $${f4(idF1('model2vec_static_threshold'))}$`, W); // 0.9989 vs 0.9973
-  checks++;
-  for (const [k, v] of Object.entries(WMAN.benchmarkPointer.identityDisjointBucketF1)) {
-    if (Number(f4(idF1(k))) !== v) { fails++; console.error(`FAIL [w5:manifest.gate.${k}] manifest gate value ${v} != ledger ${f4(idF1(k))}`); }
+  if (pc.eval.strataParaphrase.f1 !== bm.eval.strataParaphrase.f1 || pc.eval.complianceControl.f1 !== bm.eval.complianceControl.f1) {
+    fails++; console.error('FAIL [w5:buckets.equal] pooled cosine no longer reads the strata and compliance cells BM25 reads');
   }
+  ok('w5:specialist.buckets', `The specialist reads $${f4(hb['strata-paraphrase'].linkHead.f1)}$ and $${f4(hb['compliance-control'].linkHead.f1)}$ on the same buckets`, W);
+
+  // per-type view (sec:benchmark + tab:pertype)
+  const ptRow = (k, label, pos) => `${label} & $${comma(pptN(k))}$ & $${f4(pptScore(k, pos))}$ & $${f3(pptOv(k, pos))}$`;
+  ok('w5:pt.idpos', ptRow('identity-disjoint-same-theme-positive', 'identity-disjoint-same-theme', true), W);
+  ok('w5:pt.masked', ptRow('identity-masked-positive', 'identity-masked', true), W);
+  ok('w5:pt.srcpos', ptRow('source-disjoint-same-theme-positive', 'source-disjoint-same-theme', true), W);
+  ok('w5:pt.comppos', ptRow('source-disjoint-compliance-positive', 'source-disjoint-compliance', true), W);
+  ok('w5:pt.pupos', ptRow('private-unit-positive', 'private-unit', true), W);
+  ok('w5:pt.idneg', ptRow('identity-matched-theme-different-negative', 'identity-matched-theme-different', false), W);
+  ok('w5:pt.idneg2', ptRow('identity-disjoint-theme-different-negative', 'identity-disjoint-theme-different', false), W);
+  ok('w5:pt.srcneg', ptRow('source-disjoint-near-topic-negative', 'source-disjoint-near-topic', false), W);
+  ok('w5:pt.puneg', ptRow('private-unit-cross-negative', 'private-unit-cross', false), W);
+  ok('w5:pt.compneg', ptRow('compliance-near-requirement-negative', 'compliance-near-requirement', false), W);
+  ok('w5:pt.nonk', ptRow('non-knowledge-negative', 'non-knowledge', false), W);
+  ok('w5:pt.nonkvk', ptRow('non-knowledge-vs-knowledge-negative', 'non-knowledge-vs-knowledge', false), W);
+  ok('w5:pt.separation', `($${f4(pptScore('identity-matched-theme-different-negative', false))}$ matched, $${f4(pptScore('identity-disjoint-theme-different-negative', false))}$ disjoint)`, W);
+  ok('w5:pt.positives', `(identity-disjoint $${f4(pptScore('identity-disjoint-same-theme-positive', true))}$, identity-masked $${f4(pptScore('identity-masked-positive', true))}$ on $${pptN('identity-masked-positive')}$ pairs, source-disjoint $${f4(pptScore('source-disjoint-same-theme-positive', true))}$)`, W);
+  ok('w5:pt.private', `($${f4(pptScore('private-unit-positive', true))}$ within-unit positives against $${f4(pptScore('private-unit-cross-negative', false))}$ cross-unit negatives)`, W);
+
+  // paraphrase-hard stratum construction (sec:benchmark)
+  ok('w5:strata.pooled', `lexical overlap $${f3(pooledOv)}$ pooled across the four profile receipts`, W);
+  ok('w5:strata.profiles', `($${f4(ovByProfile('hospital-network'))}$, $${f4(ovByProfile('municipal-office'))}$, $${f4(ovByProfile('regional-logistics'))}$, $${f4(ovByProfile('university-campus'))}$ per profile`, W);
+
+  // estates + knowledge-density rule (sec:benchmark), traced through the committed notes
   checks++;
-  if (WMAN.releaseGate.status !== 'ruled-passed'
-    || WMAN.releaseGate.measured.specialistPooledCosineF1 !== w4v4.fixtureGate.pooledCosine.maxF1
-    || w4v4.fixtureGate.pooledCosine.maxF1 <= idF1('model2vec_static_threshold')) {
-    fails++; console.error('FAIL [w5:gate.ruled] the ruled-passed gate no longer matches its committed measured block');
+  const NOTE_ESTATE = readFileSync(new URL('docs/research-notes/2026-11-29-w5-v5-estate-extension-design.md', ROOT), 'utf8');
+  for (const [note, s] of [[NOTE_E2E, '6,250'], [NOTE_E2E, '18,750'], [NOTE_E2E, '11,656'], [NOTE_ESTATE, '1,200'], [NOTE_E2E, '527'], [NOTE_E2E, '378']]) {
+    if (!note.includes(s)) { fails++; console.error(`FAIL [w5:estate.note] the committed estate notes no longer carry ${s}`); }
+  }
+  ok('w5:estate.docs', `$6{,}250$ documents each, $18{,}750$ documents and $11{,}656$ links in total`, W);
+  ok('w5:estate.heldout', `($1{,}200$ documents`, W);
+  ok('w5:estate.max', `measured maximum of $527$ (per-profile maxima $418$, $398$, $527$; held-out maximum $378$)`, W);
+  checks++;
+  for (const s of ['94.08', '91.08', '91.36', '244']) {
+    if (!NOTE_STAGE.includes(s)) { fails++; console.error(`FAIL [w5:kd.note] the stage-close note no longer carries ${s}`); }
+  }
+  ok('w5:kd.rule', `It passes $94.08\\%$, $91.08\\%$, and $91.36\\%$`, W);
+  ok('w5:kd.dropped', `it dropped $244$ teacher outputs`, W);
+
+  // erasure receipts (sec:benchmark)
+  ok('w5:erasure.count', `Six company-private knowledge units (two per coverage profile)`, W);
+  ok('w5:erasure.removed', `$5$ documents and $5$ to $7$ links removed per unit`, W);
+  checks++;
+  if (ER.length !== 6 || !ER.every(e => e.removed.docCount === 5 && e.removed.linkCount >= 5 && e.removed.linkCount <= 7 && e.sha256.before !== e.sha256.after && e.unchangedBytesAssertion.verified)) {
+    fails++; console.error('FAIL [w5:erasure.receipts] the six erasure receipts no longer carry 5 docs, 5 to 7 links, distinct sha-256, and verified unchanged-bytes');
   }
 
-  // judge reference paragraph (sec:specialist): sampled, in-sample disclosure
-  const judgeRuns = WBASE.entries.map(e => e.sources?.synthetic?.baselines?.local_llm_judge).filter(b => b?.status === 'ran');
-  const lat = judgeRuns.map(b => b.latencyMsPerPair);
-  ok('w5:judge.f1', `$${f4(judgeRuns[0].pairwise.f1)}$ at $${f1(Math.min(...lat))}$ to $${f1(Math.max(...lat))}$\\,ms per pair`, W);
-  ok('w5:judge.pairs', `$${judgeRuns[0].evaluatedPairs}$ evaluated pairs`, W);
+  // calibration + abstention (abstract + sec:calibration)
+  ok('w5:ltt.cert', `certifies a threshold of $${f4(c05.threshold)}$ at both $\\alpha=0.05$ and $\\alpha=0.10$`, W);
+  ok('w5:ltt.answer', `answers $${P(f1(100 * c05.coverage))}$ of the test half at $\\alpha=0.05$ and $${P(f1(100 * c10.coverage))}$ at $\\alpha=0.10$`, W);
+  ok('w5:abs.ltt', `certifies a threshold of $${f4(c05.threshold)}$ at $\\alpha=0.05$ and $\\alpha=0.10$, fails closed, and answers $${P(f1(100 * c05.coverage))}$ and $${P(f1(100 * c10.coverage))}$ of the test half`, W);
+  ok('w5:ltt.fmr', `point estimates among answered pairs, $${f3(c05.falseMergeRate)}$ and $${f3(c10.falseMergeRate)}$, correspond to $${f3(c05.falseMergeRate * c05.coverage)}$ and $${f3(c10.falseMergeRate * c10.coverage)}$ of the full test half`, W);
+  ok('w5:diag.baserate', `the eval's positive rate is $${f4(d3.evalPositiveRate)}$`, W);
+  ok('w5:diag.maxcov', `at or under $0.05$ is $${P(f2(100 * maxcov.coverage))}$ at threshold $${f4(maxcov.threshold)}$`, W);
+  const stranded = d3.massIn045to05.positives + d3.scoreHistogram.positives.slice(0, 9).reduce((a, b) => a + b, 0);
   checks++;
-  if (!judgeRuns.every(b => b.evaluatedPairs === 8 && b.pairwise.f1 === judgeRuns[0].pairwise.f1)) {
-    fails++; console.error('FAIL [w5:judge.sample] judge arms no longer agree on the 8-pair sampled disclosure');
-  }
-
-  // training corpus (sec:specialist architecture paragraph)
-  ok('w5:corpus.sizes', `$${comma(WREC4.trainCount)}$ train and $${comma(WREC4.evalCount)}$ eval pairs`, W);
+  if (stranded !== 44) { fails++; console.error(`FAIL [w5:diag.stranded] derived stranded positives ${stranded} is not 44`); }
+  ok('w5:diag.clusters', `($${comma(d3.scoreHistogram.negatives[0])}$ negatives under $0.05$, $${comma(d3.scoreHistogram.positives[19])}$ positives over $0.95$, and a dense mid-band piled on the $0.5$ boundary: $${comma(d3.scoreHistogram.negatives[9])}$ negatives in $[0.45,0.5)$, $${comma(d3.scoreHistogram.negatives[10])}$ in $[0.5,0.55)$, and $${stranded}$ positives stranded under $0.5$)`, W);
+  ok('w5:diag.twosided', `answer $${f3(ts.answered)}$ of the $${comma(d3.evalPairs)}$ pairs and leave $${comma(ts.abstained)}$ for review, with $${ts.falseMerges}$ of the $${comma(d3.evalPairs - d3.evalPositives)}$ negatives falsely merged and $${ts.falseRejects}$ of the $${comma(d3.evalPositives)}$ positives falsely rejected`, W);
   checks++;
-  if (!NOTE_W4V4.includes('6 voices')) { fails++; console.error('FAIL [w5:corpus.voices] the W4-v4 corpus record no longer states the voice count'); }
-  ok('w5:corpus.voices', `$6$ voices`, W);
+  if (ts.autoMergeThreshold !== maxcov.threshold) { fails++; console.error('FAIL [w5:diag.twosided.threshold] the two-sided rule no longer merges at the measured false-merge-0.05 threshold'); }
 
-  // masked eval (sec:identity): the 40 positive count is recomputed from the committed eval rows
-  const maskRows = readFileSync(new URL('results/weft-masked-eval-v4/eval.jsonl', ROOT), 'utf8').trim().split('\n').map(JSON.parse);
-  const maskPos = maskRows.filter(p => (p.pairType || p.type) === 'identity-masked-positive').length;
+  // OOD tripwire (sec:calibration)
+  ok('w5:ood.inline2', `($k{=}${e4.ood.k}$, int8 centroids plus scales, $${comma(e4.ood.bankBytes)}$\\,B)`, W);
+  ok('w5:ood.pass', `it passes $${P(f0(100 * e4.ood.evalPassRate))}$ of the coverage eval by construction`, W);
+  ok('w5:ood.threshold', `the shipped threshold, $${f4(e4.ood.threshold)}$, is the entry-level $5$th percentile of $${(d4.semantics.evalEntries.count / 1e6).toFixed(2)}$ million document-centroid similarity entries`, W);
+  ok('w5:ood.flag', `the entry-level flag statistic is $${f3(e4.ood.oodFlagRate)}$`, W);
+  ok('w5:ood.mindoc', `the minimum per-document max similarity is $${f3(d4.heldoutTripwire.min)}$`, W);
+  ok('w5:ood.base1nn', `at $${f4(d4.oneNNToCoverageDocs.heldoutMean)}$ mean cosine to their nearest coverage document against $${f4(d4.oneNNToCoverageDocs.coverageMean)}$ within coverage`, W);
+  ok('w5:ood.defect', `sees $${P(f1(100 * (1 - d4.semantics.evalEntries.flagRateAtShipped)))}$ of coverage-eval entries pass`, W);
   checks++;
-  if (maskPos !== 40 || WMASKREC.evalCount !== 2000 || maskRows.length !== 2000) {
-    fails++; console.error(`FAIL [w5:masked.count] expected 40 identity-masked positives in the 2,000-row masked eval, got ${maskPos}/${maskRows.length}`);
-  }
-  ok('w5:masked.count', `$${maskPos}$ identity-masked positives of $${comma(WMASKREC.evalCount)}$`, W);
-  ok('w5:masked.f1', `masked F1 $${f4(q4.quality.masked.f1)}$ against $${f4(q4.quality.f1)}$ unmasked`, W);
+  if (e4.ood.threshold !== d4.bank.threshold) { fails++; console.error('FAIL [w5:ood.threshold.match] the shipped OOD threshold diverges from the diagnosis bank threshold'); }
 
-  // H2 probe table + corpus statement (sec:identity)
-  const h2c = h2.conditions;
-  ok('w5:h2.row.control', `$${f4(h2c['control-frozen-base'].probes['mlp-relu-1x64'].top1Accuracy)}$ & $${f4(h2c['control-frozen-base'].probes['rbf-svm-c10-scale'].top1Accuracy)}$`, W);
-  ok('w5:h2.row.int4', `$${f4(h2c['artifact-int4-matmulnbits'].probes['mlp-relu-1x64'].top1Accuracy)}$ & $${f4(h2c['artifact-int4-matmulnbits'].probes['rbf-svm-c10-scale'].top1Accuracy)}$`, W);
-  ok('w5:h2.row.int8', `$${f4(h2c['artifact-int8-dynamic'].probes['mlp-relu-1x64'].top1Accuracy)}$ & $${f4(h2c['artifact-int8-dynamic'].probes['rbf-svm-c10-scale'].top1Accuracy)}$`, W);
-  ok('w5:h2.chance', `chance baseline of $${h2.chance.evalFrequency.toFixed(3)}$`, W);
-  ok('w5:h2.corpus', `$${f0(h2.corpus.rows)}$ estate documents, $${f0(h2.split.identityKeys)}$ identity keys, a stratified $${f0(h2.split.train)}$/$${f0(h2.split.eval)}$ split`, W);
+  // identity probe scope (sec:identity)
   ok('w5:h2.runId', `runId \\texttt{${h2.runId.slice(0, 8)}$\\ldots$${h2.runId.slice(-4)}}`, W);
-  checks++;
-  if (!Object.values(h2c).every(c => c.probes['mlp-relu-1x64'].top1Accuracy > h2.chance.evalFrequency)) {
-    fails++; console.error('FAIL [w5:h2.aboveChance] the reported every-condition above-chance MLP reading no longer holds');
-  }
-
-  // transfer + style collapse + the unseen-voice tripwire reading (sec:limits)
-  const tr = w4v4.styleRobustness.cells;
-  ok('w5:transfer.f1', `transfers to the unseen voice at F1 $${f4(tr.w4v4_on_v2eval.maxF1)}$ (precision $${f4(tr.w4v4_on_v2eval.precision)}$)`, W);
-  ok('w5:transfer.collapse', `collapses to F1 $${f4(tr.w4frz_on_v4eval.maxF1)}$ under style variance`, W);
-  checks++;
-  if (!NOTE_W5.includes('6.7 percent of documents')) { fails++; console.error('FAIL [w5:tripwire.note] the W5 record no longer states the unseen-voice tripwire rate'); }
-  ok('w5:tripwire.unseen', `flags only $${P(f1(6.7))}$ of documents`, W); // shortcut: no results JSON carries this yet, traced via NOTE_W5
-
-  // theme agglomeration on the homogeneous estate (sec:limits)
-  ok('w5:theme', `emits $${f0(th.themeNodeCount)}$ theme node ($${f0(th.themeNodes[0].members.length)}$ members) from $${comma(th.themeLinkCount)}$ scored pairs ($${f0(th.joinCount)}$ joins, $${f0(th.abstainCount)}$ abstains, $${f0(th.identityDisjointJoinCount)}$ identity-disjoint joins, $${f0(th.disagreementCount)}$ disagreements`, W);
-  checks++;
-  if (th.joinCount + th.abstainCount !== th.themeLinkCount) { fails++; console.error('FAIL [w5:theme.accounting] joins + abstains no longer account for the scored pairs'); }
+  ok('w5:h2.corpus', `one corpus of $${f0(h2.corpus.rows)}$ documents, a $${f0(h2.split.eval)}$-document eval set`, W);
 
   // claim audit (abstract + sec:audit)
-  ok('w5:audit.claims', `$${ca.claims.length}$ traced claims`, W);
-  ok('w5:audit.sweep', `$${f0(ca.sweep.filesScanned)}$ files swept for banned wording with zero hits`, W);
+  ok('w5:audit.runId', `runId \\texttt{${ca.runId.slice(0, 8)}$\\ldots$}, 2026-11-29)`, W);
+  ok('w5:audit.claims', `traces $${ca.claims.length}$ claims`, W);
+  ok('w5:audit.passes', `records $${ca.verdicts.length}$ passes`, W);
+  ok('w5:abs.claims', `over $${ca.claims.length}$ traced claims`, W);
   checks++;
-  if (ca.claims.length !== 40 || ca.sweep.bannedHits.length !== 0) { fails++; console.error(`FAIL [w5:audit.count] expected 40 claims and 0 banned hits, got ${ca.claims.length}/${ca.sweep.bannedHits.length}`); }
-  // 240-word envelope traces through the audit's own claim statement
-  checks++;
-  if (!ca.claims.some(c => c.statement.includes('tops out at 240 words'))) { fails++; console.error('FAIL [w5:envelope.claim] the claim audit no longer carries the 240-word envelope statement'); }
-  ok('w5:envelope', `tops out at $240$ words per document`, W);
+  if (ca.claims.length !== 23 || ca.verdicts.length !== 23 || !ca.verdicts.every(v => v.verdict === 'pass') || !ca.createdAt.startsWith('2026-11-29')) {
+    fails++; console.error('FAIL [w5:audit.count] the claim-audit entry no longer carries 23 claims, all pass, dated 2026-11-29');
+  }
+
+  // conclusion restates the measured answer
+  ok('w5:concl.gates', `($${f4(g1.f1)}$ within coverage, $${f4(g2.f1)}$ on an unseen organization profile)`, W);
+  ok('w5:concl.strata', `($${f4(hb['strata-paraphrase'].linkHead.f1)}$ on the bucket built to prove it`, W);
+  ok('w5:concl.chatter', `chatter never links ($${f1(g6['non-knowledge-negative'].falseLinkRateAtGate1Threshold)}$ false links)`, W);
+  ok('w5:concl.answered', `($${P(f1(100 * c05.coverage))}$ answered at $\\alpha=0.05$`, W);
+  ok('w5:concl.baselines', `BM25 $${f4(bm.eval.overall.f1)}$ and pooled cosine $${f4(pc.eval.overall.f1)}$ against the specialist's $${f4(e4.quality.f1)}$ on the full eval`, W);
 }
 
 /* ---- U3 style guards ---- */
