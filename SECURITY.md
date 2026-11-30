@@ -9,12 +9,14 @@ Versieve is engineered specifically for privacy-critical and sovereign AI enviro
    - The separate RTIO app still depends on `tesseract.js` `^7.0.0` and `@tesseract.js-data/eng`. This repository does not contain that app, and its CI does not inspect it.
 
 2. **WebAssembly Zero-Network-Import Static Census**:
-   - All four shipped WebAssembly binaries (`vendor/wasm/versieve_clean.wasm`, `vendor/wasm/versieve_dl.wasm`, `vendor/wasm/versieve_sql.wasm`, and `vendor/cactus/cactus.wasm`) are audited via `npm run audit-wasm`.
+   - All five shipped zero-import kernels (`vendor/wasm/versieve_clean.wasm`, `vendor/wasm/versieve_media.wasm`, `vendor/wasm/versieve_graph.wasm`, `vendor/wasm/versieve_dl.wasm`, and `vendor/wasm/versieve_sql.wasm`) plus the isolated `vendor/cactus/cactus.wasm` OCR runtime are audited via `npm run audit-wasm`.
    - Native WebAssembly reflection (`WebAssembly.Module.imports`) confirms:
-     - `versieve_clean.wasm` (`13,757 B`): **0 imports**
-     - `versieve_dl.wasm` (`60,096 B`, 23 exports): **0 imports**
-     - `versieve_sql.wasm` (`49,642 B`, ABI v1): **0 imports**
-     - `cactus.wasm` (`1,240,671 B`, 21 exports): **16 internal `module "a"` WASI/memory stubs**, **0 network imports**, and **0 host filesystem imports** inside our pure-memory VFS runtime (`hostDiskAccesses === 0`, `networkCalls === 0`).
+     - `versieve_clean.wasm` (`14,633 B`): **0 imports**
+     - `versieve_media.wasm` (`204,031 B`, 29 exports): **0 imports**
+     - `versieve_graph.wasm` (`54,402 B`, 27 exports): **0 imports**
+     - `versieve_dl.wasm` (`60,096 B`, 27 exports): **0 imports**
+     - `versieve_sql.wasm` (`55,635 B`, 15 exports): **0 imports**
+     - `cactus.wasm` (`1,240,671 B`, 21 exports) is genuinely still shipped as the optional local OCR runtime: it is not one of the five zero-import kernels, and it carries **16 internal `module "a"` WASI/memory stubs**, **0 network imports**, and **0 host filesystem imports** inside our pure-memory VFS runtime (`hostDiskAccesses === 0`, `networkCalls === 0`).
 
 3. **SSRF, Loopback & Path Traversal Guards**:
    - `scripts/ui-server.mjs` binds strictly to `127.0.0.1` without wildcard `*` CORS headers and enforces `path.relative` traversal containment with explicit `404` responses.
