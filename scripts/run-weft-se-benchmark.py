@@ -47,7 +47,7 @@ ARMS = ("weft", "random", "theme-control")
 SYSTEM_PROMPT = "You answer technical questions concisely based on what you know."
 MODEL_REGISTRY = {
     "qwen15": {"modelId": "Qwen/Qwen2.5-1.5B-Instruct", "trustRemoteCode": False},
-    "lfm3": {"modelId": "D:/open-model/LFM3-1.7B-Base", "trustRemoteCode": True},
+    "lfm3": {"modelId": "D:/open-model/LFM3-1.7B", "trustRemoteCode": True},
 }
 CANDIDATE_LORA_MODULES = (
     "q_proj", "k_proj", "v_proj", "o_proj",
