@@ -528,10 +528,13 @@ def _generate(runtime: dict, model, tokenizer, question: str) -> str:
     input_ids = input_ids.to(device)
     attention_mask = attention_mask.to(device)
     with torch.inference_mode():
+        # the LFM3 custom code's KV cache is broken under transformers 5.24
+        # (cache-on generation loops on repeated tokens, cache-off is clean
+        # and measured fast); shortcut: qwen re-evals would just run slower
         out = model.generate(
             input_ids=input_ids, attention_mask=attention_mask, do_sample=False,
             max_new_tokens=MAX_NEW_TOKENS, pad_token_id=tokenizer.pad_token_id,
-            eos_token_id=tokenizer.eos_token_id)
+            eos_token_id=tokenizer.eos_token_id, use_cache=False)
     return tokenizer.decode(out[0, input_ids.shape[1]:], skip_special_tokens=True).strip()
 
 
