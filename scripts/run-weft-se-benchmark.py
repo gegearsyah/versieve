@@ -518,8 +518,10 @@ def _generate(runtime: dict, model, tokenizer, question: str) -> str:
     except TypeError:
         encoded = tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=True, return_tensors="pt")
-    input_ids = encoded["input_ids"] if isinstance(encoded, dict) else encoded
-    attention_mask = encoded.get("attention_mask") if isinstance(encoded, dict) else None
+    # transformers 5 returns a BatchEncoding that is not a dict subclass
+    has_keys = hasattr(encoded, "keys")
+    input_ids = encoded["input_ids"] if has_keys else encoded
+    attention_mask = encoded.get("attention_mask") if has_keys else None
     if attention_mask is None:
         attention_mask = torch.ones_like(input_ids)
     device = model.get_input_embeddings().weight.device
