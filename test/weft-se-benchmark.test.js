@@ -155,7 +155,7 @@ test('plan mode prints the resolved local model path and arg disclosure', () => 
   const plan = lastJson(r.stdout);
   assert.equal(plan.kind, 'weft-se-benchmark-plan');
   assert.equal(plan.mode, 'plan');
-  assert.equal(plan.model.resolvedPath, 'D:/open-model/LFM3-1.7B-Base');
+  assert.equal(plan.model.resolvedPath, 'D:/open-model/LFM3-1.7B');
   assert.equal(plan.model.trustRemoteCode, true);
   assert.equal(plan.args.seed, 20261130);
   assert.equal(plan.lora.r, 16);
