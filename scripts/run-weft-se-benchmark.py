@@ -559,14 +559,31 @@ def run_eval(args) -> int:
     model = runtime["PeftModel"].from_pretrained(base, str(adapter_dir))
     model.eval()
 
-    # write incrementally: a crash mid-eval (the lfm3 weft eval hit CUDA OOM at
-    # question ~1800 and lost 6.4h of generation) must not destroy the run's record
+    # write incrementally and resume from partial output: a crash mid-eval (the
+    # lfm3 weft eval hit CUDA OOM 6.4h in and lost everything) must cost only the
+    # unfinished questions. Greedy decode is deterministic, so regenerated answers
+    # are token-identical to a fresh run.
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     predictions_path = out_dir / "predictions.jsonl"
+    done = {}
+    if predictions_path.is_file():
+        with open(predictions_path, encoding="utf-8") as prior:
+            for line in prior:
+                try:
+                    row = json.loads(line)
+                    done[row["id"]] = row
+                except (ValueError, KeyError):
+                    pass  # truncated tail line from a crash; regenerated below
     rows = []
-    with open(predictions_path, "w", encoding="utf-8", newline="\n") as out_file:
+    with open(predictions_path, "a", encoding="utf-8", newline="\n") as out_file:
         for question in questions:
+            if question["id"] in done:
+                prior_row = done[question["id"]]
+                rows.append({"prediction": prior_row["prediction"],
+                             "expectedAnswer": question.get("expectedAnswer", ""),
+                             "theme": question.get("theme", "")})
+                continue
             prediction = _generate(runtime, model, tokenizer, question["question"])
             out_file.write(json.dumps({
                 "id": question["id"], "question": question["question"],
