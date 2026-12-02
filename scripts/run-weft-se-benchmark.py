@@ -559,20 +559,28 @@ def run_eval(args) -> int:
     model = runtime["PeftModel"].from_pretrained(base, str(adapter_dir))
     model.eval()
 
-    predictions, rows = [], []
-    for question in questions:
-        prediction = _generate(runtime, model, tokenizer, question["question"])
-        predictions.append({
-            "id": question["id"], "question": question["question"],
-            "expectedAnswer": question.get("expectedAnswer", ""),
-            "prediction": prediction,
-        })
-        rows.append({"prediction": prediction,
-                     "expectedAnswer": question.get("expectedAnswer", ""),
-                     "theme": question.get("theme", "")})
-
+    # write incrementally: a crash mid-eval (the lfm3 weft eval hit CUDA OOM at
+    # question ~1800 and lost 6.4h of generation) must not destroy the run's record
     out_dir = Path(args.out)
-    write_jsonl(out_dir / "predictions.jsonl", predictions)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    predictions_path = out_dir / "predictions.jsonl"
+    rows = []
+    with open(predictions_path, "w", encoding="utf-8", newline="\n") as out_file:
+        for question in questions:
+            prediction = _generate(runtime, model, tokenizer, question["question"])
+            out_file.write(json.dumps({
+                "id": question["id"], "question": question["question"],
+                "expectedAnswer": question.get("expectedAnswer", ""),
+                "prediction": prediction,
+            }, ensure_ascii=False) + "\n")
+            out_file.flush()
+            rows.append({"prediction": prediction,
+                         "expectedAnswer": question.get("expectedAnswer", ""),
+                         "theme": question.get("theme", "")})
+            # release allocator blocks between questions; varying prompt lengths
+            # fragmented the 8GB card until a prefill OOM'd 6.4h into the eval
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
     receipt = {
         "kind": "weft-se-benchmark-eval-v1",
         "mode": "eval",
