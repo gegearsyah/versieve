@@ -43,7 +43,7 @@ DEFAULT_SEED = 20261130
 HF_HOME_DEFAULT = "D:/rtio-hf-cache"
 MAX_LENGTH = 768
 MAX_NEW_TOKENS = 128
-ARMS = ("weft", "random", "theme-control")
+ARMS = ("weft", "random", "theme-control", "weft-ring-center", "weft-ring-edge")
 SYSTEM_PROMPT = "You answer technical questions concisely based on what you know."
 MODEL_REGISTRY = {
     "qwen15": {"modelId": "Qwen/Qwen2.5-1.5B-Instruct", "trustRemoteCode": False},

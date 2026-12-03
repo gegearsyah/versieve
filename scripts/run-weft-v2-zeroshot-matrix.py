@@ -413,13 +413,39 @@ def compute_slice_metrics(
                 {"swebench-cross-repo-negative"},
             ),
         },
-    }[dataset_key]
+    }.get(dataset_key, {})
 
     out: dict[str, Any] = {}
     for slice_name, (pos_pts, neg_pts) in slice_defs.items():
         mask = np.array([pt in pos_pts or pt in neg_pts for pt in pair_types], dtype=bool)
         if np.any(mask) and np.any(labels[mask]) and np.any(~labels[mask]):
             out[slice_name] = compute_metric_bundle(labels[mask], scores[mask], own_val_threshold)
+    return out
+
+
+OVERLAP_BUCKETS = (("low_lt_0.20", -1.0, 0.20), ("mid_0.20_0.35", 0.20, 0.35), ("high_ge_0.35", 0.35, 2.0))
+
+
+def compute_overlap_buckets(
+    labels: np.ndarray,
+    scores: np.ndarray,
+    minilm_cosine: np.ndarray,
+    own_val_threshold: float | None,
+) -> dict[str, Any]:
+    """Score metrics split by how similar the pair looks to frozen MiniLM cosine."""
+    out: dict[str, Any] = {}
+    for name, lo, hi in OVERLAP_BUCKETS:
+        m = (minilm_cosine >= lo) & (minilm_cosine < hi)
+        if not np.any(m):
+            continue
+        b = compute_metric_bundle(labels[m], scores[m], own_val_threshold)
+        out[name] = {
+            "pairs": b["pairs"],
+            "positives": b["positives"],
+            "prAuc": b["prAuc"],
+            "maxF1": b["maxF1"]["f1"],
+            "f1OwnValThreshold": None if b["fixedAtOwnValThreshold"] is None else b["fixedAtOwnValThreshold"]["f1"],
+        }
     return out
 
 
@@ -517,6 +543,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=Path("D:/weft-v2-corpora/swe-bench-lite/test_eval_pairs.jsonl"),
     )
+    parser.add_argument("--pawsx-eval", type=Path, default=None, help="Optional PAWS-X en canary eval JSONL")
+    parser.add_argument("--twitter-eval", type=Path, default=None, help="Optional TwitterSemEval2015 canary eval JSONL")
     parser.add_argument(
         "--merge-existing",
         type=Path,
@@ -612,6 +640,9 @@ def run_matrix(args: argparse.Namespace) -> dict[str, Any]:
         "ubuntu_irc": args.irc_eval,
         "swebench_lite_test": args.swebench_eval,
     }
+    for key, path in (("pawsx_en", args.pawsx_eval), ("twitter_semeval2015", args.twitter_eval)):
+        if path is not None:
+            eval_paths[key] = path
 
     w5_sha = sha256_file(w5_pt)
     if args.expected_w5_sha256 and w5_sha != args.expected_w5_sha256:
@@ -644,7 +675,9 @@ def run_matrix(args: argparse.Namespace) -> dict[str, Any]:
     missing_by_ds: dict[str, list[str]] = {}
     for ds_name in eval_paths:
         cached = reusable_matrix.get(ds_name, {})
-        missing = [sc for sc in expected_scorers if sc not in cached]
+        missing = [
+            sc for sc in expected_scorers if sc not in cached or "overlapBuckets" not in cached[sc]
+        ]
         if missing:
             missing_by_ds[ds_name] = missing
 
@@ -693,7 +726,8 @@ def run_matrix(args: argparse.Namespace) -> dict[str, Any]:
             else None
         )
         frozen_minilm = None
-        if "minilm_l6_cosine" in needed_scorers:
+        if needed_scorers:
+            # always loaded: its cosine defines the surface-overlap buckets for every scorer
             frozen_minilm = AutoModel.from_pretrained(args.base_model, local_files_only=True)
             frozen_minilm.eval()
 
@@ -712,6 +746,7 @@ def run_matrix(args: argparse.Namespace) -> dict[str, Any]:
                 rows = datasets[ds_name]
                 labels = np.array([r["label"] == "positive" for r in rows], dtype=bool)
                 pair_types = np.array([str(r["pairType"]) for r in rows])
+                minilm_scores = score_minilm_cosine(frozen_minilm, tokenizer, rows, batch_size=args.batch_size)
                 for scorer_name in missing:
                     if scorer_name == "w5_v5":
                         sc = score_specialist(w5_model, tokenizer, rows, batch_size=args.batch_size)
@@ -720,7 +755,7 @@ def run_matrix(args: argparse.Namespace) -> dict[str, Any]:
                     elif scorer_name == "weft_v2":
                         sc = score_specialist(weft_v2_model, tokenizer, rows, batch_size=args.batch_size)
                     elif scorer_name == "minilm_l6_cosine":
-                        sc = score_minilm_cosine(frozen_minilm, tokenizer, rows, batch_size=args.batch_size)
+                        sc = minilm_scores
                     else:
                         sc = score_bm25(rows, harness_mod.tokenize)
                     val_t = scorer_val_thresholds[scorer_name]
@@ -728,6 +763,7 @@ def run_matrix(args: argparse.Namespace) -> dict[str, Any]:
                         "overall": compute_metric_bundle(labels, sc, val_t),
                         "slices": compute_slice_metrics(ds_name, pair_types, labels, sc, val_t),
                         "perPairType": compute_per_pair_type_summary(pair_types, labels, sc, val_t),
+                        "overlapBuckets": compute_overlap_buckets(labels, sc, minilm_scores, val_t),
                     }
             matrix[ds_name] = {sc: ds_entry[sc] for sc in expected_scorers}
     else:

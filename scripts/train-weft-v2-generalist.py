@@ -796,6 +796,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--num-threads", type=int, default=2)
     ap.add_argument("--strict-text-leak", action="store_true")
     ap.add_argument("--exclude-domain", nargs="*", default=[], help="Domains dropped from train and val (leave-one-corpus-out)")
+    ap.add_argument("--extra-train", nargs="*", type=Path, default=[], help="Extra training pair JSONL files (domain from provenance.source)")
     return ap.parse_args(argv)
 
 
@@ -808,6 +809,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Any]:
         raise RuntimeUnavailableError("Requested --device cuda, but torch.cuda.is_available() is False")
 
     source_specs = [("synthetic-v5", args.v5_train), ("ring-diet", args.diet_train)]
+    source_specs += [(p.parent.name or "extra", p) for p in args.extra_train]
     for _, src_path in source_specs:
         if not src_path.is_file():
             raise InputMissingError(f"Training source missing: {src_path}")

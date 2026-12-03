@@ -1,0 +1,64 @@
+{
+  "kind": "weft-v2-answers-pairs-v1",
+  "seed": 20261203,
+  "se": {
+    "excludedEvalQuestions": 1854,
+    "val": {
+      "path": "D:\\weft-v2-corpora\\answers\\se-answers-val.jsonl",
+      "sha256": "84584d1c351fafbfeb86c707bf7fc1b8f27fbb96e5ab73eb508bf842bb007217",
+      "rows": 536,
+      "byPairType": {
+        "se-answers-accepted-answer-positive": 180,
+        "se-answers-cross-tag-negative": 182,
+        "se-answers-same-tag-other-answer-negative": 174
+      }
+    },
+    "train": {
+      "path": "D:\\weft-v2-corpora\\answers\\se-answers-train.jsonl",
+      "sha256": "7ead21dd6fceb99645185203c1e024641c989a7a227e70db38739c92128c34e0",
+      "rows": 10199,
+      "byPairType": {
+        "se-answers-accepted-answer-positive": 3400,
+        "se-answers-cross-tag-negative": 3398,
+        "se-answers-same-tag-other-answer-negative": 3401
+      }
+    }
+  },
+  "swebench": {
+    "excludedLiteTestRepos": [
+      "astropy/astropy",
+      "django/django",
+      "matplotlib/matplotlib",
+      "mwaskom/seaborn",
+      "pallets/flask",
+      "psf/requests",
+      "pydata/xarray",
+      "pylint-dev/pylint",
+      "pytest-dev/pytest",
+      "scikit-learn/scikit-learn",
+      "sphinx-doc/sphinx",
+      "sympy/sympy"
+    ],
+    "trainSplitReposAfterExclusion": 35,
+    "val": {
+      "path": "D:\\weft-v2-corpora\\answers\\swebench-answers-val.jsonl",
+      "sha256": "b8c1f4f7befdd2a0c3e8a7d5d6607d32164ef4590f3f176d958be74ac9dbe8d9",
+      "rows": 750,
+      "byPairType": {
+        "swebench-train-issue-to-patch-positive": 237,
+        "swebench-train-same-repo-negative": 248,
+        "swebench-train-cross-repo-negative": 265
+      }
+    },
+    "train": {
+      "path": "D:\\weft-v2-corpora\\answers\\swebench-answers-train.jsonl",
+      "sha256": "afa3054b364a0bacfdfabae48f0afb6822eda7e7b63a9d5bb7f596e66c46bd92",
+      "rows": 14250,
+      "byPairType": {
+        "swebench-train-issue-to-patch-positive": 4763,
+        "swebench-train-cross-repo-negative": 4735,
+        "swebench-train-same-repo-negative": 4752
+      }
+    }
+  }
+}

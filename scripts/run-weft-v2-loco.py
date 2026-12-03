@@ -19,6 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDS = ("enron-edrm", "se-sqa", "ubuntu-irc", "synthetic-v5")
 CACHE_ROOT = Path("D:/weft-v2-corpora/loco-cache")
 BASE_RECEIPT = ROOT / "results" / "weft-v2-zeroshot-matrix" / "receipt.json"
+CANARIES = Path("D:/weft-v2-corpora/canaries")
+CANARY_ARGS = [
+    part
+    for flag, name in (("--pawsx-eval", "pawsx-en-test.jsonl"), ("--twitter-eval", "twitter-semeval2015-test.jsonl"))
+    if (CANARIES / name).is_file()
+    for part in (flag, str(CANARIES / name))
+]
 
 
 def main() -> int:
@@ -48,6 +55,7 @@ def main() -> int:
                 sys.executable, "scripts/run-weft-v2-zeroshot-matrix.py", "--mode", "run",
                 "--weft-v2-model-dir", str(model_dir), "--merge-existing", str(BASE_RECEIPT),
                 "--out", str(out_dir / "matrix-receipt.json"), *threads,
+                *CANARY_ARGS,
             ],
             cwd=ROOT, env=env, check=True,
         )
