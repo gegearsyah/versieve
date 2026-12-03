@@ -174,6 +174,7 @@ def load_and_merge_pairs(
     filter_heldout_texts: bool = True,
     max_pairs: int | None = None,
     filter_heldout_pairs: bool = False,
+    exclude_domains: frozenset[str] = frozenset(),
 ) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, str]]:
     """Load training pairs across JSONL/JSONL.GZ sources with strict leak checks.
 
@@ -184,6 +185,7 @@ def load_and_merge_pairs(
     source_digests: dict[str, str] = {}
     filtered_text_rows = 0
     filtered_pair_rows = 0
+    excluded_rows = 0
     domain_ring_counts: Counter[tuple[str, int]] = Counter()
 
     per_source_cap = max(1, max_pairs // len(source_specs)) if max_pairs is not None else None
@@ -220,6 +222,9 @@ def load_and_merge_pairs(
                     if not isinstance(themes, list) or len(themes) != 2:
                         raise CorruptDataError(f"{path.name}:{lineno} provenance.themes must have 2 entries")
                     domain, ring = _infer_domain_and_ring(row, default_domain)
+                    if domain in exclude_domains:
+                        excluded_rows += 1
+                        continue
                     merged.append(
                         {
                             "anchor": t_a,
@@ -247,6 +252,7 @@ def load_and_merge_pairs(
         "totalPairs": len(merged),
         "filteredHeldoutTextRows": filtered_text_rows,
         "filteredHeldoutPairRows": filtered_pair_rows,
+        "excludedDomainRows": excluded_rows,
         "byDomainAndRing": {f"{d}_ring{r}": c for (d, r), c in sorted(domain_ring_counts.items())},
     }
     return merged, stats, source_digests
@@ -789,6 +795,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--positive-weight", type=float, default=1.5)
     ap.add_argument("--num-threads", type=int, default=2)
     ap.add_argument("--strict-text-leak", action="store_true")
+    ap.add_argument("--exclude-domain", nargs="*", default=[], help="Domains dropped from train and val (leave-one-corpus-out)")
     return ap.parse_args(argv)
 
 
@@ -839,6 +846,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Any]:
         heldout_texts=heldout_texts,
         filter_heldout_texts=not args.strict_text_leak,
         max_pairs=max_pairs,
+        exclude_domains=frozenset(args.exclude_domain),
     )
 
     unique_texts = sorted({p["anchor"] for p in pairs} | {p["candidate"] for p in pairs})
@@ -968,6 +976,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Any]:
             filter_heldout_texts=True,
             max_pairs=args.max_val_pairs,
             filter_heldout_pairs=True,
+            exclude_domains=frozenset(args.exclude_domain),
         )
         t_val0 = time.perf_counter()
         val_calibration = calibrate_val_threshold(
@@ -1012,6 +1021,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Any]:
         "cachedTotalTokens": cache_info["totalTokens"],
         "cacheElapsedSec": round(cache_sec, 4),
         "trainElapsedSec": round(train_sec, 4),
+        "excludedDomains": list(args.exclude_domain),
         "dataStats": data_stats,
         "valDataStats": val_stats,
         "valCalibration": val_calibration,
