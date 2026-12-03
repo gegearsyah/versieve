@@ -1,0 +1,479 @@
+{
+  "elapsedSec": 78.519,
+  "gates": {
+    "cpuOnlyNoGpu": true,
+    "matchedBudgetEnforced": true,
+    "zeroUnitTextInReceipt": true
+  },
+  "inputs": {
+    "evalQuestions": {
+      "path": "results/weft-se-evalq-sqa/eval-questions.jsonl",
+      "sha256": "43de26e95e6b9d0c68cd93f111015c93522e25b8dc191fe471409dcce15e1f82"
+    },
+    "musiqueDev": {
+      "path": "D:/weft-v2-corpora/musique/musique_dev_eval.jsonl",
+      "sha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82"
+    },
+    "ringCenter": {
+      "path": "D:/weft-v2-corpora/se-ring-assembly-sqa/weft-ring-center-documents.jsonl",
+      "sha256": "ae635dfef60dfb4e04d5428aef0b2e61dd05af1bd413813d48cf16c7a200c6de"
+    },
+    "ringEdge": {
+      "path": "D:/weft-v2-corpora/se-ring-assembly-sqa/weft-ring-edge-documents.jsonl",
+      "sha256": "47ffec26955011ebd1eb7461eef6fe523a253f6de7780409862a6be61df0e672"
+    }
+  },
+  "kind": "weft-v2-prefix-cache-bench-v1",
+  "schemaVersion": 1,
+  "seed": 20261203,
+  "workloadA_sePrefixCache": {
+    "arrivalOrders": {
+      "theme_session": {
+        "canonical_docid_topk": {
+          "lruCacheHits": 591,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.002754,
+          "meanContextTokens": 1859.95,
+          "meanDistinctAuthors": 16.313,
+          "meanDistinctThreads": 16.875,
+          "meanSameThemeUnitFraction": 0.1081,
+          "queries": 1854,
+          "totalContextBlocks": 214631,
+          "unboundedCacheHits": 2973,
+          "unboundedHitRate": 0.013852,
+          "uniqueKvBlocksAllocated": 211658
+        },
+        "flat_query_ranked_topk": {
+          "lruCacheHits": 719,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.00335,
+          "meanContextTokens": 1859.95,
+          "meanDistinctAuthors": 16.313,
+          "meanDistinctThreads": 16.875,
+          "meanSameThemeUnitFraction": 0.1081,
+          "queries": 1854,
+          "totalContextBlocks": 214631,
+          "unboundedCacheHits": 2817,
+          "unboundedHitRate": 0.013125,
+          "uniqueKvBlocksAllocated": 211814
+        },
+        "long_context_reorder": {
+          "lruCacheHits": 670,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.003122,
+          "meanContextTokens": 1859.95,
+          "meanDistinctAuthors": 16.313,
+          "meanDistinctThreads": 16.875,
+          "meanSameThemeUnitFraction": 0.1081,
+          "queries": 1854,
+          "totalContextBlocks": 214631,
+          "unboundedCacheHits": 2512,
+          "unboundedHitRate": 0.011704,
+          "uniqueKvBlocksAllocated": 212119
+        },
+        "weft_ring_center_branch": {
+          "lruCacheHits": 10180,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.051584,
+          "meanContextTokens": 1710.74,
+          "meanDistinctAuthors": 10.391,
+          "meanDistinctThreads": 7.684,
+          "meanSameThemeUnitFraction": 0.2122,
+          "queries": 1854,
+          "totalContextBlocks": 197347,
+          "unboundedCacheHits": 29099,
+          "unboundedHitRate": 0.147451,
+          "uniqueKvBlocksAllocated": 168248
+        },
+        "weft_ring_edge_branch": {
+          "lruCacheHits": 8891,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.044926,
+          "meanContextTokens": 1715.33,
+          "meanDistinctAuthors": 10.435,
+          "meanDistinctThreads": 7.752,
+          "meanSameThemeUnitFraction": 0.218,
+          "queries": 1854,
+          "totalContextBlocks": 197902,
+          "unboundedCacheHits": 28055,
+          "unboundedHitRate": 0.141762,
+          "uniqueKvBlocksAllocated": 169847
+        }
+      },
+      "uniform_random": {
+        "canonical_docid_topk": {
+          "lruCacheHits": 343,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.001598,
+          "meanContextTokens": 1859.95,
+          "meanDistinctAuthors": 16.313,
+          "meanDistinctThreads": 16.875,
+          "meanSameThemeUnitFraction": 0.1081,
+          "queries": 1854,
+          "totalContextBlocks": 214631,
+          "unboundedCacheHits": 2973,
+          "unboundedHitRate": 0.013852,
+          "uniqueKvBlocksAllocated": 211658
+        },
+        "flat_query_ranked_topk": {
+          "lruCacheHits": 223,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.001039,
+          "meanContextTokens": 1859.95,
+          "meanDistinctAuthors": 16.313,
+          "meanDistinctThreads": 16.875,
+          "meanSameThemeUnitFraction": 0.1081,
+          "queries": 1854,
+          "totalContextBlocks": 214631,
+          "unboundedCacheHits": 2817,
+          "unboundedHitRate": 0.013125,
+          "uniqueKvBlocksAllocated": 211814
+        },
+        "long_context_reorder": {
+          "lruCacheHits": 216,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.001006,
+          "meanContextTokens": 1859.95,
+          "meanDistinctAuthors": 16.313,
+          "meanDistinctThreads": 16.875,
+          "meanSameThemeUnitFraction": 0.1081,
+          "queries": 1854,
+          "totalContextBlocks": 214631,
+          "unboundedCacheHits": 2512,
+          "unboundedHitRate": 0.011704,
+          "uniqueKvBlocksAllocated": 212119
+        },
+        "weft_ring_center_branch": {
+          "lruCacheHits": 3061,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.015511,
+          "meanContextTokens": 1710.74,
+          "meanDistinctAuthors": 10.391,
+          "meanDistinctThreads": 7.684,
+          "meanSameThemeUnitFraction": 0.2122,
+          "queries": 1854,
+          "totalContextBlocks": 197347,
+          "unboundedCacheHits": 29099,
+          "unboundedHitRate": 0.147451,
+          "uniqueKvBlocksAllocated": 168248
+        },
+        "weft_ring_edge_branch": {
+          "lruCacheHits": 2949,
+          "lruCapacityBlocks": 8192,
+          "lruHitRate": 0.014901,
+          "meanContextTokens": 1715.33,
+          "meanDistinctAuthors": 10.435,
+          "meanDistinctThreads": 7.752,
+          "meanSameThemeUnitFraction": 0.218,
+          "queries": 1854,
+          "totalContextBlocks": 197902,
+          "unboundedCacheHits": 28055,
+          "unboundedHitRate": 0.141762,
+          "uniqueKvBlocksAllocated": 169847
+        }
+      }
+    },
+    "blockChars": 64,
+    "budgetChars": 8192,
+    "evalQuestions": 1854,
+    "ringCenterDocs": 9681,
+    "ringEdgeDocs": 9660,
+    "trainUnits": 66959
+  },
+  "workloadB_musiqueMultiHop": {
+    "devQuestions": 2417,
+    "perQuestion20ParaPool": {
+      "single_shot_bm25": {
+        "k10": {
+          "allHopsHitRate": 0.3769,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.4952,
+              "count": 1252,
+              "supportRecall": 0.7248
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.3026,
+              "count": 760,
+              "supportRecall": 0.6996
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.1506,
+              "count": 405,
+              "supportRecall": 0.6315
+            }
+          },
+          "supportRecall": 0.7012
+        },
+        "k5": {
+          "allHopsHitRate": 0.182,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.2947,
+              "count": 1252,
+              "supportRecall": 0.5847
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0882,
+              "count": 760,
+              "supportRecall": 0.5496
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0099,
+              "count": 405,
+              "supportRecall": 0.4296
+            }
+          },
+          "supportRecall": 0.5476
+        }
+      },
+      "single_shot_tfidf_lsa": {
+        "k10": {
+          "allHopsHitRate": 0.4514,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.6134,
+              "count": 1252,
+              "supportRecall": 0.78
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.3329,
+              "count": 760,
+              "supportRecall": 0.6965
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.1728,
+              "count": 405,
+              "supportRecall": 0.6253
+            }
+          },
+          "supportRecall": 0.7278
+        },
+        "k5": {
+          "allHopsHitRate": 0.2255,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.3682,
+              "count": 1252,
+              "supportRecall": 0.5899
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.1,
+              "count": 760,
+              "supportRecall": 0.4702
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0198,
+              "count": 405,
+              "supportRecall": 0.3698
+            }
+          },
+          "supportRecall": 0.5153
+        }
+      },
+      "weft_two_threshold_ring_walk": {
+        "k10": {
+          "allHopsHitRate": 0.6198,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.7133,
+              "count": 1252,
+              "supportRecall": 0.8231
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.5724,
+              "count": 760,
+              "supportRecall": 0.7921
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.4198,
+              "count": 405,
+              "supportRecall": 0.7593
+            }
+          },
+          "supportRecall": 0.8026
+        },
+        "k5": {
+          "allHopsHitRate": 0.4042,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.5399,
+              "count": 1252,
+              "supportRecall": 0.6821
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.2921,
+              "count": 760,
+              "supportRecall": 0.6197
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.1951,
+              "count": 405,
+              "supportRecall": 0.5401
+            }
+          },
+          "supportRecall": 0.6387
+        }
+      }
+    },
+    "pooledCorpus": {
+      "methods": {
+        "single_shot_bm25": {
+          "k10": {
+            "allHopsHitRate": 0.088,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.1686,
+                "count": 261,
+                "supportRecall": 0.4655
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.2817
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.1815
+              }
+            },
+            "supportRecall": 0.3608
+          },
+          "k5": {
+            "allHopsHitRate": 0.054,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.1034,
+                "count": 261,
+                "supportRecall": 0.3659
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.2043
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.131
+              }
+            },
+            "supportRecall": 0.2763
+          }
+        },
+        "single_shot_tfidf_lsa": {
+          "k10": {
+            "allHopsHitRate": 0.006,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.0115,
+                "count": 261,
+                "supportRecall": 0.1034
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.0688
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.0327
+              }
+            },
+            "supportRecall": 0.0808
+          },
+          "k5": {
+            "allHopsHitRate": 0.002,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.0038,
+                "count": 261,
+                "supportRecall": 0.069
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.028
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.0179
+              }
+            },
+            "supportRecall": 0.0477
+          }
+        },
+        "weft_two_threshold_ring_walk": {
+          "k10": {
+            "allHopsHitRate": 0.128,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.2452,
+                "count": 261,
+                "supportRecall": 0.4215
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.2108
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.1399
+              }
+            },
+            "supportRecall": 0.3088
+          },
+          "k5": {
+            "allHopsHitRate": 0.086,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.1648,
+                "count": 261,
+                "supportRecall": 0.3793
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.157
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.1042
+              }
+            },
+            "supportRecall": 0.2642
+          }
+        }
+      },
+      "questions": 500,
+      "totalParagraphs": 9998
+    },
+    "subQuestionHopCacheReuse": {
+      "rerankedPerHopRag": {
+        "lruCacheHits": 46713,
+        "lruCapacityBlocks": 8192,
+        "lruHitRate": 0.139578,
+        "totalContextBlocks": 334674,
+        "unboundedCacheHits": 50856,
+        "unboundedHitRate": 0.151957,
+        "uniqueKvBlocksAllocated": 283818
+      },
+      "staticRingBranchPrefix": {
+        "lruCacheHits": 330543,
+        "lruCapacityBlocks": 8192,
+        "lruHitRate": 0.637729,
+        "totalContextBlocks": 518313,
+        "unboundedCacheHits": 331404,
+        "unboundedHitRate": 0.63939,
+        "uniqueKvBlocksAllocated": 186909
+      },
+      "totalSubQuestionHops": 6404
+    }
+  }
+}

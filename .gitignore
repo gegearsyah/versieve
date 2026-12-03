@@ -86,3 +86,7 @@ models/
 
 # Kaggle API token; never commit credentials
 kaggle.json
+
+# Untrusted downloaded corpora; never committed (data/enron is the CMU Enron maildir)
+data/enron/
+data/enron-hunt/

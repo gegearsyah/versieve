@@ -1,0 +1,10 @@
+From: carol@enron.example
+To: bob@enron.example
+Subject: Status update
+Date: Thu, 04 Oct 2001 09:00:00 -0700
+Message-ID: <m8@enron.example>
+In-Reply-To: <unknown-parent@enron.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Weekly status is on track.

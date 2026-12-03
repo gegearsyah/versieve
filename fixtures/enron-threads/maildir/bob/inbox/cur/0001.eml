@@ -1,0 +1,11 @@
+From: bob@enron.example
+To: alice@enron.example, carol@enron.example
+Subject: Re: Project X kickoff
+Date: Mon, 01 Oct 2001 10:15:00 -0700
+Message-ID: <m2@enron.example>
+In-Reply-To: <m1@enron.example>
+References: <m1@enron.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+SECRET-BODY-MARKER the draft scope is attached. Let us review it together.

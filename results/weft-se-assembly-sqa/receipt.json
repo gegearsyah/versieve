@@ -1,0 +1,58 @@
+{
+  "args": {
+    "chunkTokens": 1024,
+    "corpusDir": "results/weft-se-corpus-sqa",
+    "out": "results/weft-se-assembly-sqa",
+    "pairsNpz": "results/weft-se-scores-sqa/pairs.npz",
+    "seed": 20261130,
+    "threshold": 0.5
+  },
+  "armCount": 3,
+  "chunkTokens": 1024,
+  "corpusReceiptSha256": "49fa22a236106bc2a46b08f35755b56da5ded8cf97c8bc0950bf7d72ef9079f3",
+  "counts": {
+    "random": {
+      "chars": 34066641,
+      "documents": 9441,
+      "units": 66959
+    },
+    "theme-control": {
+      "chars": 34066641,
+      "documents": 9441,
+      "units": 66959
+    },
+    "weft": {
+      "chars": 34066641,
+      "documents": 9441,
+      "units": 66959
+    }
+  },
+  "gates": {
+    "documentShapeEqual": true,
+    "evalUnitsExcluded": true,
+    "themeCoherent": true,
+    "unitMultisetEqual": true
+  },
+  "groupStats": {
+    "components": 190,
+    "singles": 42,
+    "sizeMax": 2395,
+    "sizeMedian": 259.0,
+    "sizeMin": 1
+  },
+  "kind": "weft-se-assembly-v1",
+  "mechanicallyVerified": [
+    "documents are grouped by link score at or above the threshold, never by corpus thread metadata or the theme head",
+    "units inside a group follow createdAt order with the unit key as a stable tie-break; groups never pack together",
+    "each group larger than chunk-tokens splits at unit boundaries and an under budget group stays underfull",
+    "the random arm replays the weft per-document unit-count sequence, so document counts and total chars match; per-document char counts can differ because units are atomic and variable length",
+    "the theme-control arm groups by the corpus theme field only, seeded-shuffles each theme's units, and replays the same per-document unit-count sequence, so documents stay inside one theme with no linker linkage",
+    "every train-side unit appears exactly once in each of the three arms; eval-thread units appear in none of them",
+    "every weft and theme-control document carries units from one theme",
+    "the receipt carries counts, stats and hashes only, never unit text"
+  ],
+  "pairsNpzSha256": "fde411acc982901225b5c6268f215d80df7773dc5adcacd16e99e4a30a4bfbf7",
+  "seed": 20261130,
+  "threshold": 0.5,
+  "tokenization": "chars // 4 (deterministic character heuristic; the fine-tune stage re-tokenizes, this budget only shapes document sizes)"
+}

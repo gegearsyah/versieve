@@ -1,0 +1,152 @@
+{
+  "ayatAlKursiMicroRingTest": {
+    "ayah": 255,
+    "charNgramCosine": {
+      "allMatchingsMean": 0.069099,
+      "allMatchingsStd": 0.01715,
+      "concentricMirrorMean": 0.105368,
+      "exactPermutationPValue": 0.028571,
+      "exactRankOutOf105": 3,
+      "mirrorMinusOffDiagonal": 0.042314,
+      "mirrorMinusSequential": 0.047627,
+      "nonMirrorOffDiagonalMean": 0.063055,
+      "perMirrorPairScores": [
+        0.03888,
+        0.050819,
+        0.183068,
+        0.148707
+      ],
+      "sequentialAdjacentMean": 0.057742,
+      "totalPerfectMatchings": 105
+    },
+    "clauseCount": 9,
+    "pattern": "A-B-C-D-X-D'-C'-B'-A'",
+    "surah": 2
+  },
+  "chunkSeveringVsRingFolding": {
+    "concentricRingFolding": {
+      "longRangeLinksCoLocated": 5,
+      "longRangeSeveredRate": 0.986842,
+      "mirrorShellLinksCoLocated": 5
+    },
+    "longRangeQbqLinksGeWindow": 380,
+    "mirrorShellQbqLinks": 33,
+    "sequentialFixedWindow": {
+      "longRangeLinksCoLocated": 0,
+      "longRangeSeveredRate": 1.0,
+      "mirrorShellLinksCoLocated": 0
+    },
+    "surah": 2,
+    "totalIntraSurahQbqLinks": 854,
+    "unitMultisetEqual": true,
+    "windowBudgetVerses": 16
+  },
+  "corpusWideMultiRukuMirrorTest": {
+    "mirrorLift": 0.013127,
+    "mirrorMeanTagCosine": 0.205272,
+    "multiRukuSurahsCount": 45,
+    "nonAdjacentMirrorRukuPairs": 184,
+    "nonAdjacentNonMirrorRukuPairs": 2430,
+    "nonMirrorMeanTagCosine": 0.192145,
+    "permutationPValue": 0.159368,
+    "permutations": 5000
+  },
+  "inputSha256s": {
+    "farrin_ring_boundaries": "07a80f5f5efda5fcfcc20c825ea2e227a666b8ed1f47bfe9e613b17c6a1908cb",
+    "qbq_source_used": "2658e44a6a90104f032c76ff6ff04f86d2bfe06b58598cbbd7980a872f84cae7",
+    "qsac_dataset": "e242e15533eea643a5181006501d56fb95b8674362e7b18ea16c08793471b7a2",
+    "tanzil_quran_data_xml": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a"
+  },
+  "kind": "weft-v2-quran-symmetry-probe-v1",
+  "qbqGraphStats": {
+    "byCategoryPairMentions": {
+      "Bayani": 11020,
+      "Lughawi": 1575,
+      "Muhkam-based": 199,
+      "Naskh": 102,
+      "Nazmi": 547,
+      "Siyaqi": 7942,
+      "Tafsil": 4,
+      "Tafsili": 8682,
+      "Tafsir al-Quran bil-Quran": 23,
+      "Takhsis": 491,
+      "Taqyid": 200,
+      "Tawfiqi": 1420,
+      "Uslubi": 6111
+    },
+    "uniqueUndirectedVersePairs": 36926
+  },
+  "seed": 20261203,
+  "surahAlBaqarahRingTest": {
+    "bilingualLexicalTfidfCosine": {
+      "allMatchingsMean": 0.140041,
+      "allMatchingsStd": 0.007743,
+      "concentricMirrorMean": 0.147797,
+      "exactPermutationPValue": 0.180952,
+      "exactRankOutOf105": 19,
+      "mirrorMinusOffDiagonal": 0.009049,
+      "mirrorMinusSequential": 0.007234,
+      "nonMirrorOffDiagonalMean": 0.138748,
+      "perMirrorPairScores": [
+        0.079568,
+        0.163389,
+        0.191894,
+        0.156335
+      ],
+      "sequentialAdjacentMean": 0.140563,
+      "totalPerfectMatchings": 105
+    },
+    "ibnAshurQbqCrossLinkDensityPer1kPairs": {
+      "allMatchingsMean": 14.177445,
+      "allMatchingsStd": 6.954934,
+      "concentricMirrorMean": 10.123156,
+      "exactPermutationPValue": 0.695238,
+      "exactRankOutOf105": 73,
+      "mirrorMinusOffDiagonal": -4.730004,
+      "mirrorMinusSequential": -24.657192,
+      "nonMirrorOffDiagonalMean": 14.85316,
+      "perMirrorPairScores": [
+        25.0,
+        3.395586,
+        4.728618,
+        7.368421
+      ],
+      "sequentialAdjacentMean": 34.780348,
+      "totalPerfectMatchings": 105
+    },
+    "pattern": "A-B-C-D-X-D'-C'-B'-A'",
+    "pivotAmudCentrality": {
+      "peripheralMeanTagCosine": 0.254213,
+      "pivotMeanTagCosineToAllRings": 0.208112,
+      "pivotRankOutOf9": 7
+    },
+    "pivotSpan": [
+      142,
+      152
+    ],
+    "qsacOntologyTagCosine": {
+      "allMatchingsMean": 0.260799,
+      "allMatchingsStd": 0.032814,
+      "concentricMirrorMean": 0.239858,
+      "exactPermutationPValue": 0.761905,
+      "exactRankOutOf105": 80,
+      "mirrorMinusOffDiagonal": -0.024431,
+      "mirrorMinusSequential": -0.042981,
+      "nonMirrorOffDiagonalMean": 0.264289,
+      "perMirrorPairScores": [
+        0.088779,
+        0.247726,
+        0.266848,
+        0.35608
+      ],
+      "sequentialAdjacentMean": 0.28284,
+      "totalPerfectMatchings": 105
+    },
+    "sectionCount": 9,
+    "surah": 2,
+    "totalVerses": 286
+  },
+  "verbatimCorpusReadOnly": true,
+  "zeroTorchImport": true,
+  "zeroVerseTextInOutput": true
+}
