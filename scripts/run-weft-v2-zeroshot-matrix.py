@@ -545,6 +545,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--pawsx-eval", type=Path, default=None, help="Optional PAWS-X en canary eval JSONL")
     parser.add_argument("--twitter-eval", type=Path, default=None, help="Optional TwitterSemEval2015 canary eval JSONL")
+    parser.add_argument("--enron-eval", type=Path, default=None, help="Optional Enron eval JSONL (for the Enron leave-one-out fold)")
     parser.add_argument(
         "--merge-existing",
         type=Path,
@@ -640,7 +641,7 @@ def run_matrix(args: argparse.Namespace) -> dict[str, Any]:
         "ubuntu_irc": args.irc_eval,
         "swebench_lite_test": args.swebench_eval,
     }
-    for key, path in (("pawsx_en", args.pawsx_eval), ("twitter_semeval2015", args.twitter_eval)):
+    for key, path in (("pawsx_en", args.pawsx_eval), ("twitter_semeval2015", args.twitter_eval), ("enron_edrm", args.enron_eval)):
         if path is not None:
             eval_paths[key] = path
 

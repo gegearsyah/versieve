@@ -1,0 +1,243 @@
+{
+  "kind": "weft-v2-generalist-training",
+  "mode": "train",
+  "seed": 20261203,
+  "device": "cpu",
+  "modelSha256": "5a82ebf382a6564197280a82f52e7b8e7b479c57fd400697143a7dc7a3ddd703",
+  "tokenizerSha256": "2fc687b11de0bc1b3d8348f92e3b49ef1089a621506c7661fbf3248fcd54947e",
+  "baseDigest": "2492e8139b0c3e9d3770e02c85bdc5809b9ee92ed2e505f980b24e07a8809823",
+  "cacheHit": false,
+  "cacheFingerprintSha256": "f4bd0829c061b1b558bb68b9d9ea55837ffe1d2283168aa4b009b4283a3c439b",
+  "uniqueTextCount": 206023,
+  "cachedTotalTokens": 17439903,
+  "cacheElapsedSec": 2753.8888,
+  "trainElapsedSec": 1379.0449,
+  "excludedDomains": [
+    "synthetic-v5"
+  ],
+  "dataStats": {
+    "totalPairs": 363085,
+    "filteredHeldoutTextRows": 62,
+    "filteredHeldoutPairRows": 0,
+    "excludedDomainRows": 145883,
+    "byDomainAndRing": {
+      "enron-edrm_ring0": 38147,
+      "enron-edrm_ring2": 50000,
+      "enron-edrm_ring3": 50000,
+      "se-sqa_ring0": 49985,
+      "se-sqa_ring1": 24994,
+      "se-sqa_ring2": 49972,
+      "se-sqa_ring3": 24987,
+      "ubuntu-irc_ring0": 25000,
+      "ubuntu-irc_ring2": 25000,
+      "ubuntu-irc_ring3": 25000
+    }
+  },
+  "valDataStats": {
+    "totalPairs": 7628,
+    "filteredHeldoutTextRows": 5341,
+    "filteredHeldoutPairRows": 352,
+    "excludedDomainRows": 6593,
+    "byDomainAndRing": {
+      "enron-edrm_ring0": 321,
+      "enron-edrm_ring2": 2000,
+      "enron-edrm_ring3": 2000,
+      "se-sqa_ring0": 123,
+      "se-sqa_ring1": 85,
+      "se-sqa_ring2": 52,
+      "se-sqa_ring3": 47,
+      "ubuntu-irc_ring0": 1000,
+      "ubuntu-irc_ring2": 1000,
+      "ubuntu-irc_ring3": 1000
+    }
+  },
+  "valCalibration": {
+    "thresholdSelection": "max-F1 sweep on held-out-filtered multi-domain validation pairs",
+    "valThreshold": 0.5008652210235596,
+    "overall": {
+      "pairs": 7628,
+      "positives": 1444,
+      "f1": 0.7208157524613221,
+      "precision": 0.7321428571428571,
+      "recall": 0.7098337950138505,
+      "threshold": 0.5008652210235596,
+      "prAuc": 0.7625222522069995
+    },
+    "perDomain": {
+      "enron-edrm": {
+        "pairs": 4321,
+        "positives": 321,
+        "f1": 0.8244274809160306,
+        "precision": 0.8083832335329342,
+        "recall": 0.8411214953271028,
+        "threshold": 0.5164213180541992,
+        "prAuc": 0.8532125987769642
+      },
+      "se-sqa": {
+        "pairs": 307,
+        "positives": 123,
+        "f1": 0.7152317880794702,
+        "precision": 0.6033519553072626,
+        "recall": 0.8780487804878049,
+        "threshold": 0.29258567094802856,
+        "prAuc": 0.7538129438283809
+      },
+      "ubuntu-irc": {
+        "pairs": 3000,
+        "positives": 1000,
+        "f1": 0.6962962962962963,
+        "precision": 0.6878048780487804,
+        "recall": 0.705,
+        "threshold": 0.48943784832954407,
+        "prAuc": 0.7734468231316438
+      }
+    },
+    "scoreSaturation": {
+      "eq_1_0": 0.00013109596224436288,
+      "ge_0_99": 0.037231253277399054,
+      "negatives_ge_0_95": 0.0048512289780077615
+    },
+    "elapsedSec": 96.9788
+  },
+  "trainingHyperparameters": {
+    "epochs": 12,
+    "stepsPerEpoch": null,
+    "batchSize": 256,
+    "lrHeads": 0.001,
+    "numThreads": 4
+  },
+  "inputSha256s": {
+    "synthetic-v5:train.jsonl.gz": "384d5a4020c08f4c58f4bd4cd333ab116a49d4e8c92953a665288b68c18aba69",
+    "ring-diet:train.jsonl": "8845a27586b626cdb42643454051e99a8f9d3a96c23b6b8b637a28def48c250a",
+    "val:synthetic-v5:eval.jsonl": "eef7e4b1c0be242e8531157c31af170dea4d99dd8a1ac6d816e7640c25d6b0c9",
+    "val:ring-diet:eval.jsonl": "c57b19a989b28d4c1cef84f4bd64b50eb574e678bbe0572054f89df4509d71e4",
+    "heldout:heldout-eval.jsonl": "e3bfcdbaf4e86adb5ef21a13b59767a4366fb9a700406933df43e7b2cac0bac9",
+    "heldout:eval.jsonl": "ec7d474c58d233b36f825602ba709760301fe988cb3e65afe5fedf31841acb42",
+    "heldout:heldout_test_eval.jsonl": "4ebd5b4e277f565db838b65c4a81af15588a8333d66e87bc2ba9791923e0350f",
+    "heldout:test_eval_pairs.jsonl": "7837665ee663f695a80a6022c1daced1ee05eb3c56577a1e0d20deb7207b2247"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "backboneRank": 0.2894916193676263,
+      "crossclr": 2.188994331001314,
+      "evidence": 4.185146850845969,
+      "linkBce": 0.3969662219223135,
+      "logitReg": 0.0013696737302516758,
+      "loss": 2.8509810160183187,
+      "ringMargin": 1.4958188180678844
+    },
+    {
+      "epoch": 2,
+      "backboneRank": 0.28974442191825145,
+      "crossclr": 2.0851286294505536,
+      "evidence": 4.207828898037812,
+      "linkBce": 0.3289234466060148,
+      "logitReg": 0.00179747161318012,
+      "loss": 2.5669920565121958,
+      "ringMargin": 0.9323497077820591
+    },
+    {
+      "epoch": 3,
+      "backboneRank": 0.2917059046895003,
+      "crossclr": 2.065361321265649,
+      "evidence": 4.205356853911345,
+      "linkBce": 0.2966107377181653,
+      "logitReg": 0.0019948847484869787,
+      "loss": 2.4686327712768747,
+      "ringMargin": 0.7444953979402048
+    },
+    {
+      "epoch": 4,
+      "backboneRank": 0.28881824423394736,
+      "crossclr": 2.0596137391121894,
+      "evidence": 4.200427431668183,
+      "linkBce": 0.2709513029537817,
+      "logitReg": 0.002152344930062276,
+      "loss": 2.399162242551631,
+      "ringMargin": 0.6132055309483977
+    },
+    {
+      "epoch": 5,
+      "backboneRank": 0.2843240179168617,
+      "crossclr": 2.052429335182683,
+      "evidence": 4.194595354673985,
+      "linkBce": 0.24823926604933413,
+      "logitReg": 0.0022901075467394007,
+      "loss": 2.338239463717688,
+      "ringMargin": 0.5049844222406392
+    },
+    {
+      "epoch": 6,
+      "backboneRank": 0.2856399253670464,
+      "crossclr": 2.0503788370526514,
+      "evidence": 4.196867067547474,
+      "linkBce": 0.2289233401428204,
+      "logitReg": 0.00244057973852029,
+      "loss": 2.293081995809237,
+      "ringMargin": 0.4191507849782098
+    },
+    {
+      "epoch": 7,
+      "backboneRank": 0.2766843891099818,
+      "crossclr": 2.0445228402914504,
+      "evidence": 4.1937286091454,
+      "linkBce": 0.21449596211261843,
+      "logitReg": 0.002548261737851498,
+      "loss": 2.2553071069281785,
+      "ringMargin": 0.3602820572535588
+    },
+    {
+      "epoch": 8,
+      "backboneRank": 0.2708251462465261,
+      "crossclr": 2.0405507060900088,
+      "evidence": 4.190161614542014,
+      "linkBce": 0.20113097502995944,
+      "logitReg": 0.0026704115709335723,
+      "loss": 2.2219673273685694,
+      "ringMargin": 0.30717319088843364
+    },
+    {
+      "epoch": 9,
+      "backboneRank": 0.2654164693909301,
+      "crossclr": 2.0410766756542955,
+      "evidence": 4.1936399730593905,
+      "linkBce": 0.18999701235718233,
+      "logitReg": 0.0027866579270879105,
+      "loss": 2.198145850644678,
+      "ringMargin": 0.2658057087693345
+    },
+    {
+      "epoch": 10,
+      "backboneRank": 0.25982751656986003,
+      "crossclr": 2.0370426734232683,
+      "evidence": 4.190787797064657,
+      "linkBce": 0.1815317001191144,
+      "logitReg": 0.002885268945986495,
+      "loss": 2.176329276298689,
+      "ringMargin": 0.23425504652677248
+    },
+    {
+      "epoch": 11,
+      "backboneRank": 0.25424994491119246,
+      "crossclr": 2.03708615658238,
+      "evidence": 4.190560721044212,
+      "linkBce": 0.17356626881065287,
+      "logitReg": 0.002962982255699753,
+      "loss": 2.1588519857705517,
+      "ringMargin": 0.20701668433221979
+    },
+    {
+      "epoch": 12,
+      "backboneRank": 0.24705176777975374,
+      "crossclr": 2.0292613750934936,
+      "evidence": 4.186510199320962,
+      "linkBce": 0.16695845122917052,
+      "logitReg": 0.003043914294768274,
+      "loss": 2.1387689956375517,
+      "ringMargin": 0.1835697986321682
+    }
+  ],
+  "determinismSha256": "963a2e88b6945a6c5b65714df3e7e818c626b19963d79a99ccba76e76929b98e",
+  "payloadSha256": "3410d5bcf6c4cd195f7f6307d9b60bb66293598c4149d2fad878ccdbda13a663"
+}
