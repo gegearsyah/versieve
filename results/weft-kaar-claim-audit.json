@@ -1,8 +1,8 @@
 {
   "kind": "weft-kaar-claim-audit-v1",
-  "runId": "2d936a026fbec9e88c06c6f25e668b1eb5c9bec000a579f0d35ddce67ca12458",
+  "runId": "c4867bf36d88296dfcc1cacf7d3ee01179f3d94064148d6c19a4f2f5057ea2ab",
   "manuscript": "paper/versieve-knowledge-as-a-ring.tex",
-  "manuscriptSha256": "b5ca4306bb92830ebbbeeb6491c296fb5c7ebee02c92c22f7ed665f9bf3d2d27",
+  "manuscriptSha256": "436b46697854308a1c990ed49c84cab659034fd3b04bfae5931b5bd4045d2403",
   "claimCount": 53,
   "verdicts": [
     {
@@ -387,9 +387,9 @@
     "results/weft-public-multihop-bench-gpu-k5/per-hop-musique-answer-q2417.json": "0f9e5a21a874559d07c2f4340b3f6a12648a5e9aea4e7058552cd8f90ef3ea46"
   },
   "styleSweep": {
-    "linesScanned": 684,
+    "linesScanned": 688,
     "bannedRulesChecked": 8,
     "hits": []
   },
-  "createdAt": "2026-12-12T14:01:53.702Z"
+  "createdAt": "2026-12-12T14:06:54.771Z"
 }
