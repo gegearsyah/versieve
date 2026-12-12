@@ -1,0 +1,683 @@
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
+
+% Let floats place densely instead of stranding on near-empty float pages
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage[accepted]{mlsys2025}
+
+\makeatletter
+\renewcommand{\mlsys@appearing}{Copyright 2026 by the author.}
+\renewcommand{\Notice@String}{\mlsys@appearing}
+\makeatother
+
+\hypersetup{
+  pdftitle={Knowledge as a Ring: Concentric Representation and Retrieval},
+  pdfauthor={Gege Ardiyansyah},
+  pdfsubject={Systems for Machine Learning}
+}
+
+\newcommand{\receipt}[1]{\path{#1}}
+
+\begin{document}
+
+\twocolumn[
+\mlsystitle{Knowledge as a Ring: Concentric Representation and Retrieval}
+
+\begin{mlsysauthorlist}
+\textbf{Gege Ardiyansyah}
+\end{mlsysauthorlist}
+
+\mlsystitlerunning{Knowledge as a Ring: Concentric Representation and Retrieval}
+
+\vskip 0.3in
+
+\begin{abstract}
+Retrieval pipelines inherit a flat layout: streams and multi-source records are cut into positional or adjacent-similarity chunks, so an opening unit such as a posted symptom or question and its closing counterpart such as an accepted fix share few words and land far apart in the ranking. This paper studies \emph{knowledge as a ring}: related source units are stored losslessly, verbatim and without generated prose as concentric twin shells around a central pivot $X$ ($A$-$B$-$X$-$B'$-$A'$), so hitting an opening shell addresses its closing counterpart and pivot at fixed offsets, and deleting one unit rebuilds only the rings that hold it. On two thread-like corpora compiled automatically with zero training on the evaluation corpora, concentric ring compilation reaches $92.49\%$ any-answer recall at four results on Stack Exchange against $73.99\%$ for semantic-passage chunking and $48.21\%$ for Okapi BM25, and $25.68\%$ closing-fix recall on Ubuntu IRC against $6.08\%$ and $3.38\%$. Holding the clusters, the unit multiset and the walk fixed while changing only the internal order, the ring order leads chronological and randomized packing on both corpora at four results ($0.9249$ against $0.8855$ and $0.8046$ to $0.8775$; $0.2568$ against $0.1047$ and $0.1554$ to $0.2399$), with chronological packing drawing level only at six results on Stack Exchange ($0.9376$ against $0.9364$). On a $21{,}100$-passage MuSiQue open pool, the ring walk lifts every tested zero-training proposer except BM25 with RM3, whose gain is not established, including Okapi BM25 ($0.1324 \to 0.2482$) and a zero-shot cross-encoder re-ranker ($0.2660 \to 0.3558$). Under a fixed $1.5$B reader over that pool, ring context yields more exact-match answers than flat retrieval at matched three- and five-passage budgets ($0.1336$ against $0.1034$; $0.1398$ against $0.1005$), a two-hop effect with no difference established on three- and four-hop questions. On document corpora whose links are declared in their own headers, the same closure rule trails flat cosine, so the ring is claimed as a layout for thread-like structure, not for general document organization. All measured claims are verified against SHA-256-pinned receipts; withdrawing a stored unit is a byte-verified edit of the rings ($0.62$\,ms, $0$ LLM tokens, $0.0\%$ residual leakage).
+\end{abstract}
+]
+
+\section{Introduction}
+\label{sec:intro}
+
+Counterpart retrieval asks a question that flat pipelining cannot answer directly: whoever holds the opening of a relationship should be able to reach its closing end. In a support forum, the posted symptom $A$ and the accepted fix $A'$ are bound by an exchange, not by shared wording; in multi-hop question answering \citep{trivedi2022musique}, the passages that support a question are connected by events, not by vocabulary. Retrieval pipelines cut every stream into chunks at fixed token windows or at adjacent-similarity valleys, and both cuts are positional: they are made before any query exists \citep{liu2024lostinmiddle,gabin2026lostinevidence,gunther2025latechunking}. Wherever a cut falls, it severs the opening from its closing counterpart at index time, before retrieval begins (Figure~\ref{fig:arch}).
+
+Existing repairs pay for that cut elsewhere. Query-rewriting methods such as HyDE \citep{gao2023hyde} call a generative model on every query. Long-context pooling \citep{gunther2025latechunking} widens the context an embedding sees inside one document and still cannot join counterparts written in separate files. Hierarchical and graph summarizers such as RAPTOR \citep{sarthi2024raptor} and GraphRAG \citep{edge2024graphrag} insert generated summary prose above the corpus, while parametric and latent memory models such as MeMo \citep{quek2026memo}, Hierarchical Memories \citep{pouransari2026hierarchical}, and Cartridges \citep{eyuboglu2025cartridges} distill corpus facts into weights or synthetic KV states. Generated summaries and adapted weights retain paraphrased traces of every record they absorbed, so withdrawing one source record means regenerating summaries or retraining weights, while per-query chunk reordering disrupts KV prefix reuse \citep{zheng2024sglang,jin2024ragcache,yao2025cacheblend,lu2025turborag,gim2024promptcache}. Cross-encoder re-ranking in the sentence-transformers family \citep{reimers2019sbert} reorders a candidate pool at query time and leaves the stored layout unchanged. What remains open is a stored layout in which an opening and its closing counterpart address each other by position, so that retrieval needs no query-time generation and deletion edits bytes instead of weights.
+
+Deleting records from a retrieval system is itself an active line of work, and this paper does not claim otherwise. Prior studies expose what stored passages and vectors reveal \citep{anderson2024ismydata}, ask how unlearning applies to retrieval-augmented generation \citep{wang2024unlearning}, show that soft-deleted vectors stay recoverable in graph-based indexes and propose key rotation with a signed deletion record \citep{chakraborttii2026ghost}, and propose how deletion in such indexes should be evaluated \citep{yamashita2025evaluate}. Lightfoot \citep{allu2026lightfoot} removes documents from a graph RAG index without model calls, HippoRAG \citep{gutierrez2024hipporag} and HippoRAG 2 \citep{gutierrez2025hipporag2} document passage removal, and RUVA \citep{conte2026ruva} replaces vector memory with an inspectable graph so that facts can be redacted precisely. What this paper adds is a side-by-side measurement of what the stored artifact retains after a withdrawal for three layouts, summary trees, parametric adapters and verbatim rings, under one lifecycle.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_kaar_arch.pdf}
+\caption{Comparison of flat chunked retrieval and summary trees (top) against embedded zero-database concentric ring compilation and mirror-latch serving (bottom). Metrics trace directly to committed receipts: \receipt{results/weft-v2-quran-symmetry-probe/receipt.json}, \receipt{results/weft-v2-prefix-cache-bench/receipt.json}, \receipt{results/weft-v2-encoder-onnx/receipt.json}, and \receipt{results/weft-lifecycle-bench/receipt.json}.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_kaar_pipeline.pdf}
+\caption{The ring pipeline in six steps. (1) Source documents become verbatim units that keep their role and source; orange, blue and teal edges mark opening, closing and pivot units. (2) Named-entity and procedural anchors shared across units, plus dense scores, propose candidate pairs. (3) Every proposed pair receives a score $s$ and a trap penalty $\ell$. (4) A trap pair is rejected, and a low-overlap opening and closing pair is admitted through a shared witness $X$ (Definition~\ref{def:closure}). (5) Admitted units serialize as concentric shells around the pivot; the mirror map addresses counterpart positions, and the fold yields a causal reading order from the same stored bytes (Definition~\ref{def:ring}). (6) Withdrawing one unit rebuilds only the rings that hold it and carries every other ring over byte for byte (Proposition~\ref{prop:withdrawal}). The figure is schematic and prints no measured value.}
+\label{fig:pipeline}
+\end{figure*}
+
+This paper studies an embedded, zero-external-database storage and retrieval engine (zero Neo4j, zero LLM indexing calls, $<30$\,MB quantized client model) built on four interlocking parts (Figure~\ref{fig:pipeline}). A dual-substrate zero-training graph judge proposes candidates with a compact frozen universal encoder and judges cross-source counterparts with an in-process bipartite graph over named entities and procedural anchors, gated by an unsupervised percolation rule so that zero-anchor queries suffer zero regression. Pivot-witnessed concentric closure admits opposite-pole units $(A, A')$ through a shared high-centrality witness $X$ even when surface similarity $\cos(A, A')$ is near zero, subject to syntactic negation and directional-swap guards, and serializes verified clusters losslessly as $A$-$B$-$X$-$B'$-$A'$ with an $O(|U|)$ zero-copy causal fold view (\texttt{foldRingForCausalView}). Matching an opening unit addresses its closing counterpart and pivot at fixed offsets without a query-time LLM call, and the same dual-substrate walk over an open passage pool is proposer-agnostic: it seeds from any lexical or dense ranking. Because every source unit lives verbatim inside bounded ring documents with no synthetic roll-up prose, withdrawing a record executes as a local, byte-verified edit of only the affected rings.
+
+The structural motif originates in classical readings of Qur'anic composition (\emph{na\d{z}m}) and broader literary ring composition \citep{douglas2007thinking,farrin2014structure}, in which paired passages (\emph{zawjayn}, Qur'an 51:49) correspond across a text by complement, contrast, or premise-to-conclusion around a central pillar (\emph{'am\=ud}), and distant passages address the same theme across chapters (\emph{tan\=asub}); the twin shells and the pivot take their name and their shape from that source. Section~\ref{sec:representation} reports read-only statistical and blind-judge probes of the literary hypothesis, recording a macro-section null alongside a clause-scale signal in verse 2:255, and every systems claim rests solely on its measured engineering benchmarks.
+
+The evidence comes entirely from corpora and pools the models never trained or tuned on, and it measures the layout against the strongest zero-training alternatives it could be mistaken for. On two thread-like corpora, automatic ring compilation recovered an opening's closing counterpart at higher recall than semantic-passage chunking, positional windows, flat cosine, Okapi BM25, and a zero-shot cross-encoder re-ranker over the same candidate pools (Section~\ref{sec:retrieval}). Holding the compiled clusters, the unit multiset and the walk fixed and changing only the internal order of the stored documents separated ring order from packing alone, as an early-slot effect on both corpora (Section~\ref{sec:retrieval}). Applying the same walk over the full $21{,}100$-passage MuSiQue open pool lifted every lexical, dense and cross-encoder proposer beside the strongest baseline of each family, with the single exception of BM25 with RM3, where the gain is not established (Section~\ref{sec:retrieval}). A fixed $1.5$B reader answered more questions exactly on ring context than on flat context at matched three- and five-passage budgets, in proportion to how many gold passages a two-hop question needs (Section~\ref{sec:retrieval}). On document corpora whose links are declared in their own headers, $510$ contracts and $748$ Python Enhancement Proposals, adding provenance links to strict closure changed no retrieved set and the closure arms trailed flat cosine, so the ring claim is stated for thread-like structure, forum threads, interleaved chat, and multi-unit email-style threads, and not for general document organization (Section~\ref{sec:failures}).
+
+\paragraph{Scope of claims.}
+Sentence bi-encoders, late-interaction token alignment, personalized PageRank over entity graphs, prefix caching, and literary ring composition are established prior art, differentiated in Section~\ref{sec:related}. This paper contributes the measured combination of dual-substrate zero-training graph judging, pivot-witnessed concentric compilation, zero-copy causal folding, and unified mutable-lifecycle evaluation inside a $<30$\,MB zero-database client engine, audited mechanically over $53$ traced claims (Section~\ref{sec:audit}).
+
+\paragraph{Primary claim.}
+The paper makes one primary claim: storing verbatim source units as concentric rings around a shared pivot keeps an opening unit and its closing counterpart reachable from each other when the two share few words, and lets one unit be withdrawn by rebuilding only the rings that hold it. Passage-level retrieval and the audit of stored bytes after a withdrawal are the evidence for it, on thread-like corpora. Answer accuracy is secondary evidence, measured at matched three- and five-passage budgets, where it holds on two-hop questions and no difference is established on three- or four-hop questions.
+
+\section{Related Work}
+\label{sec:related}
+
+Table~\ref{tab:prior-art} positions concentric ring representation, dual-substrate zero-training judging, and mutable lifecycle durability relative to fifteen adjacent families across retrieval benchmarks, chunking, graph RAG, deletion in retrieval indexes, KV-cache serving, parametric memories, and out-of-distribution transfer.
+
+\begin{table*}[t]
+\caption{Differentiation against fifteen prior families in retrieval, chunking, graph memory, deletion in retrieval indexes, KV-cache serving, parametric adaptation, and OOD transfer. Statements in the right column describe architectural properties measured in Sections~\ref{sec:diagnosis} through~\ref{sec:retrieval}.}
+\label{tab:prior-art}
+\vskip 0.06in
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{0.23\textwidth}p{0.34\textwidth}p{0.38\textwidth}}
+\toprule
+\textbf{Family} & \textbf{Stored Artifact or Mechanism} & \textbf{How Concentric Rings Differ} \\
+\midrule
+Zero-shot and reasoning IR benchmarks: BEIR \citep{thakur2021beir}; CQADupStack \citep{hoogeveen2015cqadupstack}; BRIGHT \citep{su2025bright} & Query-to-passage, duplicate-question, and reasoning-intensive retrieval pools evaluated zero-shot & Complements reasoning-heavy retrieval with overlap-stratified cross-source counterpart closure and mutable lifecycle audits \\
+Hypothetical expansion: HyDE \citep{gao2023hyde} & Per-query LLM-generated hypothetical answer embedded at search time & Binds opening $A$ and closing $A'$ in the stored ring layout so counterpart retrieval needs zero query-time LLM calls \\
+Contextual and semantic chunking: Late Chunking \citep{gunther2025latechunking}; semantic passage splitting & Long-context pooling or adjacent-sentence cosine valley cuts inside one stream & Joins opposite-pole units across authors and files around a pivot $X$, avoiding discourse-valley splits that sever $A$ from $A'$ \\
+Hierarchical summary trees: RAPTOR \citep{sarthi2024raptor} & Multi-layer LLM-generated abstractive cluster summaries & Stores verbatim source units only (\texttt{unitMultisetEqual}); avoids $83.3\%$--$100\%$ leaf-delete ghost leakage and $248$K-token cascade rebuilds \\
+Community and open-IE GraphRAG: GraphRAG \citep{edge2024graphrag}; HippoRAG \citep{gutierrez2024hipporag} and HippoRAG 2 \citep{gutierrez2025hipporag2} & LLM-extracted open-IE triples, community summaries, or external graph stores & Runs an embedded zero-Neo4j dual-substrate graph with zero LLM indexing calls and lossless concentric compilation \\
+Deletion in retrieval indexes: membership exposure \citep{anderson2024ismydata}; unlearning for RAG \citep{wang2024unlearning}; Ghost Vectors \citep{chakraborttii2026ghost}; deletion evaluation for graph ANN \citep{yamashita2025evaluate}; RUVA \citep{conte2026ruva} & Detects, unlearns, hides by key rotation, or redacts records already stored in an index or model & Measures what the stored bytes retain after a withdrawal across summary trees, adapters and rings, and reports untouched documents as byte-identical rather than inaccessible \\
+Exact-deletion GraphRAG: Lightfoot \citep{allu2026lightfoot} & Model-free exact document deletion in a graph RAG index ($10\%$ of an $11{,}402$-passage corpus in $14$\,s), equal to a rebuild from surviving passages & Extends exact zero-LLM withdrawal with concentric mirror-latch offsets, static prefix-cache survival ($99.33\%$), and causal view folding \\
+Parametric corpus memories: MeMo \citep{quek2026memo}; Hierarchical Memories \citep{pouransari2026hierarchical} & Corpus facts distilled into dedicated weights or hierarchical memory layers via training & Keeps records external as lossless rings for $0.62$\,ms withdrawal, avoiding $+0.4419$\,bpt withdrawn-thread memorization in LoRA \\
+KV-distilled context: Cartridges \citep{eyuboglu2025cartridges} & Offline self-study optimization of compact synthetic KV caches per corpus & Reuses standard unmodified RadixAttention KV blocks over verbatim ring prefixes with zero self-study distillation or re-training on delete \\
+KV-cache RAG serving: SGLang \citep{zheng2024sglang}; RAGCache \citep{jin2024ragcache}; CacheBlend \citep{yao2025cacheblend}; TurboRAG \citep{lu2025turborag}; Prompt Cache \citep{gim2024promptcache} & Prefix trees, GPU/host KV trees, selective cross-chunk recomputation, offline chunk KV, or modular attention reuse & Compiles static cluster ring documents so standard prefix trees achieve $99.33\%$ post-withdrawal warm block survival without custom kernels \\
+Cross-document pretraining and context order: In-Context Pretraining \citep{shi2024incontext}; Lost in the Middle \citep{liu2024lostinmiddle}; document-position effects \citep{gabin2026lostinevidence} & Graph-ordered pretraining sequences; per-query edge placement for long context & Separates static center-pivot storage for $O(1)$ retrieval from an $O(|U|)$ zero-copy causal fold for left-to-right conditioning \\
+Late token interaction: ColBERT \citep{khattab2020colbert}; S-BERT \citep{reimers2019sbert} & Token-level MaxSim or pooled Siamese dense encoders & Uses frozen pooled encoders ($<30$\,MB int4 ONNX) to propose candidates while the dual-substrate graph judges links \\
+Distributed attention: Ring Attention \citep{liu2024ringattention} & Device-ring communication of query-key-value blocks across accelerators & Shares only the word ``ring''; operates on corpus representation and retrieval layout rather than distributed attention \\
+OOD fine-tuning distortion: WiSE-FT \citep{wortsman2022wiseft}; LP-FT \citep{kumar2022finetuning}; Model Soups \citep{wortsman2022soups} & Weight averaging and staged probing to reduce OOD accuracy drops & Measures the analogous OOD drop in small pairwise sentence linkers fine-tuned on single-domain pair sets ($0.607 < 0.731$) and replaces them with zero-training graph judging \\
+Literary ring composition \citep{douglas2007thinking,farrin2014structure}; computational chiasmus detection \citep{mcgovern2025chiasmus} & Paired chiasmic sections around a central pivot in classical texts, detected or annotated post hoc & Operationalizes pivot (\emph{'am\=ud}) and twin-shell (\emph{zawjayn}) addressing as a data structure; reports macro-scale nulls \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Diagnosis: Why Single-Corpus Linkers Hit the Wall}
+\label{sec:diagnosis}
+
+A ring index is bounded by the accuracy of the clusters fed into it. Before testing generalist models or graph judges, we audit two existing single-corpus specialists on CPU across $11{,}496{,}197$ and $35{,}657{,}368$ exhaustive candidate pairs together, $47{,}153{,}565$ in total (\receipt{results/weft-v2-saturation-diagnosis/receipt.json}) and across a four-corpus zero-shot matrix (\receipt{results/weft-v2-zeroshot-matrix/receipt.json}), plotted in Figure~\ref{fig:saturation}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_kaar_saturation_zeroshot.pdf}
+\caption{Diagnostic baseline measurements. Panel (a): share of same-theme negative pairs scoring at or above $0.95$ and $0.50$ on curated training negatives ($889$ pairs) versus exhaustive unseen same-theme negatives ($11.24$M pairs) for the synthetic-estate specialist, compared against the Stack Exchange specialist ($415$K eval negatives). Panel (b): zero-shot pairwise PR-AUC across four corpora before multi-relation training. Traces: \receipt{results/weft-v2-saturation-diagnosis/receipt.json} and \receipt{results/weft-v2-zeroshot-matrix/receipt.json}.}
+\label{fig:saturation}
+\end{figure*}
+
+\paragraph{Shortcut saturation on synthetic estates.}
+When the synthetic-estate specialist (\texttt{W5-v5}) scores all $11{,}496{,}197$ candidate pairs across four organization profiles ($252{,}830$ true links and $11{,}243{,}367$ non-links), $3{,}987{,}575$ negatives ($35.5\%$) receive the exact ceiling probability of $1.0$, and the median negative score is $0.9999955$. At threshold $0.95$, $97.7\%$ of accepted pairs are false merges. Comparing the $889$ curated same-theme negatives used during training against $11{,}242{,}065$ unseen exhaustive same-theme negatives isolates why: only $0.22\%$ of curated negatives clear $0.95$ ($26.3\%$ clear $0.50$), whereas $76.7\%$ of exhaustive same-theme negatives clear $0.95$ ($92.3\%$ clear $0.50$). Curated sampling left the surrounding within-theme boundary unlearned (\texttt{reading\_a\_narrow\_curated\_boundary}).
+
+\paragraph{Asymmetric failure of the forum specialist.}
+The Stack Exchange specialist (\texttt{SE2}), trained with broader cross-thread negatives, avoids global saturation over $35{,}657{,}368$ pairs (mean negative score $0.121$, with $0.06\%$ at $1.0$), yet fails to transfer across domains (Table~\ref{tab:crossdomain}): on held-out synthetic estates its PR-AUC falls to $0.263$, below the $0.315$ achieved by its own frozen \texttt{all-MiniLM-L6-v2} base encoder \citep{wang2020minilm,reimers2019sbert}.
+
+\begin{table*}[t]
+\caption{Pairwise linking PR-AUC across in-domain, leave-one-corpus-out (LOCO, starred columns where bold entries mark models trained without that corpus), and unseen evaluation sets. ``+ SWE-bench basis'' adds $14{,}250$ issue-to-patch pairs from disjoint repositories while keeping the $12$ SWE-bench Lite test repositories unseen. Traces: \receipt{results/weft-v2-zeroshot-matrix/receipt.json}, \receipt{results/weft-v2-loco/synthetic-v5/matrix-receipt.json}, \receipt{results/weft-v2-loco/se-sqa/matrix-receipt.json}, \receipt{results/weft-6r/primary-matrix.json}, \receipt{results/weft-6r/with-swebench-matrix.json}, \receipt{results/weft-6r/loco-no-se-matrix.json}, \receipt{results/weft-6r/loco-no-estates-matrix.json}, \receipt{results/weft-6r-ood/ep1-soup3-matrix.json}, \receipt{results/weft-6r-ood/encoder-swap-folds-gte-receipt.json}, and \receipt{results/weft-6r-ood/encoder-swap-receipt.json}.}
+\label{tab:crossdomain}
+\vskip 0.06in
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Scorer} & \textbf{Supervision} & \textbf{Estates$^{*}$} & \textbf{SE$^{*}$} & \textbf{IRC} & \textbf{SWE-bench} & \textbf{PAWS-X} & \textbf{Twitter} \\
+\midrule
+BM25 & none & 0.220 & 0.564 & 0.687 & 0.720 & -- & -- \\
+MiniLM-L6 cosine & none & 0.315 & 0.731 & 0.685 & 0.758 & 0.591 & 0.679 \\
+gte-modernbert-base cosine & none & 0.314 & 0.803 & -- & -- & 0.622 & 0.771 \\
+Estate specialist (W5-v5) & estates & 0.888 & 0.313 & 0.374 & 0.356 & -- & -- \\
+Forum specialist (SE2) & SE & 0.263 & 0.772 & 0.638 & 0.656 & -- & -- \\
+\midrule
+Weft v2 (frozen base + MLP) & 4 corpora & 0.842 & 0.783 & 0.748 & 0.623 & -- & -- \\
+Weft v2, estates removed & 3 corpora & \textbf{0.260} & 0.766 & 0.699 & 0.646 & -- & -- \\
+Weft v2, SE removed & 3 corpora & 0.857 & \textbf{0.616} & 0.698 & 0.587 & -- & -- \\
+\midrule
+Weft-6R (primary, $20.14$\,MB int4) & 5 buckets & 0.923 & 0.827 & 0.792 & 0.625 & 0.476 & 0.598 \\
+Weft-6R + SWE-bench basis & 6 buckets & 0.922 & 0.827 & 0.795 & \textbf{0.852} & 0.472 & 0.586 \\
+Weft-6R, estates removed & no estates & \textbf{0.243} & 0.827 & 0.806 & 0.672 & 0.474 & 0.625 \\
+Weft-6R, SE removed & no SE & 0.911 & \textbf{0.466} & 0.813 & 0.627 & 0.480 & 0.598 \\
+Weft-6R, SE removed (1-ep 3-seed soup) & no SE & 0.679 & \textbf{0.607} & 0.807 & 0.719 & 0.454 & 0.689 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Supervised Multi-Relation Linkers and Their Transfer Limit}
+\label{sec:linker}
+
+\paragraph{Multi-corpus MLP versus six-relation late interaction.}
+Training a multilayer head over frozen \texttt{all-MiniLM-L6-v2} on $508{,}968$ ring-sampled pairs across four domains (\textbf{Weft v2}, $231{,}950$ unique texts, $12$ epochs in $926.1$\,s on CPU, validation F1 $0.829$ at threshold $0.509$; \receipt{results/weft-v2-generalist-training/receipt.json}) lifts all four trained corpora simultaneously ($0.842$ Estates, $0.783$ SE, $0.748$ IRC) while still falling below the frozen encoder when either Estates ($0.260$) or Stack Exchange ($0.616$) is held out.
+
+To test whether richer interaction and explicit relation typing overcome that ceiling within a sub-$30$\,MB client artifact, \textbf{Weft-6R} (\receipt{results/weft-6r/primary-training.json}) unfreezes the top three MiniLM layers under an $L_2$-SP anchor penalty of weight $0.005$ \citep{li2018l2sp}, adds a projected token-to-token bidirectional MaxSim alignment vector \citep{khattab2020colbert} with a cross-attended residual, and routes pairs across six typed relation heads (equivalence, problem-to-resolution, entailment, multi-hop bridge, revision, and discourse thread) plus a lexical-inversion gate. Trained on $158{,}786$ pairs ($5{,}959$ validation pairs) in $1{,}024.4$\,s on one RTX 4070 Laptop GPU ($8$\,GB) and exported to a single $20{,}138{,}773$-byte int4 ONNX file (maximum probability deviation $0.0412$ from fp32), Weft-6R reaches $0.923$ on Estates, $0.827$ on Stack Exchange, $0.792$ on Ubuntu IRC \citep{kummerfeld2019ubuntu}, $0.929$ on Enron EDRM, and $0.928$ on MuSiQue \citep{trivedi2022musique}. Moreover, adding $14{,}250$ issue-to-patch pairs from non-test repositories ($173{,}036$ total training pairs; \receipt{results/weft-6r/with-swebench-training.json}) raises PR-AUC across the twelve unseen repositories of SWE-bench Lite \citep{jimenez2024swebench} from $0.625$ to $0.8522$, beating frozen MiniLM ($0.758$) by $9.4$ percentage points without hurting Estates ($0.9224$), Stack Exchange ($0.8273$), Ubuntu IRC ($0.7945$), or Enron ($0.9329$). A $20.14$\,MB model therefore has ample capacity to hold six distinct relation types and generalize across unseen software repositories \emph{once that relation type is represented in training}.
+
+\begin{table*}[t]
+\caption{Leave-one-corpus-out ablation sweep for Weft-6R with Stack Exchange excluded from training. PAWS-X \citep{yang2019pawsx} and Twitter SemEval 2015 \citep{xu2015semeval} are locked adversarial canaries never used in training or threshold selection. Traces: \receipt{results/weft-6r/loco-no-se-matrix.json} and matching \texttt{*-matrix.json} files in \receipt{results/weft-6r-ood/}.}
+\label{tab:sweep}
+\vskip 0.06in
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Variant (Stack Exchange excluded)} & \textbf{SE$^{*}$} & \textbf{Estates} & \textbf{Ubuntu IRC} & \textbf{SWE-bench} & \textbf{PAWS-X} & \textbf{Twitter} \\
+\midrule
+MiniLM-L6 cosine, untrained & 0.731 & 0.315 & 0.685 & 0.758 & 0.591 & 0.679 \\
+\midrule
+Weft-6R, three epochs (reference) & 0.466 & 0.911 & 0.813 & 0.627 & 0.480 & 0.598 \\
+Anchor weight $0.05$ / $0.50$ & 0.360 / 0.313 & 0.908 / 0.900 & 0.815 / 0.809 & 0.595 / 0.485 & 0.479 / 0.476 & 0.585 / 0.603 \\
+One unfrozen layer & 0.346 & 0.910 & 0.800 & 0.624 & 0.473 & 0.603 \\
+Head-only frozen / head-then-backbone & 0.350 / 0.346 & 0.747 / 0.900 & 0.780 / 0.822 & 0.580 / 0.618 & 0.504 / 0.485 & 0.681 / 0.671 \\
+Two epochs & 0.461 & 0.903 & 0.827 & 0.632 & 0.473 & 0.629 \\
+One epoch (seeds 1 / 2 / 3) & 0.506 / 0.527 / 0.525 & 0.820 / 0.805 / 0.783 & 0.819 / 0.808 / 0.802 & 0.689 / 0.704 / 0.705 & 0.476 / 0.470 / 0.485 & 0.691 / 0.686 / 0.701 \\
+Quarter epoch / half epoch & 0.612 / 0.574 & 0.588 / 0.678 & 0.794 / 0.802 & 0.699 / 0.685 & 0.499 / 0.482 & 0.702 / 0.695 \\
+Three-seed weight soup, three epochs & 0.559 & 0.861 & 0.813 & 0.667 & 0.462 & 0.658 \\
+Three-seed weight soup, one epoch & 0.607 & 0.679 & 0.807 & 0.719 & 0.454 & 0.689 \\
+Weight interpolation with frozen base ($w{=}0.25$) & \textbf{0.628} & 0.698 & 0.775 & 0.712 & 0.445 & 0.565 \\
+Quarter same-theme negatives / low-sim negatives & 0.544 / 0.533 & 0.741 / 0.775 & 0.785 / 0.788 & 0.678 / 0.674 & 0.484 / 0.485 & 0.698 / 0.691 \\
+Plus Quora question pairs / 7 relations + direction & 0.447 / 0.451 & 0.926 / 0.919 & 0.810 / 0.830 & 0.610 / 0.619 & 0.461 / 0.472 & 0.532 / 0.372 \\
+all-MiniLM-L12-v2 / all-mpnet-base-v2 (1 epoch) & 0.422 / 0.419 & 0.760 / 0.864 & 0.791 / 0.828 & 0.723 / 0.653 & 0.487 / 0.493 & 0.700 / 0.709 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Why supervised pairwise training hurts unseen corpus families.}
+When an entire corpus family and its negative boundary definition are unseen, every supervised variant falls below its frozen encoder (Table~\ref{tab:sweep}). Across more than twenty runs with Stack Exchange removed, early stopping at a quarter epoch ($0.612$), averaging three one-epoch seeds ($0.607$) \citep{wortsman2022soups}, and weight-space interpolation toward the frozen encoder ($0.628$ at $w{=}0.25$) \citep{wortsman2022wiseft} narrow the deficit only by retreating toward the pretrained weights while sacrificing Estates accuracy ($0.911 \to 0.588$ to $0.698$). Swapping in larger encoders confirms that capacity is not the cause: untrained \texttt{all-MiniLM-L12-v2} and \texttt{all-mpnet-base-v2} score $0.740$ and $0.735$ on held-out Stack Exchange, yet drop to $0.422$ and $0.419$ after one training epoch (\receipt{results/weft-6r-ood/l12-ep1-matrix.json}, \receipt{results/weft-6r-ood/mpnet-ep1-matrix.json}). By contrast, upgrading the \emph{untrained} encoder to \texttt{gte-modernbert-base} raises Stack Exchange PR-AUC to $0.803$ while matching MiniLM on Estates ($0.314$) and lifting PAWS-X to $0.622$ and Twitter to $0.771$ (\receipt{results/weft-6r-ood/encoder-swap-folds-gte-receipt.json}, \receipt{results/weft-6r-ood/encoder-swap-receipt.json}).
+
+Per-pair score decomposition (\receipt{results/weft-6r-ood/perpair-loco-no-se-se_eval.jsonl}, \receipt{results/weft-6r-ood/gates-receipt.json}) shows the exact mechanism: on held-out Stack Exchange, untrained MiniLM separates positives ($0.357$) from same-theme negatives ($0.157$) and cross-theme negatives ($0.084$), whereas Weft-6R inflates unseen same-theme negatives to $0.246$ ($65.4\%$ of the positive mean $0.376$), and assigns identical mean scores to PAWS-X paraphrases and word-swapped non-paraphrases ($0.678$ and $0.677$). Taking the per-pair maximum or mean of encoder and linker scores yields $0.510$ and $0.610$ ($0.677$ and $0.667$ with the seed soup), still below $0.731$. Label-free distribution gates fitted on two in-domain files select the specialist in-domain ($0.827$ SE, $0.923$ Estates) and revert to the frozen encoder on held-out folds and PAWS-X, preventing negative transfer without raising the unseen floor.
+
+\section{Embeddings Propose, Dual-Substrate Graphs Judge}
+\label{sec:graphjudge}
+
+To test whether low-overlap counterparts can be recovered with \emph{zero} customer training, we evaluate counterpart retrieval across two held-out corpora never used for training or tuning: $12$ CQADupStack subforums ($457{,}199$ passages, $13{,}145$ queries) \citep{hoogeveen2015cqadupstack} and the supporting Wikipedia paragraphs of MuSiQue development questions ($21{,}100$ passages, $6{,}404$ queries), stratified by query-to-counterpart word overlap (Table~\ref{tab:graphjudge}), followed by cross-format enterprise estates, corporate email threads, and unseen software repositories (Table~\ref{tab:enterprise}).
+
+\begin{table*}[t]
+\caption{Held-out counterpart retrieval (mean AP@100) across CQADupStack ($13{,}145$ queries over $457{,}199$ passages) and MuSiQue Wikipedia ($6{,}404$ queries over $21{,}100$ passages), split into the lowest-overlap quarter ($3{,}286$ SE queries; $1{,}601$ Wikipedia queries), highest-overlap half, and all queries. Zero parameters are trained on either benchmark. Traces: \receipt{results/weft-counterpart-bench-overlap/overlap-receipt.json}, \receipt{results/weft-counterpart-bench-lowov/receipt.json}, \receipt{results/weft-entity-judge-bench/receipt-musique-entity.json}, \receipt{results/weft-entity-judge-bench/receipt-musique-nn.json}, and \receipt{results/weft-dual-judge-bench/receipt-{musique,cqadupstack}.json}.}
+\label{tab:graphjudge}
+\vskip 0.06in
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{CQADupStack (how-to forums)}} & \multicolumn{3}{c}{\textbf{MuSiQue Wikipedia (entity-rich)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Scorer or Zero-Training Judge} & \textbf{Low Q1} & \textbf{High H2} & \textbf{All} & \textbf{Low Q1} & \textbf{High H2} & \textbf{All} \\
+\midrule
+BM25 & 0.0167 & 0.5157 & 0.2872 & 0.0121 & 0.1121 & 0.0667 \\
+Untrained MiniLM-L6 cosine & 0.1435 & 0.5206 & 0.3709 & 0.0140 & 0.0891 & 0.0551 \\
+\midrule
+Weft-6R (no SE) + encoder mix (3 seeds) & 0.129--0.132 & 0.534--0.541 & 0.370--0.373 & 0.0197 & 0.1306 & 0.075--0.080 \\
+Low-overlap pair oversampling + encoder mix & 0.1397 & \textbf{0.5484} & \textbf{0.3810} & -- & 0.0840 & 0.0523 \\
+Tatoeba translation pairs + encoder mix & 0.1345 & 0.5376 & 0.3728 & -- & 0.0796 & 0.0498 \\
+\midrule
+Entity graph v1, alone (0 training) & 0.0053 & 0.0341 & 0.0203 & 0.0392 & 0.1536 & 0.1040 \\
+Entity graph v1 + linked names (0 training) & 0.0049 & 0.0314 & 0.0188 & \textbf{0.0415} & 0.1547 & 0.1065 \\
+Entity graph v1 + top-50 mix (0 training) & 0.1347 & 0.5084 & 0.3590 & 0.0161 & 0.1104 & 0.0680 \\
+\midrule
+\textbf{P1: S1 union + percolation gate (0 training)} & 0.1435 & 0.5206 & 0.3709 & 0.0408 & 0.1649 & \textbf{0.1110} \\
+\textbf{P1+P2: Dual-Substrate v2 (0 training)} & \textbf{0.1466} & 0.5242 & 0.3737 & 0.0408 & \textbf{0.1650} & \textbf{0.1110} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Overlap stratification and the v1 entity-graph diagnosis.}
+On the lowest-overlap quarter of CQADupStack, BM25 collapses to $0.0167$ while untrained MiniLM reaches $0.1435$ ($8.6\times$). Adding trained Weft-6R linkers, oversampling low-overlap pairs ($0.3810$ overall), or adding $18{,}141$ Tatoeba translation pairs raises the high-overlap half (up to $0.5484$) yet never beats untrained MiniLM ($0.1435$) on the lowest-overlap quarter. By contrast, an initial bipartite passage-to-named-entity graph (\texttt{spaCy} proper nouns weighted by IDF, three-step personalized PageRank with $\alpha{=}0.5$, zero training; \receipt{results/weft-entity-judge-bench/receipt-musique-entity.json}) reaches $0.1040$ AP@100 on MuSiQue Wikipedia ($+0.0489$, $95\%$ CI $[+0.0456, +0.0521]$, $3{,}852$ wins vs.\ $1{,}439$ losses; $0.1065$ with linked names), nearly doubling untrained MiniLM ($0.0551$) and tripling Low Q1 ($0.0392$ vs.\ $0.0140$). However, v1 exposed three concrete failure modes: (A) re-ranking only the encoder top-$50$ truncated Recall@100 from $62.65\%$ to $38.98\%$, collapsing the mix from $0.1040$ to $0.0680$; (B) per-query min-max scaling inflated single-entity noise on forums ($0.3709 \to 0.3590$); and (C) proper-noun-only extraction inside $600$ characters left $79.1\%$ ($10{,}394 / 13{,}145$) of CQADupStack queries at degree $0$.
+
+\paragraph{Dual-substrate union judge with percolation gating.}
+Resolving all three defects simultaneously produces the zero-training \textbf{Dual-Substrate v2} judge (\receipt{results/weft-dual-judge-bench/receipt-musique.json}, \receipt{results/weft-dual-judge-bench/receipt-cqadupstack.json}):
+\begin{enumerate}
+    \item \textbf{Union candidate proposal:} Score $C_{\mathrm{dense}}(\text{top-}100) \cup C_{\mathrm{S1}}(\text{top-}100) \cup C_{\mathrm{sym}}(\text{top-}100) \cup C_{\mathrm{bridge}}(\text{top-}100)$ without top-$50$ encoder truncation, lifting MuSiQue Recall@100 from $38.98\%$ to $68.42\%$ ($68.56\%$ on S1 union) and AP@100 to $0.1110$ ($+0.05589$, $95\%$ bootstrap CI $[+0.05323, +0.05866]$, $4{,}515$ wins vs.\ $855$ losses; Low Q1 $0.0408$, High H2 $0.1650$).
+    \item \textbf{Percolation and specificity gating:} Replace per-query min-max scaling with corpus-size-invariant saturation $p / (p + p_{\mathrm{half}})$ gated by an unsupervised Molloy-Reed bipartite degree-$2$ percolation check \citep{molloy1995critical} ($\rho_{\mathrm{S1}} \ge 0.45$), guaranteeing zero negative transfer on non-percolating corpora (\texttt{p1\_s1\_union\_gated} preserves $0.3709$ All and $0.1435$ Low Q1 on CQADupStack exactly).
+    \item \textbf{Full-text procedural anchors (Substrate 2):} Extract deterministic code identifiers, CLI flags, LaTeX macros, file paths, error signatures, domain noun compounds, CSLS hubness reduction \citep{conneau2018word}, and dense-proposed two-hop anchor bridges alongside full-text entities, lifting CQADupStack query anchor coverage from $20.9\%$ to $98.59\%$ ($12{,}960 / 13{,}145$) and beating frozen MiniLM on $10$ of $12$ subforums (\receipt{results/weft-dual-judge-bench/receipt-cqadupstack.json}; $0.3737$ All, $+0.00318$, CI $[+0.00208, +0.00430]$; Low Q1 $0.1466$, $+0.00264$ on overlap $\le 0.25$).
+\end{enumerate}
+
+\paragraph{Enterprise cross-format validation and $<30$\,MB client runtime.}
+Evaluating the identical zero-training Dual-Substrate judge without parameter changes on held-out enterprise records, corporate emails, and unseen software repositories confirms consistent gains across frozen backbones (Table~\ref{tab:enterprise}): on Estates v5 ($4{,}000$ pairs), PR-AUC rises from $0.3155$ to $0.3605$ ($+0.0450$, CI $[+0.0322, +0.0577]$; low-overlap Jaccard $\le 0.15$ from $0.4229$ to $0.4849$), with an equal gain over \texttt{gte-modernbert-base} ($0.3057 \to 0.3523$). On Enron EDRM cross-author email threads, PR-AUC climbs from $0.2213$ to $0.8522$ ($+0.6308$) on MiniLM and from $0.2547$ to $0.9010$ ($+0.6462$) on ModernBERT. On the $12$ unseen SWE-bench Lite test repositories ($900$ pairs, $899$ with Jaccard $\le 0.15$), zero-training Dual-Substrate judging lifts PR-AUC from $0.7989$ (frozen MiniLM at $256$ tokens) and $0.6955$ (BM25) to $0.8407$ ($0.8396$ low-overlap), nearly matching the supervised SWE-bench-trained Weft-6R ($0.8522$) with zero software training. Exporting the Stage~1 frozen \texttt{all-MiniLM-L6-v2} encoder to int4 ONNX yields a single $24{,}522{,}422$-byte ($24.52$\,MB) client artifact with $5.48$\,MB headroom under the $30$\,MB cap and $0.966$ mean row cosine parity against fp32 (\receipt{results/weft-v2-encoder-onnx/receipt.json}), running completely embedded in Node.js with zero Neo4j or external graph database daemons.
+
+\begin{table*}[t]
+\caption{Zero-training Dual-Substrate Graph Judge on multi-format enterprise records, corporate email threads, and unseen software repositories (zero training or threshold tuning on any target set). Traces: \receipt{results/weft-enterprise-judge-bench/receipt.json} ($2{,}000$-resample CIs) and \receipt{results/weft-crosssource-ringbench/receipt.json}.}
+\label{tab:enterprise}
+\vskip 0.06in
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset} & \textbf{Stage 1 Frozen Encoder} & \textbf{Cosine PR-AUC} & \textbf{Dual-Substrate PR-AUC} & \textbf{Delta (95\% CI)} & \textbf{Low-Overlap ($\le 0.15$)} \\
+\midrule
+Estates v5 ($4{,}000$ pairs) & all-MiniLM-L6-v2 & 0.3155 & \textbf{0.3605} & $+0.0450$ $[+0.0322, +0.0577]$ & $0.4229 \to \mathbf{0.4849}$ \\
+Estates v5 ($4{,}000$ pairs) & gte-modernbert-base & 0.3057 & \textbf{0.3523} & $+0.0466$ $[+0.0349, +0.0596]$ & $0.4061 \to \mathbf{0.4599}$ \\
+Enron EDRM threads & all-MiniLM-L6-v2 & 0.2213 & \textbf{0.8522} & $+0.6308$ $[+0.5844, +0.6738]$ & cross-author closure \\
+Enron EDRM threads & gte-modernbert-base & 0.2547 & \textbf{0.9010} & $+0.6462$ $[+0.6000, +0.6923]$ & cross-author closure \\
+SWE-bench Lite ($12$ unseen repos) & all-MiniLM-L6-v2 & 0.7989 & \textbf{0.8407} & $+0.0418$ (vs.\ BM25 $0.6955$) & $0.7973 \to \mathbf{0.8396}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Pivot-Witnessed Concentric Rings, Mutable Lifecycle, and Erasure}
+\label{sec:representation}
+
+\paragraph{Setup.}
+Let $U=\{u_1,\dots,u_n\}$ be knowledge units, each a verbatim text $t_u$ with a source
+$\sigma(u)$ and a discourse role $\rho(u)\in\{\textsc{op},\textsc{cl},\textsc{pv}\}$
+(question, answer, or neither). Let $s:U\times U\to[0,1]$ be a pair score with
+$s(u,u)=1$ and $s(u,v)=0$ when a pair was never scored. Let $\ell(u,v)\in[0,1]$ be a
+lexical-inversion penalty and $P$ the set of provenance-linked pairs (reply chains).
+
+\begin{definition}[Pivot-witnessed closure]
+\label{def:closure}
+Starting from singletons and processing scored pairs in descending $s$, two disjoint
+clusters $C_a,C_b$ are merged on a pair $(a,b)$ with $s(a,b)\ge\tau_{\min}$ and
+$|C_a|+|C_b|\le N$ exactly when no trap veto applies and either the strict latch
+\begin{equation}
+\text{(L)}\quad \max_{u\in C_a,\,v\in C_b} s(u,v)\ge\tau_p
+\ \wedge\ \min_{u\in C_a,\,v\in C_b} s(u,v)\ge\tau_\ell
+\label{eq:ruleL}
+\end{equation}
+or the witness rule holds: $s(a,b)\ge\tau_c$ and some witness
+$x\in M$, $M=C_a\cup C_b$, passes all three tests
+\begin{align}
+\text{(w1)}\quad & s(m,x)\ge\tau_c, \nonumber\\
+\text{(w2)}\quad & \textsc{comp}(u,v)\ \vee\ (u,v)\in P\ \vee\ \{(u,x),(x,v)\}\subset P, \nonumber\\
+\text{(w3)}\quad & \neg\bigl(s(n,x)<\tau_\ell \wedge s(m,n)>s(m,x)-\mu\bigr), \nonumber
+\end{align}
+where (w1) runs over all $m\in M\setminus\{x\}$; (w2) over all cross pairs
+$u\in C_a$, $v\in C_b$ with $u,v\neq x$ and $s(u,v)<\tau_\ell$; and (w3) over all
+$m\in M\setminus\{x\}$ and outside units $n\notin M$ with $\ell(m,n)<\kappa$
+(external-hub clearance). A trap veto is
+$\exists u\in C_a,v\in C_b:\ \ell(u,v)\ge\kappa$,
+$\textsc{comp}(u,v)$ means $\{\rho(u),\rho(v)\}=\{\textsc{op},\textsc{cl}\}$, and
+$\tau_{\min}=\min(\tau_p,\tau_c)$. Constants for the runs reported here:
+$\tau_p{=}0.6$, $\tau_c{=}0.56$, $\tau_\ell{=}0.34$, $\mu{=}0.06$,
+$\kappa{=}0.15$, $N{=}28$.
+\end{definition}
+
+The constants just printed are those of the Ubuntu IRC run of the closure
+benchmark (\receipt{results/weft-pivot-closure-bench/receipt.json}). For
+$\tau_p$, $\tau_c$ and $\tau_\ell$ they equal the engine's defaults, and no
+search over them is recorded for these runs, so they are not a fitted
+optimum. They are also not one calibrated configuration used everywhere. The
+Estates run rescales its pair scores and then passes a different set of
+constants, printed in the benchmark script, and the ring retrieval runs build
+their Stack Exchange clusters with $\tau_p{=}0.55$, $\tau_\ell{=}0.25$ and
+their Ubuntu IRC clusters with $\tau_p{=}0.65$, $\tau_\ell{=}0.35$
+(\receipt{results/weft-v2-ring-retrieval-bench/receipt.json}).
+Rule (W) should therefore be read as a rule whose constants are fixed
+before each run, with the receipts recording outcomes rather than the
+selection of constants.
+
+
+Rule (L) is complete linkage with two thresholds. Rule (W) is the contribution: a
+pair that fails the latch threshold $\tau_\ell$ is still admitted when one witness
+clears $\tau_c$ with both sides and the pair is complementary or provenance-linked,
+directly or through the witness. Single linkage admits on any spanning pair,
+complete linkage demands every pair, and pivot-witnessed closure admits on every
+pair \emph{or} every pair through a shared witness.
+
+\paragraph{From strict-latch cliques to pivot-witnessed concentric closure.}
+Agglomerative clustering on pairwise scores faces a structural tension (Table~\ref{tab:hierarchy}; \receipt{results/weft-v2-ring-closure-hierarchy/receipt.json}): on $7{,}447$ held-out Stack Exchange units, single linkage chains into giant components ($0.053$ F1), complete linkage maximizes pairwise F1 ($0.335$), and strict-latch ring closure reaches $0.317$ F1 with $+36.6\%$ more five-plus-unit clusters ($373$). Yet requiring direct pairwise similarity clearance between every pair in a cluster vetoes genuine low-overlap opposite-pole counterparts ($A$ and $A'$ with Jaccard $< 0.10$) that connect solely through a central pivot $X$.
+
+\textbf{Pivot-witnessed concentric closure} (\receipt{results/weft-pivot-closure-bench/receipt.json}) directly admits complementary pole units $(A, A')$ around a high-centrality witness $X$ when both clear the witness core affinity, satisfy role or reply-chain polarity complementarity, and pass cross-hub clearance plus a syntactic negation and directional-swap veto. On the Slice~S4 adversarial lexical-trap guard ($1{,}169$ high-overlap negative traps across PAWS-X and Estates at $\tau{=}0.75$; \receipt{results/weft-crosssource-ringbench/receipt.json}, \receipt{results/weft-pivot-closure-bench/receipt.json}), naive frozen cosine suffers a $93.76\%$ false-merge rate ($98.90\%$ on PAWS-X), whereas both strict-latch and pivot-witnessed closure hold pooled false merges to $1.88\%$ ($0.73\%$ PAWS-X, well below the $5\%$ gate), including under adversarial shared-hub stress.
+
+\begin{table}[t]
+\caption{Pairwise clustering F1 on held-out units across Stack Exchange SQA ($7{,}447$ units) and three synthetic organization estates ($4{,}379$, $4{,}735$, and $4{,}166$ units). Trace: \receipt{results/weft-v2-ring-closure-hierarchy/receipt.json}.}
+\label{tab:hierarchy}
+\vskip 0.06in
+\centering
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Clustering Rule} & \textbf{SE} & \textbf{Hosp.} & \textbf{Muni.} & \textbf{Reg.} \\
+\midrule
+Single linkage & 0.053 & 0.091 & 0.069 & 0.104 \\
+Complete linkage & \textbf{0.335} & 0.050 & 0.048 & 0.055 \\
+Average linkage & 0.309 & 0.089 & 0.069 & \textbf{0.105} \\
+Mutual $k$-NN + triangle closure & 0.063 & 0.089 & 0.054 & 0.097 \\
+Two-threshold ring closure & 0.290 & 0.088 & 0.066 & 0.104 \\
+Strict-latch ring closure & 0.317 & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Lossless serialization and zero-copy causal ring folding.}
+\begin{definition}[Concentric ring]\label{def:ring}
+For a cluster $U$ with $|U|\ge 3$, let $A$ be the opening unit with smallest
+identifier (any unit if none opens) and $A'$ a closing unit other than $A$ whose
+source differs from $A$ where one exists. Let $X$ be the unit of
+$U\setminus\{A,A'\}$ with the largest summed affinity $\sum_{v\in U} s(X,v)$
+(\emph{'am\=ud}). The remaining units are sorted by $s(\cdot,X)$ and paired as
+twin shells $(u_k,u'_k)$ from different sources where possible; an unpaired unit
+$w$ sits next to $A$. The stored order is
+\begin{equation}
+r = (A,\,w,\,u_1,\dots,u_m,\,X,\,u'_m,\dots,u'_1,\,A'),
+\label{eq:ring}
+\end{equation}
+positions are 0-indexed, and units are packed into
+consecutive documents under a token budget $L$ ($1{,}024$ here) with no generated
+text. An edge-pivot variant places $X$ at the head of the order instead.
+Twin shells are equidistant from $X$ by construction: $u_k$ and $u'_k$ both sit
+$m+1-k$ positions from $X$. The retrieval mirror (Definition~\ref{def:walk}) is
+the position map $\pi(i)=|r|-1-i$. Without an unpaired unit it sends $u_k$ to
+$u'_k$ and fixes $X$; when $w$ is present the ring has even length and $\pi$ is
+shifted one shell, sending $u_k$ to $u'_{k+1}$, $w$ to $u'_1$, and $X$ to $u_m$.
+\end{definition}
+Compiling $66{,}959$ Stack Exchange units produced $9{,}681$ center-pivot and $9{,}660$ edge-pivot documents across $21{,}959$ components ($17{,}564 / 17{,}653$, or $99.5\%$, pairing distinct authors) with exact unit multiset conservation (\texttt{unitMultisetEqual}) and zero generated prose (\receipt{results/weft-se-ring-assembly-sqa/receipt.json}). Because center-pivot placement maximizes bidirectional offset retrieval whereas leading-pivot placement benefits causal left-to-right conditioning (Section~\ref{sec:retrieval}), the engine exposes a pure $O(|U|)$ zero-copy projection, \texttt{foldRingForCausalView}; for a stored ring $r$ of Equation~\eqref{eq:ring} with pivot $X$ at position $p$, the causal view is the permutation
+\begin{equation}
+\operatorname{fold}(r) = (r_p,\ r_{p-1},\ r_{p+1},\ r_{p-2},\ r_{p+2},\ \dots,\ r_0,\ r_{|r|-1}),
+\label{eq:fold}
+\end{equation}
+an $O(|r|)$ index bijection (positions outside $[0, |r|-1]$ are skipped) applied at read time without duplicating storage or invalidating on-disk SHA-256 hashes (\receipt{results/weft-pivot-closure-bench/receipt.json}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_kaar_nazm_erasure.pdf}
+\caption{Panel (a): per-pair ontology-tag cosine and Ibn Ashur cross-link density across the four mirrored section pairs of Sura 2, annotated with both the macro-section null rank ($73/105$, $p{=}0.695$) and the clause-scale Throne Verse rank ($3/105$, $p{=}0.029$). Panel (b): wall-clock rebuild latency and unchanged-document percentage across all twelve full-assembly erasure trials on Stack Exchange ring assemblies. Traces: \receipt{results/weft-v2-quran-symmetry-probe/receipt.json} and \receipt{results/weft-se-ring-assembly-sqa/receipt.json}.}
+\label{fig:nazm-erasure}
+\end{figure*}
+
+\paragraph{Unified mutable lifecycle and post-withdrawal KV survival.}
+Static erasure timings ($178.0$\,ms mean across twelve full-assembly CPU rebuild trials on Stack Exchange, $36.8$ to $265.8$\,ms, $97.8\%$ to $99.9\%$ unchanged SHA-256 documents; Figure~\ref{fig:nazm-erasure}b) do not measure what happens to live prefix caches, summary trees, or parametric adapters when records are withdrawn mid-session. \textbf{Weft-Lifecycle-Bench v1} (\receipt{results/weft-lifecycle-bench/receipt.json}, Table~\ref{tab:lifecycle}, Figure~\ref{fig:openpool-lifecycle}b) executes a unified four-stage mutable lifecycle (\emph{Compile $\to$ Session Query Stream $\to$ Withdraw Units $\to$ Post-Withdrawal Audit}) on both Stack Exchange ($66{,}959$ units, $1{,}854$ queries, $12$ withdrawals) and Estates v5 ($1{,}115$ documents, $3$ profiles, $6$ private-unit withdrawals):
+\begin{itemize}
+    \item \textbf{Surgical withdrawal and warm KV survival:} Concentric rings complete surgical unit withdrawal in $0.62$\,ms using $0$ LLM tokens with $0.0\%$ residual leakage, $98.33\%$ to $99.94\%$ unchanged SHA-256 documents on Stack Exchange ($99.65\%$ on Estates), and \textbf{$99.33\%$ SE / $99.32\%$ Estates post-withdrawal warm RadixAttention KV-block survival}, while attaining $31.37\%$ Estates compliance recall@4 versus $1.96\%$ for Okapi BM25 and $0.00\%$ for semantic chunking plus LongContextReorder.
+    \item \textbf{Summary-tree ghost leakage vs.\ cascade rebuilds:} A RAPTOR-style cluster summary tree that deletes only leaf records retains withdrawn rare identifiers and $5$-grams inside surviving parent roll-up summaries in \textbf{$83.3\%$ of Stack Exchange trials ($22.2\%$ of withdrawn units) and $100.0\%$ of Estates trials ($70.0\%$ of units)}. Enforcing $0.0\%$ leakage via cascade summary regeneration burns an estimated $248{,}377$ LLM tokens across $7{,}856$ synthetic rebuild tokens ($267.21$\,ms simulated latency) and drops Estates warm KV survival to $96.80\%$.
+    \item \textbf{Parametric LoRA residual memorization:} Probing already-trained Qwen2.5-1.5B LoRA adapters on withdrawn training threads versus unseen control threads measures a statistically significant residual memorization gap of \textbf{$+0.4419$\,bpt ($95\%$ CI $[+0.0892, +0.7931]$, $+0.3063$\,nats) on \texttt{qwen15-ring-edge}} and $+0.3084$\,bpt ($[-0.0404, +0.6611]$) on \texttt{qwen15-weft}, with closed-book token-F1 gains of $+0.0635$ vs.\ $-0.0150$ on withdrawn versus unseen questions. Removing a withdrawn thread parametrically requires a full $11{,}898.9$\,s to $14{,}269.6$\,s GPU retrain ($>2.3 \times 10^7\times$ slower than surgical ring withdrawal) with $0.0\%$ weight preservation.
+\end{itemize}
+
+Table~\ref{tab:lifecycle} places the withdrawal columns beside the flat row on purpose. Flat Okapi BM25 removes a posting-list entry in $0.05$\,ms with the same $0.0\%$ leakage on its own index, faster than any stored layout; what the rings buy at $0.62$\,ms is the retained link structure between units, the warm prefix-cache reuse ($5.19\%$ session hit rate against $0.69\%$ on Stack Exchange), and verbatim stored bytes rather than summaries or adapted weights.
+
+\begin{proposition}[Withdrawal]\label{prop:withdrawal}
+Given assemblies over disjoint rings and a withdrawal set $W\subset U$, the engine
+(1) produces exactly the multiset $U\setminus W$, (2) carries every document of a
+ring disjoint from $W$ over byte for byte, re-verified by SHA-256, (3) regenerates
+only the rings that intersect $W$, and (4) generates no tokens.
+\end{proposition}
+\emph{Proof sketch.} Rings partition $U$. An untouched ring contributes its
+compiled documents unchanged; each touched ring is recompiled from its surviving
+units, and compilation asserts the multiset invariant. The union is $U\setminus W$.
+The engine checks (1) and (2) at run time and raises on failure, so the receipt
+records the proof of each withdrawal rather than a claim about it. \qed
+
+Closure is evaluated once, at assembly time: after a withdrawal the surviving
+units of a touched ring are kept as one ring, and the admission rule of
+Definition~\ref{def:closure} is not re-run, so a unit that has lost its witness
+stays in its ring. The three operations above are calls against the public
+engine, not a pipeline of prompts:
+
+\begin{footnotesize}
+\begin{verbatim}
+const asm = compileConcentricRingAssembly(
+    units, clusters, pairScores);
+const index =
+    new RingKnowledgeIndex(asm.rings);
+const { selectedIds } =
+    index.retrieve(seedId, 4,
+                   denseRanking);
+const { assembly, receipt } =
+    eraseFromRingAssembly(
+        asm, (u) => u.id === "unit-42");
+// receipt: { unchangedDocsCount,
+//   recomputedDocsCount, unchangedShare,
+//   erasedMultisetExact,
+//   llmTokensUsed: 0 }
+\end{verbatim}
+\end{footnotesize}
+
+\begin{table*}[t]
+\caption{Unified mutable-lifecycle evaluation (\textbf{Weft-Lifecycle-Bench v1}, strictly CPU-only) over Stack Exchange SQA ($66{,}959$ units, $1{,}854$ queries, $12$ withdrawals) and Estates v5 ($1{,}115$ docs, $6$ withdrawals). Parametric LoRA retention is probed read-only on trained Qwen2.5-1.5B adapters and is reported in its own column in bits per token, not as a text-leak rate. Bold marks the best value in a column among the rows that measure it. Trace: \receipt{results/weft-lifecycle-bench/receipt.json}.}
+\label{tab:lifecycle}
+\vskip 0.06in
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Architecture Family} & \textbf{SE LRU Hit} & \textbf{Estates Rec@4} & \textbf{Withdraw (ms)} & \textbf{LLM Rebuild Tok.} & \textbf{Ghost Leak (SE / Est.)} & \textbf{Warm KV Surv. (SE / Est.)} & \textbf{Unchanged Docs} & \textbf{Retained (bpt)} \\
+\midrule
+Flat Okapi BM25 ($k_1{=}1.5, b{=}0.75$) & 0.69\% & 0.0196 & \textbf{0.05} & 0 & 0.0\% / 0.0\% & 99.55\% / 99.61\% & n/a & -- \\
+Semantic-Chunk + LCR (MiniLM) & 0.80\% & 0.0000 & 0.09 & 0 & 0.0\% / 0.0\% & 98.31\% / 99.22\% & n/a & -- \\
+Summary Tree RAPTOR (leaf delete) & \textbf{15.34\%} & \textbf{0.3529} & 0.16 & 0 & \textbf{83.3\%} / \textbf{100.0\%} & \textbf{99.89\% / 99.73\%} & stale prose & -- \\
+Summary Tree RAPTOR (cascade) & \textbf{15.34\%} & \textbf{0.3529} & 267.21 & 248,377 est. & 0.0\% / 0.0\% & 99.74\% / 96.80\% & \textbf{99.40\%} / \textbf{97.30\%} & -- \\
+Parametric LoRA (\texttt{qwen15-ring-edge}) & n/a & n/a & 14,269,600 & full GPU retrain & n/a & n/a & n/a & $+0.4419$ \\
+\midrule
+Weft v2 Concentric Ring & 5.19\% & 0.3137 & 0.62 & 0 & 0.0\% / 0.0\% & 99.33\% / 99.32\% & 98.33--99.94\% & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Symmetry and blind-judge probes of the literary origin.}
+Over $854$ classical within-sura verse links ($380$ spanning beyond $16$ verses; \receipt{results/weft-v2-quran-symmetry-probe/receipt.json}), fixed $16$-verse windows sever $100\%$ ($380/380$) of long-range pairs whereas concentric folding retains $5$ ($98.7\%$ severed). Testing automated similarity on Sura 2 ($9$ sections around verses 142--152, $105$ exact matchings; Figure~\ref{fig:nazm-erasure}a) returns a macro-scale null: the four-pair concentric means ($10.12$ links/1k and $0.240$ tag cosine) rank $73/105$ ($p{=}0.695$) and $80/105$ ($p{=}0.762$), and three neural encoders (\receipt{results/weft-quran-symmetry-probe-encoders/receipt.json}) remain null ($p \ge 0.124$, best rank $13/105$), consistent with root-overlap null models \citep{assaf2026null} and critical reviews \citep{sinai2017going}, while a blind shuffle probe across three language models (\receipt{results/weft-quran-judge-probe/analysis.json}) recovers mirror pairs at chance ($p{=}0.228$ to $0.927$). At the nine-clause micro-scale of verse 2:255, concentric pairing ranks $3/105$ ($p{=}0.029$) under character $n$-grams and \texttt{gte-modernbert-base}, and $1/105$ ($p{=}0.0095$) under \texttt{bge-large-en-v1.5} (uncorrected across nine tests).
+
+\section{Concentric Retrieval, Open-Pool Ring Walking, and Caching}
+\label{sec:retrieval}
+
+\paragraph{Pivot-witnessed counterpart retrieval vs.\ semantic passage chunking.}
+Matching a query against ring shells reads its mirrored counterpart and central pivot at fixed offsets in one retrieval step (Table~\ref{tab:retrieval}).
+
+\begin{definition}[Mirror-latch walk]
+\label{def:walk}
+For a query $q$ with seed $u_0=\arg\max_u \cos(q,u)$ in ring $r$ at position
+$p_0$, the retrieved list of $k$ units starts $u_0$, its mirror, then the pivot
+$X$, and continues outwards $r_{p_0+\delta}$, its mirror, $r_{p_0-\delta}$, its
+mirror, for $\delta=1,2,\dots$ until $k$ units are chosen; it is padded from the
+dense ranking if the ring is short.
+\end{definition}
+
+The gold-thread reference ceiling is $91.4\%$ on Stack Exchange and $98.0\%$ on Ubuntu IRC (\receipt{results/weft-v2-ring-retrieval-bench/receipt.json}); the fully automatic zero-training ring compilation passes it on Stack Exchange ($92.49\%$) and remains below it on Ubuntu IRC ($25.68\%$). Evaluating that automatic compilation against embedding-boundary \textbf{semantic passage chunking} (splitting streams where adjacent-turn MiniLM cosine drops below a valley threshold) and true Okapi BM25 ($k_1{=}1.5, b{=}0.75$; \receipt{results/weft-pivot-closure-bench/receipt.json}, \receipt{results/weft-crosssource-ringbench/receipt.json}) isolates the structural gain:
+\begin{itemize}
+    \item \textbf{Ubuntu IRC interleaved streams ($296$ queries, $248$ low-overlap Jaccard $< 0.10$):} Automatic \textbf{pivot-witnessed concentric rings} reach \textbf{$25.68\%$ Closing-Fix Recall@4} ($23.39\%$ low-overlap, $29.39\%$ at $k{=}6$), beating strict-latch rings ($21.96\%$, $18.95\%$ low-overlap), supervised SE2 specialist rings ($9.80\%$), flat frozen MiniLM cosine ($6.76\%$), semantic-chunked dense RAG ($6.08\%$, $4.84\%$ low-overlap), positional windows ($6.08\%$), and Okapi BM25 ($3.38\%$, $0.00\%$ low-overlap). Semantic passage chunking cuts right at the symptom-to-fix topic transition, separating $A$ from $A'$, whereas pivot-witnessed closure binds them through the shared diagnostic pivot $X$.
+    \item \textbf{Stack Exchange SQA ($865$ queries, $7{,}447$ units, zero gold thread IDs):} Automatic dual-graph and pivot-witnessed concentric rings reach \textbf{$92.49\%$ Any-Answer Recall@4} ($87.17\%$ Best-Answer, $86.94\%$ Author-Disjoint, $93.64\%$ at $k{=}6$), surpassing supervised SE2 specialist rings ($58.50\%$), semantic-chunked dense RAG ($73.99\%$), positional windows ($73.87\%$), flat frozen cosine ($64.28\%$), and Okapi BM25 ($48.21\%$).
+\end{itemize}
+
+A zero-shot cross-encoder re-ranker (\texttt{cross-encoder/ms-marco-MiniLM-L-6-v2}, no tuning) over the union of the top-$100$ frozen MiniLM and top-$100$ Okapi BM25 candidates reaches $38.38\%$ Any-Answer Recall@4 ($43.24\%$ at $k{=}6$) on Stack Exchange and $5.74\%$ Closing-Fix Recall@4 ($7.77\%$ at $k{=}6$, $2.02\%$ low-overlap) on Ubuntu IRC (Table~\ref{tab:retrieval}; \receipt{results/weft-counterpart-reranker-baseline/receipt.json}). Re-ranking the same candidate pools closes none of the counterpart gap: the strongest flat re-ranked arm stays far below the automatic ring arms, and below plain BM25 on Stack Exchange, because pairing strength between an opening and its closing counterpart is not what a query-to-passage relevance model scores.
+
+\begin{table*}[t]
+\caption{Counterpart recall at $k{=}4$ and $k{=}6$ on held-out multi-unit threads, comparing automatic zero-training concentric compilation against semantic passage chunking, positional windows, flat dense cosine, true Okapi BM25 ($k_1{=}1.5, b{=}0.75$), and a zero-shot cross-encoder re-ranker. Traces: \receipt{results/weft-v2-ring-retrieval-bench/receipt.json}, \receipt{results/weft-crosssource-ringbench/receipt.json}, \receipt{results/weft-pivot-closure-bench/receipt.json}, and \receipt{results/weft-counterpart-reranker-baseline/receipt.json}.}
+\label{tab:retrieval}
+\vskip 0.06in
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Corpus} & \textbf{Index or Baseline} & \multicolumn{2}{c}{\textbf{Any Answer}} & \multicolumn{2}{c}{\textbf{Best Answer}} & \multicolumn{2}{c}{\textbf{Author-Disjoint}} \\
+ & & $k{=}4$ & $k{=}6$ & $k{=}4$ & $k{=}6$ & $k{=}4$ & $k{=}6$ \\
+\midrule
+Stack Exchange & Ring index, gold ceiling & 0.914 & 0.994 & 0.855 & 0.987 & 0.858 & 0.941 \\
+($865$ queries, & \textbf{Pivot-Witnessed Rings (auto, 0 train)} & \textbf{0.9249} & \textbf{0.9364} & \textbf{0.8717} & \textbf{0.9098} & \textbf{0.8694} & -- \\
+$7{,}447$ units) & Semantic-Chunked Dense RAG & 0.7399 & 0.8012 & 0.6717 & 0.7572 & 0.6948 & -- \\
+ & Positional window & 0.7387 & 0.8890 & 0.6566 & 0.8405 & 0.7006 & 0.837 \\
+ & Flat frozen cosine (MiniLM-L6) & 0.6428 & 0.7017 & 0.5457 & 0.6220 & 0.5988 & -- \\
+ & SE2 specialist rings (supervised) & 0.585 & 0.679 & 0.514 & 0.598 & 0.548 & 0.637 \\
+ & Flat Okapi BM25 & 0.4821 & 0.5353 & 0.3931 & 0.4509 & 0.4393 & -- \\
+ & Zero-shot cross-encoder re-ranker & 0.3838 & 0.4324 & -- & -- & -- & -- \\
+\midrule
+Ubuntu IRC & \textbf{Index or Baseline} & \multicolumn{2}{c}{\textbf{Closing Fix}} & \multicolumn{2}{c}{\textbf{Complete ($X{+}A'$)}} & \multicolumn{2}{c}{\textbf{Low-Overlap Fix}} \\
+($296$ queries, & Ring index, gold ceiling & 0.980 & 0.980 & 0.980 & 0.980 & 0.980 & 0.980 \\
+$248$ Jaccard $<0.10$) & \textbf{Pivot-Witnessed Rings (auto, 0 train)} & \textbf{0.2568} & \textbf{0.2939} & 0.1318 & \textbf{0.1858} & \textbf{0.2339} & -- \\
+ & Strict-Latch Dual-Graph Rings (auto) & 0.2196 & 0.2432 & \textbf{0.1419} & \textbf{0.1858} & 0.1895 & -- \\
+ & SE2 specialist rings (supervised) & 0.098 & 0.118 & 0.037 & 0.051 & 0.024 & 0.028 \\
+ & Zero-shot cross-encoder re-ranker & 0.0574 & 0.0777 & -- & -- & 0.0202 & 0.0323 \\
+ & Flat frozen cosine (MiniLM-L6) & 0.0676 & 0.0946 & 0.0169 & 0.0304 & 0.0282 & -- \\
+ & Semantic-Chunked Dense RAG & 0.0608 & 0.0946 & 0.0439 & 0.0743 & 0.0484 & -- \\
+ & Positional window & 0.0608 & 0.0980 & 0.0541 & 0.0946 & 0.0645 & -- \\
+ & Flat Okapi BM25 & 0.0338 & 0.0473 & 0.0034 & 0.0101 & 0.0000 & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Ring order against plain packing on identical automatic clusters.}
+The counterpart result above mixes two effects: packing related units into one static document, and the order those units take inside it. To separate them, the automatic compiler's own clusters are re-serialized six ways with the cluster assignment, the unit multiset and the walk held fixed and only the internal order changed: a centre-pivot ring, a pivot at the edge, chronological order by unit timestamp, and three randomized seeds (\receipt{results/weft-pivot-closure-layout-bench/receipt.json}; Table~\ref{tab:layout}). At four results the centre-pivot ring leads chronological packing and every randomized layout on both corpora. At six results the corpora diverge: on Stack Exchange chronological packing draws level ($0.9376$ against $0.9364$), while on Ubuntu IRC the ring stays ahead ($0.2939$ against $0.1791$). The order effect is therefore an early-slot effect at this budget, and it is widest in the low-overlap quarter where opening and closing units share almost no vocabulary ($23.39\%$ against $8.47\%$ chronological and $12.90\%$ to $21.37\%$ randomized at four results on Ubuntu IRC).
+
+\begin{table}[t]
+\caption{Ring order against plain packing on identical automatic clusters ($296$ Ubuntu IRC and $865$ Stack Exchange queries): every arm holds the same compiled clusters and the same unit multiset, and the walk is identical across arms, so only the internal stored order differs. Trace: \receipt{results/weft-pivot-closure-layout-bench/receipt.json}.}
+\label{tab:layout}
+\vskip 0.06in
+\centering
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Ubuntu IRC}} & \multicolumn{3}{c}{\textbf{Stack Exchange}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Stored order} & \textbf{Fix@4} & \textbf{Fix@6} & \textbf{Low-ov@4} & \textbf{Any@4} & \textbf{Any@6} & \textbf{Best@4} \\
+\midrule
+\textbf{Centre-pivot ring} & \textbf{0.2568} & \textbf{0.2939} & \textbf{0.2339} & \textbf{0.9249} & 0.9364 & \textbf{0.8717} \\
+Chronological & 0.1047 & 0.1791 & 0.0847 & 0.8855 & \textbf{0.9376} & 0.8393 \\
+Pivot at the edge & 0.1149 & 0.1824 & 0.0968 & 0.7260 & 0.9040 & 0.6139 \\
+Randomized, seed 1 & 0.2399 & 0.2905 & 0.2137 & 0.8046 & 0.9225 & 0.6960 \\
+Randomized, seed 2 & 0.1554 & 0.2601 & 0.1290 & 0.8775 & 0.9364 & 0.8289 \\
+Randomized, seed 3 & 0.2061 & 0.2703 & 0.1774 & 0.8104 & 0.9237 & 0.6925 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Controlled ablations: what cluster packing does versus what ring order does.}
+Two CPU ablations held ground-truth clusters and unit multisets fixed while varying internal serialization (\receipt{results/weft-se-ring-order-ablation/receipt.json}, \receipt{results/weft-se-ring-order-ablation/layout-variants-receipt.json}):
+\begin{itemize}
+    \item \textbf{Boundary placement governs offset retrieval:} On Ubuntu IRC ($k{=}4$), center-pivot ($0.980$) and single-thread chronological order ($0.980$) recover nearly every closing fix, whereas moving the pivot to the leading boundary drops closing recall to $0.2669$, edge-pivot drops to $0.034$, similarity sorting drops to $0.392$, and random shuffles average $0.430$. On Stack Exchange ($k{=}4$), center-pivot ($0.9145$) beats leading-pivot ($0.8682$), trailing-pivot ($0.8867$), similarity ($0.8879$), and random shuffles averaged over three seeds ($0.8867$). Across multi-file enterprise records with no shared thread clock, concentric role assignment generalizes this boundary addressability.
+    \item \textbf{In-context LLM selection inside a single thread:} On $200$ held-out Stack Exchange threads (\receipt{results/weft-reading-order-probe/analysis.json}), chronological order scored $0.490$ and $0.175$ against $0.365$ and $0.170$ for center-ring order ($0.385$ and $0.220$ random), reflecting position bias where top answers appear near post $2$.
+    \item \textbf{Static cluster packing governs prefix-cache reuse:} Under an $8{,}192$-block LRU cache ($64$-character blocks across $1{,}854$ session queries; Figure~\ref{fig:cache-multihop}a and Table~\ref{tab:cache}), center-pivot ring documents raise hit rates from $0.34\%$ (flat top-$k$) and $0.31\%$ (per-query reorder) to $5.16\%$, with all static cluster orders achieving $4.89\%$ to $5.18\%$.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_kaar_retrieval_cache.pdf}
+\caption{Panel (a): LRU-8192 and unbounded prefix-block cache hit rates on Stack Exchange session queries and MuSiQue multi-hop sub-question streams. Panel (b): complete-chain recall (\texttt{all\_hops@5} and \texttt{@10}) on $20$-paragraph MuSiQue pools; the sparse baseline shown is sublinear TF-IDF cosine. Trace: \receipt{results/weft-v2-prefix-cache-bench/receipt.json}.}
+\label{fig:cache-multihop}
+\end{figure*}
+
+\begin{table}[t]
+\caption{LRU prefix-block hit rate over $1{,}854$ Stack Exchange evaluation queries at a matched $8{,}192$-character budget across flat and cluster-packed orders. Traces: \receipt{results/weft-v2-prefix-cache-bench/receipt.json} and \receipt{results/weft-se-ring-order-ablation/receipt.json}.}
+\label{tab:cache}
+\vskip 0.06in
+\centering
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Document Packing \& Order} & \textbf{Theme Session} & \textbf{Uniform Random} \\
+\midrule
+Flat, query-ranked top-$k$ & 0.34\% & 0.10\% \\
+Long-context per-query reorder & 0.31\% & 0.10\% \\
+Canonical doc-id order & 0.28\% & 0.16\% \\
+Cluster-packed, random (3 seeds) & 4.89--5.04\% & 1.61--1.87\% \\
+Cluster-packed, chronological & \textbf{5.18\%} & 1.64\% \\
+Ring, center pivot ($A$-$B$-$X$-$B'$-$A'$) & 5.16\% & 1.55\% \\
+Ring, edge pivot ($X$-$B$-$A$-$A'$-$B$) & 4.49\% & 1.49\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Encoder-agnostic open-pool ($21{,}100$-passage) multi-hop ring walking.}
+The open-pool metric \texttt{all\_hops@10} scores a question as passed at the retrieval stage when every gold supporting passage falls inside the top ten of one ranking over the whole $21{,}100$-passage pool, with support recall at five and ten reported beside it. It is defined by this benchmark and is not comparable with published MuSiQue leaderboard scores, which use different pool and answer-side protocols. Over that pool, the embedded Dual-Substrate Ring Walk is decoupled from the base proposer $E$ and re-evaluated across three pool scales with true Okapi BM25 ($k_1{=}1.5, b{=}0.75$), explicit TF-IDF, frozen \texttt{all-MiniLM-L6-v2}, semantic-chunked MiniLM ($49{,}833$ chunks), \texttt{gte-modernbert-base}, and \texttt{bge-large-en-v1.5} (\receipt{results/weft-openpool-ringwalk-bench/receipt.json}; Table~\ref{tab:openpool}, Figure~\ref{fig:openpool-lifecycle}a):
+\begin{itemize}
+    \item \textbf{Full $21{,}100$-passage open pool:} Decoupling proposer $E$ from the embedded Dual-Substrate Ring Walk yields strictly positive gains ($10{,}000$-resample $95\%$ CIs all above zero) for the six proposers of this receipt: Okapi BM25 jumps from $0.1324$ to $0.2482$ ($+0.1158$), TF-IDF from $0.0803$ to $0.1593$, MiniLM-L6 from $0.1758$ to $0.2764$ ($+0.1005$), semantic-chunked MiniLM from $0.1452$ to $0.2387$ ($+0.0935$), gte-modernbert-base from $0.2499$ to $0.3376$ ($+0.0877$), and bge-large-en-v1.5 from $0.2813$ to $0.3364$ ($+0.0550$). On per-hop complete-chain recall at ten results, the $3$-hop gain is established with the resampling interval above zero for Okapi BM25 ($+0.0566$ $[+0.0368, +0.0763]$), TF-IDF ($+0.0132$ $[+0.0013, +0.0250]$), MiniLM-L6 ($+0.0263$ $[+0.0039, +0.0487]$) and gte-modernbert-base ($+0.0368$ $[+0.0066, +0.0684]$), while the $3$-hop changes on semantic-chunked MiniLM ($+0.0171$ $[-0.0053, +0.0395]$) and BGE-large ($+0.0237$ $[-0.0039, +0.0500]$) are positive but not established; the only established $4$-hop gain is gte-modernbert-base's $+0.0173$ $[+0.0049, +0.0321]$, with the remaining positive $4$-hop changes not established, including Okapi BM25's $+0.0074$ $[-0.0025, +0.0198]$; BGE-large reaches $15.66\%$ $3$-hop and $2.47\%$ $4$-hop complete-chain recall under the walk.
+    \item \textbf{A $9{,}998$-paragraph continuity split ($500$ questions) and $20$-paragraph pools:} On a $9{,}998$-paragraph split of the pool ($500$ questions), Dual-Substrate Ring Walk reaches $0.2940$ on MiniLM-L6 and $0.3520$ on ModernBERT ($0.0903$ $3$-hop, $0.0119$ $4$-hop). On closed $20$-paragraph pools, Dual-Substrate Ring Walk lifts Okapi BM25 ($0.4137 \to 0.7671$), TF-IDF ($0.3769 \to 0.7691$), MiniLM-L6 ($0.5515 \to 0.8130$), semantic-chunked MiniLM ($0.5263 \to 0.8122$), ModernBERT ($0.6359 \to 0.8564$), and BGE-large ($0.7228 \to 0.8589$, raising $4$-hop complete recall from $0.4099$ to $0.6988$).
+\end{itemize}
+
+\paragraph{Strong zero-training baselines beside the ring walk.}
+Two stronger zero-training proposers join the arms of Table~\ref{tab:openpool} (\receipt{results/weft-openpool-strong-baselines/receipt.json}): Okapi BM25 with RM3 pseudo-relevance feedback, and a zero-shot cross-encoder re-ranker (\texttt{cross-encoder/ms-marco-MiniLM-L-6-v2}) applied to the union of the top-$100$ BM25 and top-$100$ MiniLM candidates (mean $179.6$ candidates per question). The ring walk lifts the cross-encoder, the strongest flat arm in the benchmark, from $0.2660$ to $0.3558$ ($+0.0898$, $95\%$ CI $[+0.0728, +0.1067]$). On BM25 with RM3 the walk adds $+0.0116$ $[-0.0033, +0.0265]$: expansion already surfaces enough of each chain that a further walk is not established on \texttt{all\_hops@10}, and support recall@10 falls under the walk on this arm ($0.4706$ flat against $0.4320$). HippoRAG \citep{gutierrez2024hipporag} and HippoRAG 2 \citep{gutierrez2025hipporag2} are not run: both extract triples from every document with an LLM call at indexing time, which this design excludes.
+
+\paragraph{Answer accuracy at matched budgets of three and five passages.}
+Passage recall is not answer accuracy, so the same ring walk and the same MiniLM proposer were run through a fixed reader, Qwen2.5-1.5B-Instruct \citep{qwen2024qwen25} with one instruction prompt, greedy decoding, and $16$ new tokens, in float16 on one GPU, on all $2{,}417$ questions twice, at a matched three-passage and a matched five-passage budget (\receipt{results/weft-public-multihop-bench-gpu-k3/receipt-musique-answer-q2417.json}, \receipt{results/weft-public-multihop-bench-gpu-k5/receipt-musique-answer-q2417.json}). Ring context yields exact match on $13.36\%$ of questions against $10.34\%$ for flat cosine at three passages (paired $+0.0302$, $95\%$ CI $[+0.0182, +0.0426]$), and $13.98\%$ against $10.05\%$ at five passages ($+0.0393$, $[+0.0269, +0.0513]$); the answer string is present in context $46.71\%$ against $40.59\%$ at five passages, with $718$ context tokens on average against $672$. Absolute accuracy is low in both arms, as expected for a $1.5$B reader over a $21{,}100$-passage pool with greedy $16$-token decoding: a closed-book run without passages scores $1.70\%$. Per hop at five passages (\receipt{results/weft-public-multihop-bench-gpu-k5/per-hop-musique-answer-q2417.json}): two-hop $+0.0719$ $[+0.0519, +0.0911]$, three-hop $+0.0132$ $[-0.0066, +0.0329]$, four-hop $-0.0123$ $[-0.0346, +0.0099]$. The gain is a two-hop effect at both budgets; on three- and four-hop questions no difference is established.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_kaar_openpool_lifecycle.pdf}
+\caption{Panel (a): Encoder-agnostic Dual-Substrate Ring Walk over the full $21{,}100$-passage MuSiQue open pool ($2{,}417$ questions), lifting \texttt{all\_hops@10} across the tested lexical and dense proposers with strictly positive $95\%$ bootstrap CIs. Panel (b): \textbf{Weft-Lifecycle-Bench v1} post-withdrawal warm RadixAttention KV-block survival versus Estates leaf-delete ghost leakage and compliance recall@4. Traces: \receipt{results/weft-openpool-ringwalk-bench/receipt.json} and \receipt{results/weft-lifecycle-bench/receipt.json}.}
+\label{fig:openpool-lifecycle}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Encoder-agnostic Dual-Substrate Ring Walk on MuSiQue ($2{,}417$ answerable $2$--$4$ hop questions, zero dev tuning) over the full $21{,}100$-passage open pool (with $10{,}000$-resample paired bootstrap $95\%$ CIs and support recall at five and ten) and the closed $20$-paragraph per-question pool. Traces: \receipt{results/weft-openpool-ringwalk-bench/receipt.json} and \receipt{results/weft-openpool-strong-baselines/receipt.json}.}
+\label{tab:openpool}
+\vskip 0.06in
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{6}{c}{\textbf{Full $21{,}100$-Passage Open Pool (\texttt{all\_hops@10})}} & \multicolumn{3}{c}{\textbf{Closed $20$-Para Pool (\texttt{all\_hops@10})}} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-10}
+\textbf{Base Proposer $E$} & \textbf{Flat $E$} & \textbf{$E{+}$Ring Walk} & \textbf{Delta (95\% CI)} & \textbf{$3$-hop / $4$-hop} & \textbf{Rec@5 flat$\to$walk} & \textbf{Rec@10 flat$\to$walk} & \textbf{Flat $E$} & \textbf{$E{+}$Ring Walk} & \textbf{$4$-hop} \\
+\midrule
+Okapi BM25 ($k_1{=}1.5, b{=}0.75$) & 0.1324 & \textbf{0.2482} & $+0.1158$ $[+0.1001, +0.1312]$ & 0.0908 / 0.0099 & 0.4184$\to$0.4716 & 0.4871$\to$0.5448 & 0.4137 & \textbf{0.7671} & 0.5802 \\
+Sublinear TF-IDF cosine & 0.0803 & \textbf{0.1593} & $+0.0790$ $[+0.0658, +0.0923]$ & 0.0237 / 0.0025 & 0.2592$\to$0.3055 & 0.3359$\to$0.3846 & 0.3769 & \textbf{0.7691} & 0.6000 \\
+all-MiniLM-L6-v2 & 0.1758 & \textbf{0.2764} & $+0.1005$ $[+0.0836, +0.1171]$ & 0.1013 / 0.0049 & 0.4574$\to$0.4917 & 0.5304$\to$0.5671 & 0.5515 & \textbf{0.8130} & 0.6222 \\
+Semantic-Chunked MiniLM & 0.1452 & \textbf{0.2387} & $+0.0935$ $[+0.0770, +0.1101]$ & 0.0789 / 0.0025 & 0.3992$\to$0.4464 & 0.4802$\to$0.5195 & 0.5263 & \textbf{0.8122} & 0.6148 \\
+gte-modernbert-base & 0.2499 & \textbf{0.3376} & $+0.0877$ $[+0.0695, +0.1063]$ & 0.1434 / 0.0173 & 0.5429$\to$0.5717 & 0.6129$\to$0.6453 & 0.6359 & \textbf{0.8564} & 0.6815 \\
+bge-large-en-v1.5 & 0.2813 & \textbf{0.3364} & $+0.0550$ $[+0.0381, +0.0720]$ & 0.1566 / 0.0247 & 0.5276$\to$0.5570 & 0.6159$\to$0.6288 & 0.7228 & \textbf{0.8589} & 0.6988 \\
+BM25 + RM3 pseudo-relevance feedback & 0.1812 & \textbf{0.1928} & $+0.0116$ $[-0.0033, +0.0265]$ & -- & 0.3443$\to$0.3415 & 0.4706$\to$0.4320 & -- & -- & -- \\
+Cross-encoder re-ranker (zero-shot) & \textbf{0.2660} & \textbf{0.3558} & $+0.0898$ $[+0.0728, +0.1067]$ & -- & 0.5473$\to$0.5693 & 0.6197$\to$0.6496 & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Scope Boundaries and Mechanical Claim Audit}
+\label{sec:failures}
+\label{sec:audit}
+
+\paragraph{Measured scope boundaries.}
+Five concrete boundaries remain. (1) Small supervised pairwise linkers fine-tuned on single-domain pair sets still underperform their frozen base on unseen corpus definitions ($0.607$ vs.\ $0.731$ SE$^{*}$; $0.243$ vs.\ $0.315$ Estates$^{*}$), making zero-training dual-substrate judging the deployment choice for unseen corpora. (2) On closed-book training serialization, ring-ordered packing does not beat flat packing on either backbone in the LoRA benchmark: edge-pivot $0.2266$ vs.\ flat $0.2254$ on Qwen2.5-1.5B, Holm $p = 0.83$, and $0.2230$ vs.\ $0.2288$ on LFM3-1.7B \citep{liquidai2026lfm3card}, Holm $p = 0.002$ (\receipt{results/weft-v2-ring-lora-stats/receipt.json}). (3) The answer-accuracy gain over flat context is a two-hop effect at matched three- and five-passage budgets, with no difference established on three- and four-hop questions. (4) The retrieval gains of Table~\ref{tab:retrieval} and Table~\ref{tab:openpool} are measured on question and reply-thread corpora and on passage pools queried by multi-hop questions; on plain document corpora whose links are declared in their own headers, $510$ contracts ($22{,}914$ passages, $2{,}139$ queries) and $748$ Python Enhancement Proposals ($13{,}893$ sections, $1{,}928$ queries), adding provenance links to strict closure changes no retrieved set ($0.0000$ $[+0.0000, +0.0000]$; \receipt{results/weft-structure-link-closure-bench/receipt.json}, \receipt{results/weft-pep-structure-link-closure-bench/receipt.json}) and the closure arms trail flat cosine ($0.1572$ against $0.2846$ recall@4 on contracts; $0.0122$ against $0.0173$ on PEPs), with BM25 at $0.3631$ and average-linkage clustering at $0.3896$ on contracts; on these two corpora the closure arms are scored over at most three slots, because their retrieval window returns four identifiers including the query, while the flat arms are scored over four, so part of each gap is the slot count; the ring is therefore claimed for thread-like corpora, forum threads, interleaved chat, and multi-unit email-style threads, and not for general document structure. (5) The warm-cache multiplier over flat BM25 on Stack Exchange is $7.49\times$ under the session arrival stream and $7.39\times$ under uniform-random arrivals (\receipt{results/weft-lifecycle-bench/receipt.json}); the cache advantage tracks temporally clustered reuse.
+
+\paragraph{Mechanical claim audit.}
+Every headline number in this manuscript traces to a committed receipt through a deterministic, content-addressed audit script (\receipt{scripts/run-weft-kaar-claim-audit.mjs}, writing \receipt{results/weft-kaar-claim-audit.json}). The audit verifies $53$ numerical claims against their JSON receipts on disk, records SHA-256 pins on every source receipt and the manuscript itself, and sweeps the manuscript source to confirm zero banned hype literals and zero em-dashes.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Does knowledge stored as a ring retrieve its own closing end? On thread-like corpora, yes: storing related source units verbatim as concentric twin shells around a shared pivot keeps an opening unit and its closing counterpart mutually reachable from each other when the two share few words, at recall that semantic passage chunking, flat cosine, Okapi BM25 and a zero-shot cross-encoder re-ranker do not approach ($92.49\%$ against $73.99\%$ and $48.21\%$ on Stack Exchange; $25.68\%$ against $6.08\%$ and $3.38\%$ on Ubuntu IRC), with the ring order itself carrying the lead at small retrieval budgets over chronological and randomized packing of the same clusters. The same layout pays as a serving structure: the embedded ring walk lifts every tested lexical, dense and cross-encoder proposer on the $21{,}100$-passage MuSiQue open pool, with the single exception of BM25 with RM3, where the gain is not established, including the strongest flat arm, a zero-shot cross-encoder ($0.2660 \to 0.3558$); a fixed $1.5$B reader answers more questions exactly on ring context than on flat context at matched three- and five-passage budgets ($0.1398$ against $0.1005$), a two-hop effect; and a zero-training dual-substrate graph judge lifts frozen MiniLM on MuSiQue Wikipedia ($0.1110$ vs.\ $0.0551$ AP@100) and unseen enterprise corpora, replacing the supervised pairwise linkers that fall below their own frozen encoder on unseen corpus families. Withdrawing a stored unit is a byte-verified edit of the rings that hold it, $0.62$\,ms with zero generated prose to regenerate, an erasure property that follows from the layout rather than an added mode.
+
+The value is a single embedded artifact, a $24.52$\,MB int4 ONNX client model with zero Neo4j and zero LLM indexing calls, that compiles automatically, folds at read time into a causal reading order without a second stored copy, and keeps an opening and its closing end one offset apart. The claim does not extend to general document structure: on contracts and Python Enhancement Proposals, whose links are declared in their own headers, provenance links change no retrieved set and the closure arms trail flat cosine. The answer gain is a two-hop effect under the reader tested here. The twin shells and the pivot take their name and their shape from the classical reading of Qur'anic composition (\emph{na\d{z}m}), paired passages (\emph{zawjayn}, Qur'an 51:49) facing each other across a central pillar (\emph{'am\=ud}); that composition is the origin of the layout. Section~\ref{sec:representation} reports read-only statistical probes of textual similarity that found no macro-section symmetry in Sura 2 and a clause-scale signal in verse 2:255; those probes measure textual similarity only.
+
+\bibliographystyle{mlsys2025}
+\bibliography{versieve-knowledge-as-a-ring}
+
+\end{document}
