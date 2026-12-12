@@ -1,0 +1,195 @@
+{
+  "all": {
+    "arms": {
+      "flatCosine": {
+        "answerInContextRate": 0.405875,
+        "exactMatch": 0.100538,
+        "f1": 0.183224,
+        "meanContextTokens": 672.25
+      },
+      "noContext": {
+        "answerInContextRate": 0.0,
+        "exactMatch": 0.016963,
+        "f1": 0.06813,
+        "meanContextTokens": 0.0
+      },
+      "ringWalk": {
+        "answerInContextRate": 0.467108,
+        "exactMatch": 0.139843,
+        "f1": 0.219691,
+        "meanContextTokens": 718.21
+      }
+    },
+    "n": 2417,
+    "ringWalkMinusFlat": {
+      "exactMatch": {
+        "better": 166,
+        "ci95High": 0.051303,
+        "ci95Low": 0.026893,
+        "meanDelta": 0.039305,
+        "n": 2417,
+        "pValueOneSided": 0.0,
+        "resamples": 10000,
+        "tied": 2180,
+        "worse": 71
+      },
+      "f1": {
+        "better": 305,
+        "ci95High": 0.048744,
+        "ci95Low": 0.024151,
+        "meanDelta": 0.036467,
+        "n": 2417,
+        "pValueOneSided": 0.0,
+        "resamples": 10000,
+        "tied": 1903,
+        "worse": 209
+      }
+    }
+  },
+  "kind": "weft-musique-answer-bench-per-hop",
+  "perHop": {
+    "2": {
+      "arms": {
+        "flatCosine": {
+          "answerInContextRate": 0.395367,
+          "exactMatch": 0.115016,
+          "f1": 0.200999,
+          "meanContextTokens": 654.11
+        },
+        "noContext": {
+          "answerInContextRate": 0.0,
+          "exactMatch": 0.021565,
+          "f1": 0.074871,
+          "meanContextTokens": 0.0
+        },
+        "ringWalk": {
+          "answerInContextRate": 0.525559,
+          "exactMatch": 0.186901,
+          "f1": 0.273936,
+          "meanContextTokens": 694.04
+        }
+      },
+      "n": 1252,
+      "ringWalkMinusFlat": {
+        "exactMatch": {
+          "better": 124,
+          "ci95High": 0.091054,
+          "ci95Low": 0.051917,
+          "meanDelta": 0.071885,
+          "n": 1252,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1094,
+          "worse": 34
+        },
+        "f1": {
+          "better": 208,
+          "ci95High": 0.092982,
+          "ci95Low": 0.053344,
+          "meanDelta": 0.072937,
+          "n": 1252,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 942,
+          "worse": 102
+        }
+      }
+    },
+    "3": {
+      "arms": {
+        "flatCosine": {
+          "answerInContextRate": 0.463158,
+          "exactMatch": 0.093421,
+          "f1": 0.1768,
+          "meanContextTokens": 704.22
+        },
+        "noContext": {
+          "answerInContextRate": 0.0,
+          "exactMatch": 0.010526,
+          "f1": 0.065,
+          "meanContextTokens": 0.0
+        },
+        "ringWalk": {
+          "answerInContextRate": 0.452632,
+          "exactMatch": 0.106579,
+          "f1": 0.182837,
+          "meanContextTokens": 755.2
+        }
+      },
+      "n": 760,
+      "ringWalkMinusFlat": {
+        "exactMatch": {
+          "better": 34,
+          "ci95High": 0.032895,
+          "ci95Low": -0.006579,
+          "meanDelta": 0.013158,
+          "n": 760,
+          "pValueOneSided": 0.1087,
+          "resamples": 10000,
+          "tied": 702,
+          "worse": 24
+        },
+        "f1": {
+          "better": 73,
+          "ci95High": 0.025953,
+          "ci95Low": -0.013512,
+          "meanDelta": 0.006037,
+          "n": 760,
+          "pValueOneSided": 0.2768,
+          "resamples": 10000,
+          "tied": 615,
+          "worse": 72
+        }
+      }
+    },
+    "4": {
+      "arms": {
+        "flatCosine": {
+          "answerInContextRate": 0.330864,
+          "exactMatch": 0.069136,
+          "f1": 0.140331,
+          "meanContextTokens": 668.36
+        },
+        "noContext": {
+          "answerInContextRate": 0.0,
+          "exactMatch": 0.014815,
+          "f1": 0.053167,
+          "meanContextTokens": 0.0
+        },
+        "ringWalk": {
+          "answerInContextRate": 0.31358,
+          "exactMatch": 0.05679,
+          "f1": 0.12116,
+          "meanContextTokens": 723.49
+        }
+      },
+      "n": 405,
+      "ringWalkMinusFlat": {
+        "exactMatch": {
+          "better": 8,
+          "ci95High": 0.009877,
+          "ci95Low": -0.034568,
+          "meanDelta": -0.012346,
+          "n": 405,
+          "pValueOneSided": 0.8858,
+          "resamples": 10000,
+          "tied": 384,
+          "worse": 13
+        },
+        "f1": {
+          "better": 24,
+          "ci95High": 0.004371,
+          "ci95Low": -0.043266,
+          "meanDelta": -0.01917,
+          "n": 405,
+          "pValueOneSided": 0.9449,
+          "resamples": 10000,
+          "tied": 346,
+          "worse": 35
+        }
+      }
+    }
+  },
+  "sampleSeed": 20261203,
+  "source": "scores-musique-answer-q2417.jsonl"
+}

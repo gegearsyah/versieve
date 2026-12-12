@@ -1,0 +1,57 @@
+{
+  "kind": "weft-6r-encoder-swap-receipt-v1",
+  "scoringMetric": "averagePrecision (PR-AUC)",
+  "encoders": [
+    {
+      "encoder": "BAAI/bge-large-en-v1.5",
+      "files": [
+        {
+          "file": "D:\\weft-v2-corpora\\canaries\\pawsx-en-test.jsonl",
+          "pairs": 2000,
+          "positives": 907,
+          "prauc": 0.6153
+        },
+        {
+          "file": "D:\\weft-v2-corpora\\canaries\\twitter-semeval2015-test.jsonl",
+          "pairs": 16777,
+          "positives": 3790,
+          "prauc": 0.7904
+        }
+      ],
+      "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+      "downloadSec": 0.0,
+      "revisionRef": "main"
+    },
+    {
+      "encoder": "Alibaba-NLP/gte-modernbert-base",
+      "files": [
+        {
+          "file": "D:\\weft-v2-corpora\\canaries\\pawsx-en-test.jsonl",
+          "pairs": 2000,
+          "positives": 907,
+          "prauc": 0.6222
+        },
+        {
+          "file": "D:\\weft-v2-corpora\\canaries\\twitter-semeval2015-test.jsonl",
+          "pairs": 16777,
+          "positives": 3790,
+          "prauc": 0.7706
+        }
+      ],
+      "revision": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+      "downloadSec": 0.0,
+      "revisionRef": "main"
+    }
+  ],
+  "untrainedMiniLMReference": {
+    "pawsx_en": {
+      "minilm_prAuc": 0.591,
+      "receipt": "C:\\Users\\GEYE ARDIANSYAH\\Downloads\\Innovation Hub\\matilda-portable\\results\\weft-6r\\loco-no-se-matrix.json"
+    },
+    "twitter_semeval2015": {
+      "minilm_prAuc": 0.6786,
+      "receipt": "C:\\Users\\GEYE ARDIANSYAH\\Downloads\\Innovation Hub\\matilda-portable\\results\\weft-6r\\loco-no-se-matrix.json"
+    }
+  },
+  "notes": "scores from local snapshots, fp16 CUDA batch 128 max_length 256; bge CLS pooling, gte CLS pooling per cached 1_Pooling/config.json; snapshots assembled from partial HF cache plus direct file fetches after a disk-full interrupt"
+}

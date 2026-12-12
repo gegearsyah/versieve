@@ -1,0 +1,542 @@
+{
+  "arms": {
+    "bm25_okapi": {
+      "anchorCoverage": 0.998759,
+      "flat": {
+        "k10": {
+          "allHopsHitRate": 0.1324,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.234,
+              "count": 1252,
+              "supportRecall": 0.5607
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0342,
+              "count": 760,
+              "supportRecall": 0.4654
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0025,
+              "count": 405,
+              "supportRecall": 0.3006
+            }
+          },
+          "supportRecall": 0.4871
+        },
+        "k5": {
+          "allHopsHitRate": 0.0918,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.1717,
+              "count": 1252,
+              "supportRecall": 0.4984
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0092,
+              "count": 760,
+              "supportRecall": 0.3789
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0,
+              "count": 405,
+              "supportRecall": 0.2451
+            }
+          },
+          "supportRecall": 0.4184
+        }
+      },
+      "pairedBootstrap": {
+        "allHopsAt10": {
+          "better": 346,
+          "ci95High": 0.131154,
+          "ci95Low": 0.100124,
+          "meanDelta": 0.115846,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 2005,
+          "worse": 66
+        },
+        "allHopsAt5": {
+          "better": 270,
+          "ci95High": 0.102193,
+          "ci95Low": 0.074059,
+          "meanDelta": 0.088126,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 2090,
+          "worse": 57
+        },
+        "byHopAllHopsAt10": {
+          "2-hop": {
+            "better": 290,
+            "ci95High": 0.214058,
+            "ci95Low": 0.159744,
+            "meanDelta": 0.186901,
+            "n": 1252,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 906,
+            "worse": 56
+          },
+          "3-hop": {
+            "better": 52,
+            "ci95High": 0.076316,
+            "ci95Low": 0.036842,
+            "meanDelta": 0.056579,
+            "n": 760,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 699,
+            "worse": 9
+          },
+          "4-hop": {
+            "better": 4,
+            "ci95High": 0.019753,
+            "ci95Low": -0.002469,
+            "meanDelta": 0.007407,
+            "n": 405,
+            "pValueOneSided": 0.1197,
+            "resamples": 10000,
+            "tied": 400,
+            "worse": 1
+          }
+        },
+        "supportRecallAt10": {
+          "better": 582,
+          "ci95High": 0.067473,
+          "ci95Low": 0.047614,
+          "meanDelta": 0.057613,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1553,
+          "worse": 282
+        }
+      },
+      "params": {
+        "b": 0.75,
+        "k1": 1.5
+      },
+      "ringWalk": {
+        "k10": {
+          "allHopsHitRate": 0.2482,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.4209,
+              "count": 1252,
+              "supportRecall": 0.6542
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0908,
+              "count": 760,
+              "supportRecall": 0.4798
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0099,
+              "count": 405,
+              "supportRecall": 0.3284
+            }
+          },
+          "supportRecall": 0.5448
+        },
+        "k5": {
+          "allHopsHitRate": 0.18,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.3211,
+              "count": 1252,
+              "supportRecall": 0.5759
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0408,
+              "count": 760,
+              "supportRecall": 0.4053
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0049,
+              "count": 405,
+              "supportRecall": 0.2735
+            }
+          },
+          "supportRecall": 0.4716
+        }
+      },
+      "timingsSec": 44.67
+    },
+    "bm25_rm3": {
+      "anchorCoverage": 0.998759,
+      "flat": {
+        "k10": {
+          "allHopsHitRate": 0.1812,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.3187,
+              "count": 1252,
+              "supportRecall": 0.5803
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0474,
+              "count": 760,
+              "supportRecall": 0.3947
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0074,
+              "count": 405,
+              "supportRecall": 0.2741
+            }
+          },
+          "supportRecall": 0.4706
+        },
+        "k5": {
+          "allHopsHitRate": 0.0848,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.1573,
+              "count": 1252,
+              "supportRecall": 0.4345
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0092,
+              "count": 760,
+              "supportRecall": 0.2794
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0025,
+              "count": 405,
+              "supportRecall": 0.187
+            }
+          },
+          "supportRecall": 0.3443
+        }
+      },
+      "pairedBootstrap": {
+        "allHopsAt10": {
+          "better": 187,
+          "ci95High": 0.026479,
+          "ci95Low": -0.00331,
+          "meanDelta": 0.011585,
+          "n": 2417,
+          "pValueOneSided": 0.0705,
+          "resamples": 10000,
+          "tied": 2071,
+          "worse": 159
+        },
+        "allHopsAt5": {
+          "better": 144,
+          "ci95High": 0.042615,
+          "ci95Low": 0.019032,
+          "meanDelta": 0.03103,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 2204,
+          "worse": 69
+        },
+        "byHopAllHopsAt10": {
+          "2-hop": {
+            "better": 151,
+            "ci95High": 0.038339,
+            "ci95Low": -0.015176,
+            "meanDelta": 0.011981,
+            "n": 1252,
+            "pValueOneSided": 0.1991,
+            "resamples": 10000,
+            "tied": 965,
+            "worse": 136
+          },
+          "3-hop": {
+            "better": 35,
+            "ci95High": 0.036842,
+            "ci95Low": 0.0,
+            "meanDelta": 0.018421,
+            "n": 760,
+            "pValueOneSided": 0.0326,
+            "resamples": 10000,
+            "tied": 704,
+            "worse": 21
+          },
+          "4-hop": {
+            "better": 1,
+            "ci95High": 0.004938,
+            "ci95Low": -0.012346,
+            "meanDelta": -0.002469,
+            "n": 405,
+            "pValueOneSided": 0.8166,
+            "resamples": 10000,
+            "tied": 402,
+            "worse": 2
+          }
+        },
+        "supportRecallAt10": {
+          "better": 361,
+          "ci95High": -0.027133,
+          "ci95Low": -0.049856,
+          "meanDelta": -0.038581,
+          "n": 2417,
+          "pValueOneSided": 1.0,
+          "resamples": 10000,
+          "tied": 1480,
+          "worse": 576
+        }
+      },
+      "params": {
+        "b": 0.75,
+        "fbDocs": 8,
+        "fbTerms": 12,
+        "k1": 1.5,
+        "meanExpandedTerms": 30.106
+      },
+      "ringWalk": {
+        "k10": {
+          "allHopsHitRate": 0.1928,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.3307,
+              "count": 1252,
+              "supportRecall": 0.5419
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0658,
+              "count": 760,
+              "supportRecall": 0.3539
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0049,
+              "count": 405,
+              "supportRecall": 0.2389
+            }
+          },
+          "supportRecall": 0.432
+        },
+        "k5": {
+          "allHopsHitRate": 0.1158,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.2149,
+              "count": 1252,
+              "supportRecall": 0.4389
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0145,
+              "count": 760,
+              "supportRecall": 0.2632
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0,
+              "count": 405,
+              "supportRecall": 0.1877
+            }
+          },
+          "supportRecall": 0.3415
+        }
+      },
+      "timingsSec": 48.58
+    },
+    "cross_encoder": {
+      "anchorCoverage": 0.998759,
+      "flat": {
+        "k10": {
+          "allHopsHitRate": 0.266,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.4193,
+              "count": 1252,
+              "supportRecall": 0.6925
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.1513,
+              "count": 760,
+              "supportRecall": 0.6215
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0074,
+              "count": 405,
+              "supportRecall": 0.3914
+            }
+          },
+          "supportRecall": 0.6197
+        },
+        "k5": {
+          "allHopsHitRate": 0.1969,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.3283,
+              "count": 1252,
+              "supportRecall": 0.6282
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0855,
+              "count": 760,
+              "supportRecall": 0.5325
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0,
+              "count": 405,
+              "supportRecall": 0.3253
+            }
+          },
+          "supportRecall": 0.5473
+        }
+      },
+      "pairedBootstrap": {
+        "allHopsAt10": {
+          "better": 337,
+          "ci95High": 0.106744,
+          "ci95Low": 0.072818,
+          "meanDelta": 0.089781,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1960,
+          "worse": 120
+        },
+        "allHopsAt5": {
+          "better": 260,
+          "ci95High": 0.072404,
+          "ci95Low": 0.04096,
+          "meanDelta": 0.056682,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 2034,
+          "worse": 123
+        },
+        "byHopAllHopsAt10": {
+          "2-hop": {
+            "better": 263,
+            "ci95High": 0.180511,
+            "ci95Low": 0.126198,
+            "meanDelta": 0.153355,
+            "n": 1252,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 918,
+            "worse": 71
+          },
+          "3-hop": {
+            "better": 63,
+            "ci95High": 0.048684,
+            "ci95Low": -0.005263,
+            "meanDelta": 0.021053,
+            "n": 760,
+            "pValueOneSided": 0.0696,
+            "resamples": 10000,
+            "tied": 650,
+            "worse": 47
+          },
+          "4-hop": {
+            "better": 11,
+            "ci95High": 0.039506,
+            "ci95Low": 0.004938,
+            "meanDelta": 0.022222,
+            "n": 405,
+            "pValueOneSided": 0.0049,
+            "resamples": 10000,
+            "tied": 392,
+            "worse": 2
+          }
+        },
+        "supportRecallAt10": {
+          "better": 462,
+          "ci95High": 0.039374,
+          "ci95Low": 0.020239,
+          "meanDelta": 0.029892,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1617,
+          "worse": 338
+        }
+      },
+      "params": {
+        "batchSize": 64,
+        "candidateK": 100,
+        "candidatePool": "union_top100_bm25_and_top100_minilm",
+        "crossEncodeSec": 16726.07,
+        "maxCandidateCount": 199,
+        "maxLength": 256,
+        "meanCandidateCount": 179.588,
+        "minCandidateCount": 123,
+        "minilmEmbedSec": 1328.17,
+        "minilmModelId": "sentence-transformers/all-MiniLM-L6-v2",
+        "modelId": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "questionsScored": 2417,
+        "sampleSeed": null
+      },
+      "ringWalk": {
+        "k10": {
+          "allHopsHitRate": 0.3558,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.5727,
+              "count": 1252,
+              "supportRecall": 0.764
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.1724,
+              "count": 760,
+              "supportRecall": 0.5952
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0296,
+              "count": 405,
+              "supportRecall": 0.3981
+            }
+          },
+          "supportRecall": 0.6496
+        },
+        "k5": {
+          "allHopsHitRate": 0.2536,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.4417,
+              "count": 1252,
+              "supportRecall": 0.6801
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0763,
+              "count": 760,
+              "supportRecall": 0.5123
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0049,
+              "count": 405,
+              "supportRecall": 0.334
+            }
+          },
+          "supportRecall": 0.5693
+        }
+      },
+      "timingsSec": 18100.99
+    }
+  },
+  "elapsedSec": 18214.04,
+  "gates": {
+    "cudaAvailable": false,
+    "zeroDevTuning": true,
+    "zeroTextInReceipt": true
+  },
+  "inputs": {
+    "benchScriptSha256": "180ee917965eb2421d96e070aac6b0aa256ea7254a66ab14940c9b1b3e16f1d6",
+    "distinctParagraphs": 21100,
+    "musiqueDev": {
+      "path": "D:/weft-v2-corpora/musique/musique_dev_eval.jsonl",
+      "sha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82"
+    },
+    "questionCount": 2417,
+    "scriptSha256": "b39fdb4f9ec527b6f553232aad20f9ede6b280e87be81955a1f7a60e6e1f3498"
+  },
+  "kind": "weft-openpool-strong-baselines-v1",
+  "models": {
+    "cross_encoder": {
+      "maxLength": 256,
+      "modelId": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    }
+  },
+  "schemaVersion": 1,
+  "seed": 20261203,
+  "torchThreads": 4
+}

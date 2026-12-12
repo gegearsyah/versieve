@@ -1,0 +1,208 @@
+{
+  "arms": {
+    "B1_flat": {
+      "default": {
+        "buildSeconds": 3.922,
+        "overMerge": null,
+        "recallAt4": {
+          "hits": 1361,
+          "meanRecallAt4": 0.2845914889743782,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      },
+      "percentile": {
+        "buildSeconds": 3.922,
+        "overMerge": null,
+        "recallAt4": {
+          "hits": 1361,
+          "meanRecallAt4": 0.2845914889743782,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      }
+    },
+    "B2_bm25": {
+      "default": {
+        "buildSeconds": 2.317,
+        "overMerge": null,
+        "recallAt4": {
+          "hits": 1722,
+          "meanRecallAt4": 0.36309643294215527,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      },
+      "percentile": {
+        "buildSeconds": 2.317,
+        "overMerge": null,
+        "recallAt4": {
+          "hits": 1722,
+          "meanRecallAt4": 0.36309643294215527,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      }
+    },
+    "B3_average_linkage": {
+      "default": {
+        "buildSeconds": 4.076,
+        "overMerge": {
+          "clusters": 357,
+          "maxSize": 306,
+          "meanLargestClusterShare": 0.9344335313157185,
+          "meanSize": 31.086834733893557
+        },
+        "recallAt4": {
+          "hits": 1743,
+          "meanRecallAt4": 0.38962789846380314,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      },
+      "percentile": {
+        "buildSeconds": 4.076,
+        "overMerge": {
+          "clusters": 357,
+          "maxSize": 306,
+          "meanLargestClusterShare": 0.9344335313157185,
+          "meanSize": 31.086834733893557
+        },
+        "recallAt4": {
+          "hits": 1743,
+          "meanRecallAt4": 0.38962789846380314,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      }
+    },
+    "B4_strict_only": {
+      "default": {
+        "buildSeconds": 12.661,
+        "overMerge": {
+          "clusters": 2867,
+          "maxSize": 24,
+          "meanLargestClusterShare": 0.4303818590729666,
+          "meanSize": 3.870945238925706
+        },
+        "recallAt4": {
+          "hits": 710,
+          "meanRecallAt4": 0.15716569675195202,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      },
+      "percentile": {
+        "buildSeconds": 2.392,
+        "overMerge": {
+          "clusters": 10149,
+          "maxSize": 24,
+          "meanLargestClusterShare": 0.15079193775658703,
+          "meanSize": 1.0935067494334416
+        },
+        "recallAt4": {
+          "hits": 1169,
+          "meanRecallAt4": 0.2508284894680407,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      }
+    },
+    "B5_strict_plus_links": {
+      "default": {
+        "buildSeconds": 13.987,
+        "overMerge": {
+          "clusters": 2864,
+          "maxSize": 24,
+          "meanLargestClusterShare": 0.4303818590729666,
+          "meanSize": 3.875
+        },
+        "recallAt4": {
+          "hits": 710,
+          "meanRecallAt4": 0.15716569675195202,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      },
+      "percentile": {
+        "buildSeconds": 3.169,
+        "overMerge": {
+          "clusters": 10149,
+          "maxSize": 24,
+          "meanLargestClusterShare": 0.15079193775658703,
+          "meanSize": 1.0935067494334416
+        },
+        "recallAt4": {
+          "hits": 1169,
+          "meanRecallAt4": 0.2508284894680407,
+          "possibleNeighbours": 5818,
+          "queries": 2139
+        }
+      }
+    }
+  },
+  "b3TunedThreshold": 0.82,
+  "cosineBestNeighbourDistribution": {
+    "max": 1.0000007152557373,
+    "min": 0.3095487654209137,
+    "p10": 0.6726944386959076,
+    "p50": 0.7883718907833099,
+    "p90": 0.9286596179008484,
+    "p99": 1.000000238418579
+  },
+  "cudaInitialised": false,
+  "dataset": {
+    "contracts": 510,
+    "passages": 22914,
+    "path": "D:\\weft-v2-corpora\\raw\\cuad\\CUAD_v1\\CUAD_v1.json",
+    "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae"
+  },
+  "device": "cpu",
+  "embedSeconds": 803.981,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "engineSettings": {
+    "hubClearanceMargin": 0.08,
+    "maxClusterSize": 24,
+    "maxTrapPenalty": 0.15,
+    "retrieval": "RingKnowledgeIndex.retrieve(seedId,4,flatTop8); query removed before scoring"
+  },
+  "fallbacks": [
+    "none: RingKnowledgeIndex was driven through compileConcentricRingAssembly rings"
+  ],
+  "kind": "weft-structure-link-closure-bench",
+  "measure2": {
+    "evaluationContracts": "odd index",
+    "k": 4,
+    "queries": 2139
+  },
+  "noTrainingUsed": true,
+  "pairedB5MinusB4": {
+    "default": {
+      "ci95High": 0.0,
+      "ci95Low": 0.0,
+      "meanDiff": 0.0,
+      "resamples": 2000,
+      "seed": 20261203
+    },
+    "percentile": {
+      "ci95High": 0.0,
+      "ci95Low": 0.0,
+      "meanDiff": 0.0,
+      "resamples": 2000,
+      "seed": 20261203
+    }
+  },
+  "thresholdSetNote": "B1/B2/B3 do not consume engine thresholds; B3 threshold is tuned on even-index contracts only.",
+  "thresholdSets": {
+    "default": {
+      "tauCore": 0.56,
+      "tauLatch": 0.34,
+      "tauPivot": 0.6
+    },
+    "percentile": {
+      "tauCore": 0.9286596179008484,
+      "tauLatch": 0.5293359822034835,
+      "tauPivot": 0.9286596179008484
+    }
+  }
+}

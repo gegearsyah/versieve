@@ -1,0 +1,74 @@
+{
+  "arms": {
+    "flatCosine": {
+      "maxContextTokens": 1950,
+      "meanAnswerInContextRate": 0.340091,
+      "meanContextTokens": 400.21,
+      "meanExactMatch": 0.105503,
+      "meanF1": 0.184378
+    },
+    "noContext": {
+      "maxContextTokens": 0,
+      "meanAnswerInContextRate": 0.0,
+      "meanContextTokens": 0.0,
+      "meanExactMatch": 0.018204,
+      "meanF1": 0.071791
+    },
+    "ringWalk": {
+      "maxContextTokens": 1897,
+      "meanAnswerInContextRate": 0.395118,
+      "meanContextTokens": 421.05,
+      "meanExactMatch": 0.134878,
+      "meanF1": 0.21085
+    }
+  },
+  "cudaInitialised": false,
+  "device": "cpu",
+  "elapsedSec": 6247.26,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "inputs": {
+    "dataSha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82",
+    "driverSha256": "6adbd9efc438ae9bea88b622df5b419b42efef6197a2586b3feb7a2a01945245"
+  },
+  "instructionPrompt": "Answer the question using only the provided passages. Reply with a short answer only.",
+  "k": 3,
+  "kind": "weft-musique-answer-bench",
+  "maxNewTokens": 16,
+  "noTrainingUsedMuSiQue": true,
+  "pairedRingWalkMinusFlat": {
+    "exactMatch": {
+      "better": 149,
+      "ci95High": 0.041787,
+      "ci95Low": 0.017377,
+      "meanDelta": 0.029375,
+      "n": 2417,
+      "pValueOneSided": 0.0,
+      "resamples": 10000,
+      "tied": 2190,
+      "worse": 78
+    },
+    "f1": {
+      "better": 258,
+      "ci95High": 0.038579,
+      "ci95Low": 0.014505,
+      "meanDelta": 0.026472,
+      "n": 2417,
+      "pValueOneSided": 0.0,
+      "resamples": 10000,
+      "tied": 1965,
+      "worse": 194
+    }
+  },
+  "readerModel": "Qwen/Qwen2.5-1.5B-Instruct",
+  "readerPrecision": "bfloat16",
+  "sampleHopCounts": {
+    "2": 1252,
+    "3": 760,
+    "4": 405
+  },
+  "sampleIndicesSha256": "b2778fa89de818a5521e9ce32dbd4ef31710e06f491f2af14df540d57bd1d1a9",
+  "sampleSeed": 20261203,
+  "sampleSize": 2417,
+  "schemaVersion": 1,
+  "torchThreads": 2
+}

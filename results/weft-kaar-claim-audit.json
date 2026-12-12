@@ -1,0 +1,395 @@
+{
+  "kind": "weft-kaar-claim-audit-v1",
+  "runId": "697977f6cf26ff74fe0188a89c590cd1fefe90c13a1b6b206fd3267778dfbd11",
+  "manuscript": "paper/versieve-knowledge-as-a-ring.tex",
+  "manuscriptSha256": "5c7e00feae9aaa37b5d8124064bb0b5e9444dc18174cef5d4c803097e46272f1",
+  "claimCount": 53,
+  "verdicts": [
+    {
+      "id": "KAAR-01",
+      "source": "results/weft-v2-saturation-diagnosis/receipt.json",
+      "tokensVerified": 5,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-02",
+      "source": "results/weft-v2-saturation-diagnosis/receipt.json",
+      "tokensVerified": 6,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-03",
+      "source": "results/weft-v2-saturation-diagnosis/receipt.json",
+      "tokensVerified": 2,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-04",
+      "source": "results/weft-v2-zeroshot-matrix/receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-05",
+      "source": "results/weft-v2-zeroshot-matrix/receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-06",
+      "source": "results/weft-v2-zeroshot-matrix/receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-07",
+      "source": "results/weft-v2-generalist-training/receipt.json",
+      "tokensVerified": 6,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-08",
+      "source": "results/weft-6r/primary-training.json",
+      "tokensVerified": 5,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-09",
+      "source": "results/weft-6r/primary-matrix.json",
+      "tokensVerified": 8,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-10",
+      "source": "results/weft-6r/with-swebench-training.json",
+      "tokensVerified": 2,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-11",
+      "source": "results/weft-6r/with-swebench-matrix.json",
+      "tokensVerified": 7,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-12",
+      "source": "results/weft-6r/loco-no-se-matrix.json",
+      "tokensVerified": 3,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-13",
+      "source": "results/weft-6r/loco-no-estates-matrix.json",
+      "tokensVerified": 3,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-14",
+      "source": "results/weft-6r-ood/ep1-soup3-matrix.json",
+      "tokensVerified": 3,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-15",
+      "source": "results/weft-6r-ood/c1-quarter-se-matrix.json",
+      "tokensVerified": 3,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-16",
+      "source": "results/weft-6r-ood/interp-seed-soup-a25-matrix.json",
+      "tokensVerified": 3,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-17",
+      "source": "results/weft-6r-ood/mpnet-ep1-matrix.json",
+      "tokensVerified": 2,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-18",
+      "source": "results/weft-6r-ood/l12-ep1-matrix.json",
+      "tokensVerified": 2,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-19",
+      "source": "results/weft-6r-ood/encoder-swap-folds-gte-receipt.json",
+      "tokensVerified": 2,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-20",
+      "source": "results/weft-6r-ood/encoder-swap-receipt.json",
+      "tokensVerified": 2,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-21",
+      "source": "results/weft-6r-ood/gates-receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-22",
+      "source": "results/weft-counterpart-bench-overlap/overlap-receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-23",
+      "source": "results/weft-counterpart-bench-lowov/receipt.json",
+      "tokensVerified": 1,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-24",
+      "source": "results/weft-entity-judge-bench/receipt-musique-entity.json",
+      "tokensVerified": 7,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-25",
+      "source": "results/weft-entity-judge-bench/receipt-musique-nn.json",
+      "tokensVerified": 1,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-26",
+      "source": "results/weft-entity-judge-bench/paired-receipt-musique-entity_graph.json",
+      "tokensVerified": 5,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-27",
+      "source": "results/weft-v2-ring-closure-hierarchy/receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-28",
+      "source": "results/weft-se-ring-assembly-sqa/receipt.json",
+      "tokensVerified": 9,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-29",
+      "source": "results/weft-v2-quran-symmetry-probe/receipt.json",
+      "tokensVerified": 9,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-30",
+      "source": "results/weft-quran-symmetry-probe-encoders/receipt.json",
+      "tokensVerified": 5,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-31",
+      "source": "results/weft-v2-ring-retrieval-bench/receipt.json",
+      "tokensVerified": 10,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-32",
+      "source": "results/weft-se-ring-order-ablation/layout-variants-receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-33",
+      "source": "results/weft-v2-prefix-cache-bench/receipt.json",
+      "tokensVerified": 10,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-34",
+      "source": "results/weft-v2-ring-lora-stats/receipt.json",
+      "tokensVerified": 8,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-35",
+      "source": "results/weft-dual-judge-bench/receipt-musique.json",
+      "tokensVerified": 13,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-36",
+      "source": "results/weft-dual-judge-bench/receipt-cqadupstack.json",
+      "tokensVerified": 9,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-37",
+      "source": "results/weft-enterprise-judge-bench/receipt.json",
+      "tokensVerified": 10,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-38",
+      "source": "results/weft-v2-encoder-onnx/receipt.json",
+      "tokensVerified": 3,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-39",
+      "source": "results/weft-crosssource-ringbench/receipt.json",
+      "tokensVerified": 8,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-40",
+      "source": "results/weft-pivot-closure-bench/receipt.json",
+      "tokensVerified": 10,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-41",
+      "source": "results/weft-openpool-ringwalk-bench/receipt.json",
+      "tokensVerified": 14,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-42",
+      "source": "results/weft-openpool-ringwalk-bench/receipt.json",
+      "tokensVerified": 14,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-43",
+      "source": "results/weft-lifecycle-bench/receipt.json",
+      "tokensVerified": 6,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-44",
+      "source": "results/weft-lifecycle-bench/receipt.json",
+      "tokensVerified": 9,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-45",
+      "source": "results/weft-se-bench-sqa/qwen15-ring-edge/benchmark-receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-46",
+      "source": "results/weft-public-multihop-bench/receipt-musique-answer-q2417.json",
+      "tokensVerified": 26,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-47",
+      "source": "results/weft-v2-ring-retrieval-bench/receipt.json",
+      "tokensVerified": 9,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-48",
+      "source": "results/weft-pivot-closure-layout-bench/receipt.json",
+      "tokensVerified": 49,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-49",
+      "source": "results/weft-pep-structure-link-closure-bench/receipt.json",
+      "tokensVerified": 28,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-50",
+      "source": "results/weft-openpool-strong-baselines/receipt.json",
+      "tokensVerified": 32,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-51",
+      "source": "results/weft-counterpart-reranker-baseline/receipt.json",
+      "tokensVerified": 10,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-52",
+      "source": "results/weft-public-multihop-bench-gpu-k3/receipt-musique-answer-q2417.json",
+      "tokensVerified": 90,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-53",
+      "source": "results/weft-public-multihop-bench-gpu-k5/receipt-musique-answer-q2417.json",
+      "tokensVerified": 81,
+      "verdict": "pass"
+    }
+  ],
+  "sourceDigests": {
+    "results/weft-v2-saturation-diagnosis/receipt.json": "b6e3b9c6aba03d193d9c32be406f67b89868e4048d601cf945ac9187f5b7bcb3",
+    "results/weft-v2-zeroshot-matrix/receipt.json": "54918ee32306413a22749a37cfb9054cbe4883ae38dcf043445f18e049f9616d",
+    "results/weft-v2-generalist-training/receipt.json": "9017bf92632a513bcf221231ae9ca6cb36f74f6e453cb27a82a71967b4a43096",
+    "results/weft-6r/primary-training.json": "c6d162938521f27fbbd41b5cf3d4339fec36e63d8394f4695b5ae33252b5c9a7",
+    "results/weft-6r/primary-matrix.json": "72b035e0d9c68ac2087f790948c7caf4751831f5fdf051e45063903e3999ced9",
+    "results/weft-6r/with-swebench-training.json": "979d23113cec9119ca075ab83c28744439342e7dee0dcc02e25c5455356336d6",
+    "results/weft-6r/with-swebench-matrix.json": "a8a1188b074401148db7ad27527bc5e66fa2944cf74cae9c4366f4c2218847c6",
+    "results/weft-6r/loco-no-se-matrix.json": "2f9915eff4a339a97474178049ea60e4a1b5f0f77d31a5cd315e4203e08fcfa4",
+    "results/weft-6r/loco-no-estates-matrix.json": "e2fe0358252d9c52f06d61038526e2c1e017504bdd94c6f924bf86ec7ef57cfd",
+    "results/weft-6r-ood/ep1-soup3-matrix.json": "9ee75490ecfe3ce10b937893caaeacfe366aa949c9b4be2936172db50b3ca39e",
+    "results/weft-6r-ood/c1-quarter-se-matrix.json": "d7c5629c9aab7d3a5bc1c9df1a61a365d814e12a896ecd08ca1ab2d498a12516",
+    "results/weft-6r-ood/interp-seed-soup-a25-matrix.json": "9782b8d75a423840222946576fb5ec882ee95e6b0cba65c549eb87e973f41e10",
+    "results/weft-6r-ood/mpnet-ep1-matrix.json": "c8c69e4a79139ebb558aefea34827216f448778569d033403eea45486a3b8474",
+    "results/weft-6r-ood/l12-ep1-matrix.json": "a8905c1877a36ecca40c738176eb29b827cef72721c15bb78baf35aa0de40619",
+    "results/weft-6r-ood/encoder-swap-folds-gte-receipt.json": "0797b857eb77dc7dce12370b0c854d65b02dd2c754065de678304c8e46a4ff85",
+    "results/weft-6r-ood/encoder-swap-receipt.json": "37f5243cf540396d9b1f6296bb40ba0035b2d2e6ccc884328f30d66efcef9c91",
+    "results/weft-6r-ood/gates-receipt.json": "73811c7468e51838175f2f1c8db9b87443a7ce7bdb26f3e28e0f0a1b3ee98375",
+    "results/weft-counterpart-bench-overlap/overlap-receipt.json": "cb94bd9125eb07944a674b44c0fdefef0c5f323af8d2a5b147a5e729b2a8f664",
+    "results/weft-counterpart-bench-overlap/receipt.json": "0d1eab8d091b772d245f299c6f63b16c12518833462c0d86e9554ca76916b216",
+    "results/weft-counterpart-bench-lowov/receipt.json": "d3b59938dcfec9c617e80e6e08c42033081364ff314f5755372363a31ae68c60",
+    "results/weft-entity-judge-bench/receipt-musique-entity.json": "d88ace3a6c60eb178baf7fbc6414fc5c76c98f151d44149a1a67c7aca4a25eca",
+    "results/weft-entity-judge-bench/receipt-musique-nn.json": "54664a8d8e3c6734dc9d4eb9e5db144c2772efb91a49f429be31cd10471acb48",
+    "results/weft-entity-judge-bench/paired-receipt-musique-entity_graph.json": "e20cb327b8a73ba87c5eae20c70626457da4adc933e786085dae44891771eb8d",
+    "results/weft-v2-ring-closure-hierarchy/receipt.json": "f0e8238483f43c74888aabd924bf9b4bbb468120d1b20d35c4cb9ed2b589d88f",
+    "results/weft-se-ring-assembly-sqa/receipt.json": "38a19b04526e10d76d21d2cad714a0ebeddb2f50fc66463d71900c2498966080",
+    "results/weft-v2-quran-symmetry-probe/receipt.json": "24b7395c56eab617f95537008a77ac59f3622fd896b52d117a234b2b3674692f",
+    "results/weft-quran-symmetry-probe-encoders/receipt.json": "92445f53a25b3f8306e99ba77182427641fa3f03cb8449cba0782285bd5c8611",
+    "results/weft-v2-ring-retrieval-bench/receipt.json": "2f549ca9963b37a85fafd526ee9b356f1b3c25759cc59b9bc9bf9852e9a71315",
+    "results/weft-se-ring-order-ablation/layout-variants-receipt.json": "1918c2e5eef4d94dd4c332ee96d9113f84b738fe2c3ae8f7fbfd3634765c73aa",
+    "results/weft-se-ring-order-ablation/receipt.json": "094bd4c34fb86a2d511edf3fd2bbe202d04e6d4abb8b130adf3f4ac28f3c1aeb",
+    "results/weft-v2-prefix-cache-bench/receipt.json": "d4cbeb258d9945e2a5b66c66bc39403c9b42a0a1e3b3c1e53bbe69e5dd4fda8d",
+    "results/weft-v2-ring-lora-stats/receipt.json": "8b65b9ad8f5faf7d4b13d0a939322c8e750130093f3f04ede0a45584ce00f193",
+    "results/weft-dual-judge-bench/receipt-musique.json": "93181f18ce640b2c0d37a2118460425d2751e5b7e95ecb54c4615cc54ae52031",
+    "results/weft-dual-judge-bench/overlap-receipt-musique.json": "318154aa34686cba4aa7ad2fcdf8d598c30d38853262d9cdf23f6b331cdaabfe",
+    "results/weft-dual-judge-bench/paired-receipt-musique-dual_substrate_v2.json": "5368078aa5bd5aa0383ef52044a44dd9cdcf3d9870429c7c18a5ee4a9558a6b4",
+    "results/weft-dual-judge-bench/receipt-cqadupstack.json": "e0d7442848b04ff69090189d3bb9582eeb2774c9e37c1faec29f3a99e85dd9c3",
+    "results/weft-dual-judge-bench/overlap-receipt-cqadupstack.json": "27bbb048498b016d0b0a13e5e40b5e2f72341dc19ae2097c1e98e10ebf66aaf2",
+    "results/weft-dual-judge-bench/paired-receipt-cqadupstack-dual_substrate_v2.json": "a8f92a48cd9f3063a2de0fdff93e459c5bf8f2b6332cb9a5acdba91b73daa0ba",
+    "results/weft-dual-judge-bench/paired-receipt-cqadupstack-dual_substrate_v2-overlap0.25.json": "89e1f0299d793a0b61a42f4b7e94c317e6a02c1160fbc4dff5ae7b9be1022e2c",
+    "results/weft-enterprise-judge-bench/receipt.json": "99ad48138bb883731402495f484892e06334b5f0f8151901418147c553f68542",
+    "results/weft-v2-encoder-onnx/receipt.json": "cd7a2f56a6599ee266194dca73510e4faccbb4556be17b3cd12bdce532e4962e",
+    "results/weft-crosssource-ringbench/receipt.json": "c3075c2a6fa4b60d362dd9f6a570d31d5ae958ac63a5032611e641605dd17259",
+    "results/weft-pivot-closure-bench/receipt.json": "0b5a9da1f8f1a4db73f740b7388918a1b49c47fc2134c8d5aa530ccf7b7a4e24",
+    "results/weft-openpool-ringwalk-bench/receipt.json": "b137cfb23ecf62d873c4e10234396fe8473e5f7ec3fc53ed0ff2960dd75897cc",
+    "results/weft-lifecycle-bench/receipt.json": "b0afeac7ca4eb2b23b574d367364259ff6e4f4a454093236bb95948c7cb87480",
+    "results/weft-se-bench-sqa/qwen15-ring-edge/benchmark-receipt.json": "990c7b5734653bd2d02a1e9b8f32677b7bb2244db6fee5056f217b5e2687e73a",
+    "results/weft-se-bench-sqa/qwen15-ring-center/benchmark-receipt.json": "603aa6d03507b8ef440a40b67ab2d3ddacea497b25b4fff4d7bf65d89801a2bb",
+    "results/weft-se-bench-sqa/lfm3-ring-center/benchmark-receipt.json": "59890dec9ec3c440ee64821b862458ef38c29f2e428378a55bc54b472d20d9ff",
+    "results/weft-se-bench-sqa/lfm3-ring-edge/benchmark-receipt.json": "771f72a0fb7ba88c20e087eb3018947c75d1a2c107ac57829601603ff731aa87",
+    "results/weft-public-multihop-bench/receipt-musique-answer-q2417.json": "20f69fc7e0ab495b6f6bd6b9e023075f56b25d6e86bf7bc73234233853c93f2f",
+    "results/weft-public-multihop-bench/per-hop-musique-answer-q2417.json": "d335b46d2cee6cd18ea4a2f9cb5ce473bbf866659ee4cb5013fc4edcc50dda02",
+    "results/weft-structure-link-closure-bench/receipt.json": "648aa3a41c2c4d2e08d89ace1ce77be5d13b1fa18f035b1aa6b5e7f9c61becd6",
+    "results/weft-pivot-closure-layout-bench/receipt.json": "f747b73013cafe7d4a9e998d318f70e679866cb8a8657026dc3add5e9076f558",
+    "results/weft-pep-structure-link-closure-bench/receipt.json": "7e43751745b4fdbb9326598d74ec0ca984d12976085960d7db7ea7f8b90d9914",
+    "results/weft-openpool-strong-baselines/receipt.json": "5a147d8b14e3397041508397cdce4be926199b001ec182641e5ab61c4beba28b",
+    "results/weft-counterpart-reranker-baseline/receipt.json": "d080a7c152a139834773965f7d6b963860e8fa3af5ec48cb85ee3110466f945b",
+    "results/weft-public-multihop-bench-gpu-k3/receipt-musique-answer-q2417.json": "8a741f445b4bd5bdd69d025b83a0c364e6f1c3daddff70e02f1880bd9b8848fe",
+    "results/weft-public-multihop-bench-gpu-k3/per-hop-musique-answer-q2417.json": "c2bd15ec60e55496a66c170eab0b5186b49ff5fa5b98e3ceb0198ceb68c70bc4",
+    "results/weft-public-multihop-bench-gpu-k5/receipt-musique-answer-q2417.json": "70621c05ed937092bd12bc757fb6a506de4ed702d9ecebc72f19e438d2b3dbef",
+    "results/weft-public-multihop-bench-gpu-k5/per-hop-musique-answer-q2417.json": "0f9e5a21a874559d07c2f4340b3f6a12648a5e9aea4e7058552cd8f90ef3ea46"
+  },
+  "styleSweep": {
+    "linesScanned": 684,
+    "bannedRulesChecked": 8,
+    "hits": []
+  },
+  "createdAt": "2026-12-12T03:01:35.759Z"
+}

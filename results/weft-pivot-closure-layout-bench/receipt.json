@@ -1,0 +1,170 @@
+{
+  "benchmarks": {
+    "stackExchangeSqa": {
+      "queries": 865,
+      "results": {
+        "k=4": {
+          "center": {
+            "anyAnswerRecall": 0.924855,
+            "authorDisjointCounterpartCoverage": 0.869364,
+            "bestAnswerRecall": 0.871676
+          },
+          "chronological": {
+            "anyAnswerRecall": 0.885549,
+            "authorDisjointCounterpartCoverage": 0.833526,
+            "bestAnswerRecall": 0.839306
+          },
+          "pivot_first": {
+            "anyAnswerRecall": 0.726012,
+            "authorDisjointCounterpartCoverage": 0.669364,
+            "bestAnswerRecall": 0.613873
+          },
+          "random_s1": {
+            "anyAnswerRecall": 0.804624,
+            "authorDisjointCounterpartCoverage": 0.751445,
+            "bestAnswerRecall": 0.695954
+          },
+          "random_s2": {
+            "anyAnswerRecall": 0.877457,
+            "authorDisjointCounterpartCoverage": 0.824277,
+            "bestAnswerRecall": 0.828902
+          },
+          "random_s3": {
+            "anyAnswerRecall": 0.810405,
+            "authorDisjointCounterpartCoverage": 0.757225,
+            "bestAnswerRecall": 0.692486
+          }
+        },
+        "k=6": {
+          "center": {
+            "anyAnswerRecall": 0.936416,
+            "authorDisjointCounterpartCoverage": 0.879769,
+            "bestAnswerRecall": 0.909827
+          },
+          "chronological": {
+            "anyAnswerRecall": 0.937572,
+            "authorDisjointCounterpartCoverage": 0.882081,
+            "bestAnswerRecall": 0.909827
+          },
+          "pivot_first": {
+            "anyAnswerRecall": 0.904046,
+            "authorDisjointCounterpartCoverage": 0.849711,
+            "bestAnswerRecall": 0.856647
+          },
+          "random_s1": {
+            "anyAnswerRecall": 0.922543,
+            "authorDisjointCounterpartCoverage": 0.865896,
+            "bestAnswerRecall": 0.873988
+          },
+          "random_s2": {
+            "anyAnswerRecall": 0.936416,
+            "authorDisjointCounterpartCoverage": 0.880925,
+            "bestAnswerRecall": 0.907514
+          },
+          "random_s3": {
+            "anyAnswerRecall": 0.923699,
+            "authorDisjointCounterpartCoverage": 0.867052,
+            "bestAnswerRecall": 0.87052
+          }
+        }
+      }
+    },
+    "ubuntuIrc": {
+      "queries": 296,
+      "results": {
+        "k=4": {
+          "center": {
+            "closingFixRecall": 0.256757,
+            "completePairPivotPlusFixRecall": 0.131757,
+            "lowOverlapClosingFixRecall": 0.233871,
+            "lowOverlapCompletePairRecall": 0.112903
+          },
+          "chronological": {
+            "closingFixRecall": 0.10473,
+            "completePairPivotPlusFixRecall": 0.081081,
+            "lowOverlapClosingFixRecall": 0.084677,
+            "lowOverlapCompletePairRecall": 0.068548
+          },
+          "pivot_first": {
+            "closingFixRecall": 0.114865,
+            "completePairPivotPlusFixRecall": 0.077703,
+            "lowOverlapClosingFixRecall": 0.096774,
+            "lowOverlapCompletePairRecall": 0.064516
+          },
+          "random_s1": {
+            "closingFixRecall": 0.239865,
+            "completePairPivotPlusFixRecall": 0.094595,
+            "lowOverlapClosingFixRecall": 0.21371,
+            "lowOverlapCompletePairRecall": 0.072581
+          },
+          "random_s2": {
+            "closingFixRecall": 0.155405,
+            "completePairPivotPlusFixRecall": 0.087838,
+            "lowOverlapClosingFixRecall": 0.129032,
+            "lowOverlapCompletePairRecall": 0.072581
+          },
+          "random_s3": {
+            "closingFixRecall": 0.206081,
+            "completePairPivotPlusFixRecall": 0.094595,
+            "lowOverlapClosingFixRecall": 0.177419,
+            "lowOverlapCompletePairRecall": 0.072581
+          }
+        },
+        "k=6": {
+          "center": {
+            "closingFixRecall": 0.293919,
+            "completePairPivotPlusFixRecall": 0.185811,
+            "lowOverlapClosingFixRecall": 0.258065,
+            "lowOverlapCompletePairRecall": 0.157258
+          },
+          "chronological": {
+            "closingFixRecall": 0.179054,
+            "completePairPivotPlusFixRecall": 0.148649,
+            "lowOverlapClosingFixRecall": 0.141129,
+            "lowOverlapCompletePairRecall": 0.125
+          },
+          "pivot_first": {
+            "closingFixRecall": 0.182432,
+            "completePairPivotPlusFixRecall": 0.135135,
+            "lowOverlapClosingFixRecall": 0.141129,
+            "lowOverlapCompletePairRecall": 0.108871
+          },
+          "random_s1": {
+            "closingFixRecall": 0.290541,
+            "completePairPivotPlusFixRecall": 0.165541,
+            "lowOverlapClosingFixRecall": 0.25,
+            "lowOverlapCompletePairRecall": 0.137097
+          },
+          "random_s2": {
+            "closingFixRecall": 0.260135,
+            "completePairPivotPlusFixRecall": 0.162162,
+            "lowOverlapClosingFixRecall": 0.21371,
+            "lowOverlapCompletePairRecall": 0.129032
+          },
+          "random_s3": {
+            "closingFixRecall": 0.27027,
+            "completePairPivotPlusFixRecall": 0.175676,
+            "lowOverlapClosingFixRecall": 0.225806,
+            "lowOverlapCompletePairRecall": 0.137097
+          }
+        }
+      }
+    }
+  },
+  "cpuThreads": 3,
+  "cudaVisibleDevices": "-1",
+  "device": "cpu",
+  "elapsedSec": 19.66,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "kind": "weft-pivot-closure-layout-bench-v1",
+  "predOrders": [
+    "pivot_first",
+    "chronological",
+    "random_s1",
+    "random_s2",
+    "random_s3"
+  ],
+  "spec": "gegearsyah/versieve#101",
+  "ticket": "gegearsyah/versieve#101",
+  "zeroCustomerTraining": true
+}

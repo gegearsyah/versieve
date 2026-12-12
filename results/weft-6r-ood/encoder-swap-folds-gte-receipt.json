@@ -1,0 +1,26 @@
+{
+  "kind": "weft-6r-encoder-swap-receipt-v1",
+  "scoringMetric": "averagePrecision (PR-AUC)",
+  "encoders": [
+    {
+      "encoder": "Alibaba-NLP/gte-modernbert-base",
+      "files": [
+        {
+          "file": "results\\weft-se-pairs-crosstheme-sqa\\eval.jsonl",
+          "pairs": 6000,
+          "positives": 2000,
+          "prauc": 0.8029
+        },
+        {
+          "file": "results\\weft-training-pairs-fullscale-live-v5\\heldout-eval.jsonl",
+          "pairs": 2200,
+          "positives": 453,
+          "prauc": 0.3137
+        }
+      ],
+      "revision": null,
+      "downloadSec": 690.9
+    }
+  ],
+  "untrainedMiniLMReference": {}
+}

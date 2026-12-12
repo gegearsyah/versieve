@@ -1,0 +1,183 @@
+{
+  "ayatAlKursiMicroRingTest": {
+    "clauseCount": 9,
+    "measures": {
+      "all-mpnet-base-v2": {
+        "allMatchingsMean": 0.52663,
+        "allMatchingsStd": 0.029775,
+        "concentricMirrorMean": 0.552313,
+        "exactPermutationPValue": 0.2,
+        "exactRankOutOf105": 21,
+        "mirrorMinusOffDiagonal": 0.029965,
+        "mirrorMinusSequential": 0.012853,
+        "nonMirrorOffDiagonalMean": 0.522349,
+        "perMirrorPairScores": [
+          0.605123,
+          0.521721,
+          0.618237,
+          0.464172
+        ],
+        "sequentialAdjacentMean": 0.53946,
+        "totalPerfectMatchings": 105
+      },
+      "bge-large-en-v1.5": {
+        "allMatchingsMean": 0.671614,
+        "allMatchingsStd": 0.017233,
+        "concentricMirrorMean": 0.712517,
+        "exactPermutationPValue": 0.009524,
+        "exactRankOutOf105": 1,
+        "mirrorMinusOffDiagonal": 0.04772,
+        "mirrorMinusSequential": 0.033046,
+        "nonMirrorOffDiagonalMean": 0.664796,
+        "perMirrorPairScores": [
+          0.711169,
+          0.755438,
+          0.751177,
+          0.632281
+        ],
+        "sequentialAdjacentMean": 0.679471,
+        "totalPerfectMatchings": 105
+      },
+      "gte-modernbert-base": {
+        "allMatchingsMean": 0.703497,
+        "allMatchingsStd": 0.017765,
+        "concentricMirrorMean": 0.734905,
+        "exactPermutationPValue": 0.028571,
+        "exactRankOutOf105": 3,
+        "mirrorMinusOffDiagonal": 0.036643,
+        "mirrorMinusSequential": 0.021912,
+        "nonMirrorOffDiagonalMean": 0.698262,
+        "perMirrorPairScores": [
+          0.695983,
+          0.769849,
+          0.785623,
+          0.688164
+        ],
+        "sequentialAdjacentMean": 0.712993,
+        "totalPerfectMatchings": 105
+      }
+    },
+    "pattern": "A-B-C-D-X-D'-C'-B'-A'"
+  },
+  "corpusWideMultiRukuMirrorTest": {
+    "measures": {
+      "all-mpnet-base-v2": {
+        "mirrorLift": 0.019921,
+        "mirrorMeanCosine": 0.497437,
+        "nonAdjacentMirrorRukuPairs": 184,
+        "nonAdjacentNonMirrorRukuPairs": 2430,
+        "nonMirrorMeanCosine": 0.477516,
+        "permutationPValue": 0.013597,
+        "permutations": 5000
+      },
+      "bge-large-en-v1.5": {
+        "mirrorLift": 0.004812,
+        "mirrorMeanCosine": 0.808829,
+        "nonAdjacentMirrorRukuPairs": 184,
+        "nonAdjacentNonMirrorRukuPairs": 2430,
+        "nonMirrorMeanCosine": 0.804017,
+        "permutationPValue": 0.061588,
+        "permutations": 5000
+      },
+      "gte-modernbert-base": {
+        "mirrorLift": 0.006448,
+        "mirrorMeanCosine": 0.757171,
+        "nonAdjacentMirrorRukuPairs": 184,
+        "nonAdjacentNonMirrorRukuPairs": 2430,
+        "nonMirrorMeanCosine": 0.750723,
+        "permutationPValue": 0.066387,
+        "permutations": 5000
+      }
+    }
+  },
+  "encoderConfig": {
+    "all-mpnet-base-v2": {
+      "batchSize": 8,
+      "device": "cuda",
+      "dtype": "float16",
+      "maxSeqLength": 512,
+      "pooling": "mean",
+      "repo": "sentence-transformers/all-mpnet-base-v2"
+    },
+    "bge-large-en-v1.5": {
+      "batchSize": 8,
+      "device": "cuda",
+      "dtype": "float16",
+      "maxSeqLength": 512,
+      "pooling": "cls",
+      "repo": "BAAI/bge-large-en-v1.5"
+    },
+    "gte-modernbert-base": {
+      "batchSize": 8,
+      "device": "cuda",
+      "dtype": "float16",
+      "maxSeqLength": 8192,
+      "pooling": "cls",
+      "repo": "Alibaba-NLP/gte-modernbert-base"
+    }
+  },
+  "kind": "weft-quran-symmetry-probe-encoders-v1",
+  "reproducedSourceReceipt": true,
+  "sourceReceiptSha256": "24b7395c56eab617f95537008a77ac59f3622fd896b52d117a234b2b3674692f",
+  "surahAlBaqarahRingTest": {
+    "measures": {
+      "all-mpnet-base-v2": {
+        "allMatchingsMean": 0.552861,
+        "allMatchingsStd": 0.028363,
+        "concentricMirrorMean": 0.557712,
+        "exactPermutationPValue": 0.390476,
+        "exactRankOutOf105": 41,
+        "mirrorMinusOffDiagonal": 0.00566,
+        "mirrorMinusSequential": -0.035343,
+        "nonMirrorOffDiagonalMean": 0.552053,
+        "perMirrorPairScores": [
+          0.599022,
+          0.680249,
+          0.451775,
+          0.499804
+        ],
+        "sequentialAdjacentMean": 0.593056,
+        "totalPerfectMatchings": 105
+      },
+      "bge-large-en-v1.5": {
+        "allMatchingsMean": 0.828224,
+        "allMatchingsStd": 0.007221,
+        "concentricMirrorMean": 0.836156,
+        "exactPermutationPValue": 0.133333,
+        "exactRankOutOf105": 14,
+        "mirrorMinusOffDiagonal": 0.009254,
+        "mirrorMinusSequential": -0.000408,
+        "nonMirrorOffDiagonalMean": 0.826902,
+        "perMirrorPairScores": [
+          0.822008,
+          0.857419,
+          0.826786,
+          0.838413
+        ],
+        "sequentialAdjacentMean": 0.836565,
+        "totalPerfectMatchings": 105
+      },
+      "gte-modernbert-base": {
+        "allMatchingsMean": 0.81648,
+        "allMatchingsStd": 0.012477,
+        "concentricMirrorMean": 0.832635,
+        "exactPermutationPValue": 0.12381,
+        "exactRankOutOf105": 13,
+        "mirrorMinusOffDiagonal": 0.018847,
+        "mirrorMinusSequential": 0.025857,
+        "nonMirrorOffDiagonalMean": 0.813787,
+        "perMirrorPairScores": [
+          0.770851,
+          0.840659,
+          0.848803,
+          0.870226
+        ],
+        "sequentialAdjacentMean": 0.806778,
+        "totalPerfectMatchings": 105
+      }
+    },
+    "pattern": "A-B-C-D-X-D'-C'-B'-A'",
+    "sectionCount": 9
+  },
+  "textPolicy": "identical bilingual diacritics-stripped Arabic plus English lowercased docs and identical boundaries as the source probe"
+}
