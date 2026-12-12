@@ -10,8 +10,9 @@ workstation is needed for other research or kills runs for low memory.
 | Dataset | `gegeardiyansyah/weft-ring-readiness-inputs` | `inputs.zip` with `inputs/inputs/repo/scripts` (bench scripts), `inputs/inputs/repo/results` (Stack Exchange SQA and eval questions), `inputs/inputs/D-tree/weft-v2-corpora` (MuSiQue dev file and counterpart folder, MiniLM caches, Ubuntu IRC test split), `inputs/inputs/hf` (MiniLM and MS MARCO cross-encoder caches); plus `qwen-sha256.txt`, the expected SHA-256 of the reader weights |
 | Notebook | `gegeardiyansyah/weft-ring-readiness-wave` | The runner, the same code as `scripts/run-weft-kaggle-answer-runner.py` |
 
-The local staging folder (`D:/weft-kaggle-bundle`) was removed on 2026-12-12. The
-dataset and the notebook stay.
+The local staging folder (`D:/weft-kaggle-bundle`, about 644 MB of uploads and
+downloaded outputs) is no longer needed and can be deleted. The dataset and the
+notebook stay.
 
 ## How to use it
 
