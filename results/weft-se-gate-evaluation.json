@@ -1,0 +1,177 @@
+{
+  "kind": "weft-v5-gate-evaluation",
+  "modelDir": "models\\weft-specialist-se",
+  "modelSha256": "c7347c76c70066ccc64c86a53678592f41fd03393fb7b15998885683229c3885",
+  "evalJsonl": "results/weft-se-pairs-sqa/eval.jsonl",
+  "thresholdSelection": "in-sample max-F1 sweep (disclosed), same convention as the W1 harness",
+  "counts": {
+    "eval": 6000,
+    "heldout": 6000
+  },
+  "gate1WithinCoverage": {
+    "f1": 0.6922305764411028,
+    "precision": 0.6939698492462312,
+    "recall": 0.6905,
+    "threshold": 0.04111509770154953,
+    "pairs": 6000,
+    "positives": 2000
+  },
+  "perPairType": {
+    "se-different-theme-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2000,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.03816516697406769,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.025359921709361147
+      }
+    },
+    "se-same-theme-different-thread-negative": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2000,
+        "positives": 0
+      },
+      "meanScorePositive": null,
+      "meanScoreNegative": 0.09140641987323761,
+      "lexicalOverlap": {
+        "positiveMean": null,
+        "negativeMean": 0.030629689181716338
+      }
+    },
+    "se-same-thread-positive": {
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2000,
+        "positives": 2000
+      },
+      "meanScorePositive": 0.4958251416683197,
+      "meanScoreNegative": null,
+      "lexicalOverlap": {
+        "positiveMean": 0.06515543902066173,
+        "negativeMean": null
+      }
+    }
+  },
+  "bm25": {
+    "modelId": "in-repo BM25 (k1=1.2, b=0.75), symmetrized by the mean",
+    "perPairType": {
+      "se-different-theme-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2000,
+        "positives": 0
+      },
+      "se-same-theme-different-thread-negative": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2000,
+        "positives": 0
+      },
+      "se-same-thread-positive": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 2000,
+        "positives": 2000
+      }
+    }
+  },
+  "hardBuckets": {
+    "strata-paraphrase": {
+      "positivesType": "source-disjoint-same-theme-positive",
+      "negativesType": "source-disjoint-near-topic-negative",
+      "pairs": 0,
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 0,
+        "positives": 0
+      },
+      "bm25": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 0,
+        "positives": 0
+      }
+    },
+    "compliance-control": {
+      "positivesType": "source-disjoint-compliance-positive",
+      "negativesType": "compliance-near-requirement-negative",
+      "pairs": 0,
+      "linkHead": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 0,
+        "positives": 0
+      },
+      "bm25": {
+        "f1": null,
+        "precision": null,
+        "recall": null,
+        "threshold": null,
+        "pairs": 0,
+        "positives": 0
+      }
+    }
+  },
+  "gate6NonKnowledge": {},
+  "gate2HeldoutShape": {
+    "f1": 0.6922305764411028,
+    "precision": 0.6939698492462312,
+    "recall": 0.6905,
+    "threshold": 0.04111509770154953,
+    "pairs": 6000,
+    "positives": 2000
+  },
+  "gate2HeldoutPerPairType": {
+    "se-different-theme-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 2000,
+      "positives": 0
+    },
+    "se-same-theme-different-thread-negative": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 2000,
+      "positives": 0
+    },
+    "se-same-thread-positive": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "threshold": null,
+      "pairs": 2000,
+      "positives": 2000
+    }
+  }
+}

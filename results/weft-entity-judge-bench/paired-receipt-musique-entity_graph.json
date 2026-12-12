@@ -1,0 +1,16 @@
+{
+ "receiptA": "receipt-musique.json",
+ "receiptB": "receipt-musique-entity.json",
+ "armA": "encoder",
+ "armB": "entity_graph",
+ "maxOverlap": 1.0,
+ "questions": 6404,
+ "meanChange": 0.04891,
+ "ci95": [
+  0.04562,
+  0.05214
+ ],
+ "better": 3852,
+ "worse": 1439,
+ "same": 1113
+}

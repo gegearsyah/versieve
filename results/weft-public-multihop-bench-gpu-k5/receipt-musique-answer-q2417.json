@@ -1,0 +1,74 @@
+{
+  "arms": {
+    "flatCosine": {
+      "maxContextTokens": 2374,
+      "meanAnswerInContextRate": 0.405875,
+      "meanContextTokens": 672.25,
+      "meanExactMatch": 0.100538,
+      "meanF1": 0.183224
+    },
+    "noContext": {
+      "maxContextTokens": 0,
+      "meanAnswerInContextRate": 0.0,
+      "meanContextTokens": 0.0,
+      "meanExactMatch": 0.016963,
+      "meanF1": 0.06813
+    },
+    "ringWalk": {
+      "maxContextTokens": 2660,
+      "meanAnswerInContextRate": 0.467108,
+      "meanContextTokens": 718.21,
+      "meanExactMatch": 0.139843,
+      "meanF1": 0.219691
+    }
+  },
+  "cudaInitialised": true,
+  "device": "cuda",
+  "elapsedSec": 2648.29,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "inputs": {
+    "dataSha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82",
+    "driverSha256": "1702516d0ffc8b0d515254e0b99a0658afb2223342d87d5b581ad847a3d6f0eb"
+  },
+  "instructionPrompt": "Answer the question using only the provided passages. Reply with a short answer only.",
+  "k": 5,
+  "kind": "weft-musique-answer-bench",
+  "maxNewTokens": 16,
+  "noTrainingUsedMuSiQue": true,
+  "pairedRingWalkMinusFlat": {
+    "exactMatch": {
+      "better": 166,
+      "ci95High": 0.051303,
+      "ci95Low": 0.026893,
+      "meanDelta": 0.039305,
+      "n": 2417,
+      "pValueOneSided": 0.0,
+      "resamples": 10000,
+      "tied": 2180,
+      "worse": 71
+    },
+    "f1": {
+      "better": 305,
+      "ci95High": 0.048744,
+      "ci95Low": 0.024151,
+      "meanDelta": 0.036467,
+      "n": 2417,
+      "pValueOneSided": 0.0,
+      "resamples": 10000,
+      "tied": 1903,
+      "worse": 209
+    }
+  },
+  "readerModel": "Qwen/Qwen2.5-1.5B-Instruct",
+  "readerPrecision": "float16",
+  "sampleHopCounts": {
+    "2": 1252,
+    "3": 760,
+    "4": 405
+  },
+  "sampleIndicesSha256": "b2778fa89de818a5521e9ce32dbd4ef31710e06f491f2af14df540d57bd1d1a9",
+  "sampleSeed": 20261203,
+  "sampleSize": 2417,
+  "schemaVersion": 1,
+  "torchThreads": 2
+}

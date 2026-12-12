@@ -1,0 +1,11 @@
+From: alice@enron.example
+To: bob@enron.example
+Subject: Re: Budget review
+Date: Tue, 02 Oct 2001 09:30:00 -0700
+Message-ID: <m5@enron.example>
+In-Reply-To: <m4@enron.example>
+References: <m4@enron.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Line items are in the shared folder.

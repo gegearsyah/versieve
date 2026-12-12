@@ -1,0 +1,327 @@
+{
+  "acceptanceGates": {
+    "allGatesPassed": true,
+    "causalFoldMultisetVerified": true,
+    "seSqaAnyAnswerRecallAt4": 0.924855,
+    "seSqaGatePassed": true,
+    "sliceS4GatePassed": true,
+    "sliceS4PooledFalseMergeRate": 0.01882,
+    "ubuntuBeatsPositionalAndBm25": true,
+    "ubuntuBeatsSemanticChunking": true,
+    "ubuntuBeatsStrictLatch": true,
+    "ubuntuBm25At4": 0.033784,
+    "ubuntuIrcClosingFixRecallAt4": 0.256757,
+    "ubuntuPositionalAt4": 0.060811,
+    "ubuntuSemanticChunkedAt4": 0.060811,
+    "ubuntuStrictLatchAt4": 0.219595
+  },
+  "benchmarks": {
+    "estatesV5": {
+      "causalFoldMultisetVerified": true,
+      "lowOverlapJaccardLe015Pairs": 2084,
+      "pairs": 2200,
+      "pairwisePrAuc": {
+        "flat_frozen_cosine": {
+          "lowOverlapPrAuc": 0.437231,
+          "prAuc": 0.32321
+        },
+        "okapi_bm25": {
+          "lowOverlapPrAuc": 0.293602,
+          "prAuc": 0.23145
+        },
+        "pivot_witnessed_concentric_rings": {
+          "lowOverlapPrAuc": 0.484354,
+          "prAuc": 0.360033
+        },
+        "strict_latch_rings": {
+          "lowOverlapPrAuc": 0.484465,
+          "prAuc": 0.360033
+        }
+      },
+      "positives": 453,
+      "results": {
+        "k=4": {
+          "flat_frozen_cosine": {
+            "counterpartRecall": 0.622281,
+            "lowOverlapCounterpartRecall": 0.451549
+          },
+          "okapi_bm25": {
+            "counterpartRecall": 0.677653,
+            "lowOverlapCounterpartRecall": 0.271589
+          },
+          "pivot_witnessed_concentric_rings": {
+            "counterpartRecall": 0.602505,
+            "lowOverlapCounterpartRecall": 0.404746
+          },
+          "positional_window": {
+            "counterpartRecall": 0.003296,
+            "lowOverlapCounterpartRecall": 0.003296
+          },
+          "semantic_chunked_dense_rag": {
+            "counterpartRecall": 0.621622,
+            "lowOverlapCounterpartRecall": 0.451549
+          },
+          "strict_latch_rings": {
+            "counterpartRecall": 0.600527,
+            "lowOverlapCounterpartRecall": 0.406724
+          }
+        },
+        "k=6": {
+          "flat_frozen_cosine": {
+            "counterpartRecall": 0.740936,
+            "lowOverlapCounterpartRecall": 0.583388
+          },
+          "okapi_bm25": {
+            "counterpartRecall": 0.781147,
+            "lowOverlapCounterpartRecall": 0.379697
+          },
+          "pivot_witnessed_concentric_rings": {
+            "counterpartRecall": 0.722479,
+            "lowOverlapCounterpartRecall": 0.545814
+          },
+          "positional_window": {
+            "counterpartRecall": 0.004614,
+            "lowOverlapCounterpartRecall": 0.004614
+          },
+          "semantic_chunked_dense_rag": {
+            "counterpartRecall": 0.740936,
+            "lowOverlapCounterpartRecall": 0.583388
+          },
+          "strict_latch_rings": {
+            "counterpartRecall": 0.720501,
+            "lowOverlapCounterpartRecall": 0.544496
+          }
+        }
+      },
+      "semanticChunksCount": 1517,
+      "sha256": "e3bfcdbaf4e86adb5ef21a13b59767a4366fb9a700406933df43e7b2cac0bac9",
+      "uniqueUnits": 1517
+    },
+    "sliceS4AdversarialTraps": {
+      "bySource": {
+        "estates_heldout": {
+          "naiveFalseMergeRate": 0.197368,
+          "pivotAdversarialHubFalseMergeRate": 0.184211,
+          "pivotDirectFalseMergeRate": 0.184211,
+          "strictGuardedFalseMergeRate": 0.184211,
+          "traps": 76
+        },
+        "pawsx_en": {
+          "naiveFalseMergeRate": 0.989021,
+          "pivotAdversarialHubFalseMergeRate": 0.007319,
+          "pivotDirectFalseMergeRate": 0.007319,
+          "strictGuardedFalseMergeRate": 0.007319,
+          "traps": 1093
+        }
+      },
+      "estatesSha256": "e3bfcdbaf4e86adb5ef21a13b59767a4366fb9a700406933df43e7b2cac0bac9",
+      "gateLimit": 0.05,
+      "gatePassed": true,
+      "highOverlapTrapNegatives": 1169,
+      "naiveCosineFalseMergeRate": 0.937553,
+      "operatingThreshold": 0.75,
+      "pawsxSha256": "4ae46740faa31954929673f68496ad2a22cb53622128d25ff9c21afc28ea6564",
+      "pivotWitnessedAdversarialHubFalseMergeRate": 0.01882,
+      "pivotWitnessedDirectFalseMergeRate": 0.01882,
+      "strictLatchGuardedFalseMergeRate": 0.01882
+    },
+    "stackExchangeSqa": {
+      "causalFoldMultisetVerified": true,
+      "causalFoldRingsChecked": 2152,
+      "clusters": {
+        "pivotWitnessed": {
+          "count": 2733,
+          "size4Plus": 746,
+          "sizeMax": 13
+        },
+        "strictLatch": {
+          "count": 2735,
+          "size4Plus": 746,
+          "sizeMax": 13
+        }
+      },
+      "evalUnits": 7447,
+      "queries": 865,
+      "results": {
+        "k=4": {
+          "flat_frozen_cosine": {
+            "anyAnswerRecall": 0.642775,
+            "authorDisjointCounterpartCoverage": 0.598844,
+            "bestAnswerRecall": 0.545665
+          },
+          "okapi_bm25": {
+            "anyAnswerRecall": 0.482081,
+            "authorDisjointCounterpartCoverage": 0.439306,
+            "bestAnswerRecall": 0.393064
+          },
+          "pivot_witnessed_concentric_rings": {
+            "anyAnswerRecall": 0.924855,
+            "authorDisjointCounterpartCoverage": 0.869364,
+            "bestAnswerRecall": 0.871676
+          },
+          "positional_window": {
+            "anyAnswerRecall": 0.738728,
+            "authorDisjointCounterpartCoverage": 0.700578,
+            "bestAnswerRecall": 0.656647
+          },
+          "semantic_chunked_dense_rag": {
+            "anyAnswerRecall": 0.739884,
+            "authorDisjointCounterpartCoverage": 0.694798,
+            "bestAnswerRecall": 0.671676
+          },
+          "strict_latch_rings": {
+            "anyAnswerRecall": 0.924855,
+            "authorDisjointCounterpartCoverage": 0.869364,
+            "bestAnswerRecall": 0.871676
+          }
+        },
+        "k=6": {
+          "flat_frozen_cosine": {
+            "anyAnswerRecall": 0.701734,
+            "authorDisjointCounterpartCoverage": 0.653179,
+            "bestAnswerRecall": 0.621965
+          },
+          "okapi_bm25": {
+            "anyAnswerRecall": 0.53526,
+            "authorDisjointCounterpartCoverage": 0.493642,
+            "bestAnswerRecall": 0.450867
+          },
+          "pivot_witnessed_concentric_rings": {
+            "anyAnswerRecall": 0.936416,
+            "authorDisjointCounterpartCoverage": 0.879769,
+            "bestAnswerRecall": 0.909827
+          },
+          "positional_window": {
+            "anyAnswerRecall": 0.889017,
+            "authorDisjointCounterpartCoverage": 0.836994,
+            "bestAnswerRecall": 0.840462
+          },
+          "semantic_chunked_dense_rag": {
+            "anyAnswerRecall": 0.801156,
+            "authorDisjointCounterpartCoverage": 0.752601,
+            "bestAnswerRecall": 0.757225
+          },
+          "strict_latch_rings": {
+            "anyAnswerRecall": 0.936416,
+            "authorDisjointCounterpartCoverage": 0.879769,
+            "bestAnswerRecall": 0.909827
+          }
+        }
+      },
+      "semanticChunksCount": 2999
+    },
+    "ubuntuIrc": {
+      "causalFoldMultisetVerified": true,
+      "causalFoldRingsChecked": 1482,
+      "clusters": {
+        "pivotWitnessed": {
+          "count": 1482,
+          "size3Plus": 323,
+          "sizeMax": 28
+        },
+        "strictLatch": {
+          "count": 1909,
+          "size3Plus": 449,
+          "sizeMax": 24
+        }
+      },
+      "lowOverlapQueries": 248,
+      "queries": 296,
+      "results": {
+        "k=4": {
+          "flat_frozen_cosine": {
+            "closingFixRecall": 0.067568,
+            "completePairPivotPlusFixRecall": 0.016892,
+            "lowOverlapClosingFixRecall": 0.028226,
+            "lowOverlapCompletePairRecall": 0.004032
+          },
+          "okapi_bm25": {
+            "closingFixRecall": 0.033784,
+            "completePairPivotPlusFixRecall": 0.003378,
+            "lowOverlapClosingFixRecall": 0.0,
+            "lowOverlapCompletePairRecall": 0.0
+          },
+          "pivot_witnessed_concentric_rings": {
+            "closingFixRecall": 0.256757,
+            "completePairPivotPlusFixRecall": 0.131757,
+            "lowOverlapClosingFixRecall": 0.233871,
+            "lowOverlapCompletePairRecall": 0.112903
+          },
+          "positional_window": {
+            "closingFixRecall": 0.060811,
+            "completePairPivotPlusFixRecall": 0.054054,
+            "lowOverlapClosingFixRecall": 0.064516,
+            "lowOverlapCompletePairRecall": 0.060484
+          },
+          "semantic_chunked_dense_rag": {
+            "closingFixRecall": 0.060811,
+            "completePairPivotPlusFixRecall": 0.043919,
+            "lowOverlapClosingFixRecall": 0.048387,
+            "lowOverlapCompletePairRecall": 0.03629
+          },
+          "strict_latch_rings": {
+            "closingFixRecall": 0.219595,
+            "completePairPivotPlusFixRecall": 0.141892,
+            "lowOverlapClosingFixRecall": 0.189516,
+            "lowOverlapCompletePairRecall": 0.120968
+          }
+        },
+        "k=6": {
+          "flat_frozen_cosine": {
+            "closingFixRecall": 0.094595,
+            "completePairPivotPlusFixRecall": 0.030405,
+            "lowOverlapClosingFixRecall": 0.040323,
+            "lowOverlapCompletePairRecall": 0.008065
+          },
+          "okapi_bm25": {
+            "closingFixRecall": 0.047297,
+            "completePairPivotPlusFixRecall": 0.010135,
+            "lowOverlapClosingFixRecall": 0.0,
+            "lowOverlapCompletePairRecall": 0.0
+          },
+          "pivot_witnessed_concentric_rings": {
+            "closingFixRecall": 0.293919,
+            "completePairPivotPlusFixRecall": 0.185811,
+            "lowOverlapClosingFixRecall": 0.258065,
+            "lowOverlapCompletePairRecall": 0.157258
+          },
+          "positional_window": {
+            "closingFixRecall": 0.097973,
+            "completePairPivotPlusFixRecall": 0.094595,
+            "lowOverlapClosingFixRecall": 0.104839,
+            "lowOverlapCompletePairRecall": 0.100806
+          },
+          "semantic_chunked_dense_rag": {
+            "closingFixRecall": 0.094595,
+            "completePairPivotPlusFixRecall": 0.074324,
+            "lowOverlapClosingFixRecall": 0.076613,
+            "lowOverlapCompletePairRecall": 0.060484
+          },
+          "strict_latch_rings": {
+            "closingFixRecall": 0.243243,
+            "completePairPivotPlusFixRecall": 0.185811,
+            "lowOverlapClosingFixRecall": 0.201613,
+            "lowOverlapCompletePairRecall": 0.165323
+          }
+        }
+      },
+      "semanticChunksCount": 1739
+    }
+  },
+  "bm25Params": {
+    "b": 0.75,
+    "k1": 1.5
+  },
+  "cpuThreads": 3,
+  "cudaVisibleDevices": "-1",
+  "device": "cpu",
+  "elapsedSec": 17.92,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "gpuMemoryUsedBytes": 0,
+  "kind": "weft-pivot-closure-bench-v1",
+  "spec": "gegearsyah/versieve#92",
+  "ticket": "gegearsyah/versieve#93",
+  "zeroCustomerTraining": true,
+  "zeroExternalGraphDb": true,
+  "zeroLlmCalls": true
+}

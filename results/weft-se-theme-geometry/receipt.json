@@ -1,0 +1,2787 @@
+{
+  "args": {
+    "corpusDir": "results\\weft-se-corpus-sqa",
+    "limit": null,
+    "out": "results/weft-se-theme-geometry",
+    "posts": "C:\\Users\\GEYE ARDIANSYAH\\Downloads\\se-dumps\\sqa\\extracted\\Posts.xml"
+  },
+  "deliverable1CrossThemeCeiling": {
+    "distinctCompiledThemes": 146,
+    "fractionMultiplicity": 0.24150622008449213,
+    "fractionUnique": 0.21351349173676795,
+    "pairsSharingAtLeastOneRawTagMultiplicity": 15556109,
+    "pairsSharingAtLeastOneRawTagUnique": 13753017,
+    "questionCount": 11424,
+    "topThemePairsBySharedTagVolume": [
+      {
+        "sharedTagIncidences": 145591,
+        "themeA": "java",
+        "themeB": "selenium-webdriver"
+      },
+      {
+        "sharedTagIncidences": 92699,
+        "themeA": "python",
+        "themeB": "selenium-webdriver"
+      },
+      {
+        "sharedTagIncidences": 90237,
+        "themeA": "java",
+        "themeB": "selenium"
+      },
+      {
+        "sharedTagIncidences": 86896,
+        "themeA": "java",
+        "themeB": "xpath"
+      },
+      {
+        "sharedTagIncidences": 86779,
+        "themeA": "selenium-webdriver",
+        "themeB": "xpath"
+      },
+      {
+        "sharedTagIncidences": 80425,
+        "themeA": "java",
+        "themeB": "testng"
+      },
+      {
+        "sharedTagIncidences": 72249,
+        "themeA": "java",
+        "themeB": "python"
+      },
+      {
+        "sharedTagIncidences": 64726,
+        "themeA": "selenium",
+        "themeB": "selenium-webdriver"
+      },
+      {
+        "sharedTagIncidences": 63324,
+        "themeA": "java",
+        "themeB": "selenium2"
+      },
+      {
+        "sharedTagIncidences": 63033,
+        "themeA": "c#",
+        "themeB": "selenium-webdriver"
+      },
+      {
+        "sharedTagIncidences": 59939,
+        "themeA": "selenium",
+        "themeB": "webdriver"
+      },
+      {
+        "sharedTagIncidences": 57677,
+        "themeA": "selenium-webdriver",
+        "themeB": "testng"
+      },
+      {
+        "sharedTagIncidences": 57315,
+        "themeA": "browser-automation",
+        "themeB": "java"
+      },
+      {
+        "sharedTagIncidences": 56634,
+        "themeA": "browser-automation",
+        "themeB": "selenium-webdriver"
+      },
+      {
+        "sharedTagIncidences": 56215,
+        "themeA": "selenium",
+        "themeB": "xpath"
+      },
+      {
+        "sharedTagIncidences": 55125,
+        "themeA": "selenium",
+        "themeB": "selenium2"
+      },
+      {
+        "sharedTagIncidences": 53542,
+        "themeA": "selenium-webdriver",
+        "themeB": "selenium2"
+      },
+      {
+        "sharedTagIncidences": 52257,
+        "themeA": "selenium",
+        "themeB": "testng"
+      },
+      {
+        "sharedTagIncidences": 51368,
+        "themeA": "automated-testing",
+        "themeB": "selenium"
+      },
+      {
+        "sharedTagIncidences": 50234,
+        "themeA": "browser-automation",
+        "themeB": "selenium"
+      },
+      {
+        "sharedTagIncidences": 48689,
+        "themeA": "python",
+        "themeB": "xpath"
+      },
+      {
+        "sharedTagIncidences": 47943,
+        "themeA": "c#",
+        "themeB": "java"
+      },
+      {
+        "sharedTagIncidences": 46619,
+        "themeA": "automated-testing",
+        "themeB": "java"
+      },
+      {
+        "sharedTagIncidences": 45859,
+        "themeA": "c#",
+        "themeB": "selenium"
+      },
+      {
+        "sharedTagIncidences": 45608,
+        "themeA": "python",
+        "themeB": "selenium"
+      }
+    ],
+    "totalCrossThemeQuestionPairs": 64412871,
+    "uniqueMethod": "exact: per-tag question bitsets unioned per question, each cross-theme pair counted once"
+  },
+  "deliverable1RawTags": {
+    "distinctRawTags": 465,
+    "duplicateTagStringsRemoved": 0,
+    "meanTagsPerQuestion": 2.7123,
+    "questions": 11424,
+    "questionsWithUnsupportedRawTag": 2342,
+    "rawTagIncidences": 30985,
+    "suppliedThemes": 146,
+    "tagsPerQuestion": {
+      "exactly1": 2135,
+      "exactly2": 3303,
+      "exactly3plus": 5986
+    },
+    "tagsPerQuestionHistogram": {
+      "1": 2135,
+      "2": 3303,
+      "3": 2932,
+      "4": 1822,
+      "5": 1232
+    },
+    "themeIsOneOfSeveral": 9289,
+    "themeIsOnlyRawTag": 2135,
+    "themeIsOnlyRawTagFraction": 0.1868872549019608,
+    "unsupportedTagIncidences": 2828
+  },
+  "deliverable1ThreadPurity": {
+    "crossTagThreadSpanCompiled": 0,
+    "note": "0 by construction: every unit inherits its question's single assigned theme, so a thread cannot carry more than one theme.",
+    "threads": 11424,
+    "threadsWithMultipleUnitThemes": 0,
+    "unitThemeThreadMismatches": 0,
+    "unitsChecked": 74406
+  },
+  "deliverable2Cooccurrence": {
+    "induced": {
+      "degreeSummary": {
+        "max": 101,
+        "mean": 35.7534,
+        "median": 35.0,
+        "min": 17,
+        "nodes": 146
+      },
+      "distinctThemes": 146,
+      "edgeCount": 5220,
+      "perThemeTopPartners": {
+        "acceptance-testing": [
+          {
+            "questions": 10,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "bdd"
+          },
+          {
+            "questions": 4,
+            "tag": "selenium"
+          }
+        ],
+        "agile": [
+          {
+            "questions": 23,
+            "tag": "agile-testing"
+          },
+          {
+            "questions": 15,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "automated-testing"
+          }
+        ],
+        "agile-testing": [
+          {
+            "questions": 14,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "test-management"
+          }
+        ],
+        "android": [
+          {
+            "questions": 38,
+            "tag": "appium"
+          },
+          {
+            "questions": 19,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "java"
+          }
+        ],
+        "android-automation": [
+          {
+            "questions": 27,
+            "tag": "appium"
+          },
+          {
+            "questions": 16,
+            "tag": "mobile-automation"
+          },
+          {
+            "questions": 11,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "angular": [
+          {
+            "questions": 33,
+            "tag": "protractor"
+          },
+          {
+            "questions": 28,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 18,
+            "tag": "automated-testing"
+          }
+        ],
+        "api": [
+          {
+            "questions": 23,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 15,
+            "tag": "api-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "rest-api"
+          }
+        ],
+        "api-testing": [
+          {
+            "questions": 15,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 8,
+            "tag": "manual-testing"
+          }
+        ],
+        "appium": [
+          {
+            "questions": 26,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 22,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 18,
+            "tag": "java"
+          }
+        ],
+        "application-software-testing": [
+          {
+            "questions": 15,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 3,
+            "tag": "jmeter"
+          }
+        ],
+        "assert": [
+          {
+            "questions": 22,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 19,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 16,
+            "tag": "java"
+          }
+        ],
+        "automated-testing": [
+          {
+            "questions": 6,
+            "tag": "testcomplete"
+          },
+          {
+            "questions": 4,
+            "tag": "watir"
+          },
+          {
+            "questions": 4,
+            "tag": "watir-webdriver"
+          }
+        ],
+        "aws": [
+          {
+            "questions": 11,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 6,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "bdd": [
+          {
+            "questions": 29,
+            "tag": "cucumber"
+          },
+          {
+            "questions": 27,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "browser-automation": [
+          {
+            "questions": 105,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 98,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 58,
+            "tag": "selenium"
+          }
+        ],
+        "browsers": [
+          {
+            "questions": 14,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "browser-automation"
+          },
+          {
+            "questions": 11,
+            "tag": "selenium"
+          }
+        ],
+        "bug-report": [
+          {
+            "questions": 13,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "test-management"
+          },
+          {
+            "questions": 5,
+            "tag": "automated-testing"
+          }
+        ],
+        "c#": [
+          {
+            "questions": 129,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 65,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 60,
+            "tag": "selenium"
+          }
+        ],
+        "career-development": [
+          {
+            "questions": 12,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "qa-developer"
+          },
+          {
+            "questions": 6,
+            "tag": "manual-testing"
+          }
+        ],
+        "certification": [
+          {
+            "questions": 12,
+            "tag": "istqb"
+          },
+          {
+            "questions": 7,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "automated-testing"
+          }
+        ],
+        "chrome": [
+          {
+            "questions": 39,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 17,
+            "tag": "chromedriver"
+          },
+          {
+            "questions": 11,
+            "tag": "java"
+          }
+        ],
+        "chromedriver": [
+          {
+            "questions": 85,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 28,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 25,
+            "tag": "python"
+          }
+        ],
+        "coded-ui-tests": [
+          {
+            "questions": 16,
+            "tag": "c#"
+          },
+          {
+            "questions": 13,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "browser-automation"
+          }
+        ],
+        "continuous-integration": [
+          {
+            "questions": 28,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 19,
+            "tag": "jenkins"
+          },
+          {
+            "questions": 9,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "coverage": [
+          {
+            "questions": 15,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "test-coverage"
+          },
+          {
+            "questions": 5,
+            "tag": "test-design"
+          }
+        ],
+        "cross-browser-testing": [
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 15,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 12,
+            "tag": "browser-automation"
+          }
+        ],
+        "css-selectors": [
+          {
+            "questions": 27,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 25,
+            "tag": "xpath"
+          },
+          {
+            "questions": 13,
+            "tag": "automated-testing"
+          }
+        ],
+        "csv-file": [
+          {
+            "questions": 21,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 8,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "load-testing"
+          }
+        ],
+        "cucumber": [
+          {
+            "questions": 44,
+            "tag": "java"
+          },
+          {
+            "questions": 40,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 31,
+            "tag": "automated-testing"
+          }
+        ],
+        "cypress": [
+          {
+            "questions": 36,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "javascript"
+          },
+          {
+            "questions": 6,
+            "tag": "cucumber"
+          }
+        ],
+        "data-driven": [
+          {
+            "questions": 22,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 8,
+            "tag": "test-data"
+          }
+        ],
+        "database": [
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "debugging": [
+          {
+            "questions": 11,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 10,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 6,
+            "tag": "test-strategy"
+          }
+        ],
+        "defect-tracking": [
+          {
+            "questions": 19,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 15,
+            "tag": "bug-report"
+          },
+          {
+            "questions": 14,
+            "tag": "test-management"
+          }
+        ],
+        "desktop-application": [
+          {
+            "questions": 25,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "uiautomation"
+          },
+          {
+            "questions": 7,
+            "tag": "test-automation-framework"
+          }
+        ],
+        "development-process": [
+          {
+            "questions": 9,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "agile-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "test-management"
+          }
+        ],
+        "documentation": [
+          {
+            "questions": 10,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "test-management"
+          },
+          {
+            "questions": 8,
+            "tag": "automated-testing"
+          }
+        ],
+        "e2e": [
+          {
+            "questions": 18,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "protractor"
+          },
+          {
+            "questions": 6,
+            "tag": "angular"
+          }
+        ],
+        "eclipse": [
+          {
+            "questions": 46,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 33,
+            "tag": "java"
+          },
+          {
+            "questions": 19,
+            "tag": "automated-testing"
+          }
+        ],
+        "email": [
+          {
+            "questions": 12,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 5,
+            "tag": "java"
+          }
+        ],
+        "end-to-end": [
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "protractor"
+          },
+          {
+            "questions": 6,
+            "tag": "integration-testing"
+          }
+        ],
+        "excel": [
+          {
+            "questions": 14,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 9,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "java"
+          }
+        ],
+        "exception": [
+          {
+            "questions": 38,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 31,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 14,
+            "tag": "java"
+          }
+        ],
+        "exploratory": [
+          {
+            "questions": 25,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "test-design"
+          },
+          {
+            "questions": 9,
+            "tag": "test-management"
+          }
+        ],
+        "firefoxdriver": [
+          {
+            "questions": 51,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 22,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 17,
+            "tag": "java"
+          }
+        ],
+        "functional": [
+          {
+            "questions": 19,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 15,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "selenium"
+          }
+        ],
+        "grid": [
+          {
+            "questions": 18,
+            "tag": "selenium"
+          },
+          {
+            "questions": 16,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 11,
+            "tag": "automated-testing"
+          }
+        ],
+        "gui": [
+          {
+            "questions": 23,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "unit-tests"
+          }
+        ],
+        "hp-alm": [
+          {
+            "questions": 17,
+            "tag": "quality-center"
+          },
+          {
+            "questions": 8,
+            "tag": "hp-quality-center"
+          },
+          {
+            "questions": 5,
+            "tag": "manual-testing"
+          }
+        ],
+        "hp-uft": [
+          {
+            "questions": 19,
+            "tag": "qtp"
+          },
+          {
+            "questions": 14,
+            "tag": "vbscript"
+          },
+          {
+            "questions": 10,
+            "tag": "automated-testing"
+          }
+        ],
+        "integration-testing": [
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "unit-tests"
+          },
+          {
+            "questions": 7,
+            "tag": "system-testing"
+          }
+        ],
+        "interview": [
+          {
+            "questions": 25,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 16,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "ios": [
+          {
+            "questions": 29,
+            "tag": "appium"
+          },
+          {
+            "questions": 22,
+            "tag": "android"
+          },
+          {
+            "questions": 21,
+            "tag": "automated-testing"
+          }
+        ],
+        "istqb": [
+          {
+            "questions": 12,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "coverage"
+          }
+        ],
+        "jasmine": [
+          {
+            "questions": 27,
+            "tag": "protractor"
+          },
+          {
+            "questions": 15,
+            "tag": "javascript"
+          },
+          {
+            "questions": 13,
+            "tag": "automated-testing"
+          }
+        ],
+        "java": [
+          {
+            "questions": 304,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 128,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "winium"
+          }
+        ],
+        "javascript": [
+          {
+            "questions": 65,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 40,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 37,
+            "tag": "java"
+          }
+        ],
+        "jenkins": [
+          {
+            "questions": 24,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 17,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "selenium"
+          }
+        ],
+        "jira": [
+          {
+            "questions": 13,
+            "tag": "test-management"
+          },
+          {
+            "questions": 6,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "agile"
+          }
+        ],
+        "jmeter": [
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 17,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 9,
+            "tag": "java"
+          }
+        ],
+        "jmeter-plugins": [
+          {
+            "questions": 116,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 33,
+            "tag": "performance"
+          },
+          {
+            "questions": 32,
+            "tag": "load-testing"
+          }
+        ],
+        "json": [
+          {
+            "questions": 18,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 9,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "java"
+          }
+        ],
+        "junit": [
+          {
+            "questions": 36,
+            "tag": "java"
+          },
+          {
+            "questions": 23,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 22,
+            "tag": "automated-testing"
+          }
+        ],
+        "katalon": [
+          {
+            "questions": 22,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 3,
+            "tag": "bdd"
+          }
+        ],
+        "learning": [
+          {
+            "questions": 18,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "skillset"
+          }
+        ],
+        "load-testing": [
+          {
+            "questions": 112,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 81,
+            "tag": "performance"
+          },
+          {
+            "questions": 30,
+            "tag": "automated-testing"
+          }
+        ],
+        "loadrunner": [
+          {
+            "questions": 22,
+            "tag": "performance"
+          },
+          {
+            "questions": 21,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 16,
+            "tag": "load-testing"
+          }
+        ],
+        "management": [
+          {
+            "questions": 15,
+            "tag": "test-management"
+          },
+          {
+            "questions": 14,
+            "tag": "team-management"
+          },
+          {
+            "questions": 9,
+            "tag": "manual-testing"
+          }
+        ],
+        "manual-testing": [
+          {
+            "questions": 56,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "selenium"
+          },
+          {
+            "questions": 4,
+            "tag": "action-recording"
+          }
+        ],
+        "maven": [
+          {
+            "questions": 33,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 20,
+            "tag": "java"
+          }
+        ],
+        "metrics": [
+          {
+            "questions": 4,
+            "tag": "test-management"
+          },
+          {
+            "questions": 4,
+            "tag": "tools"
+          },
+          {
+            "questions": 3,
+            "tag": "agile-testing"
+          }
+        ],
+        "mobile": [
+          {
+            "questions": 37,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 27,
+            "tag": "android"
+          },
+          {
+            "questions": 16,
+            "tag": "manual-testing"
+          }
+        ],
+        "mobile-automation": [
+          {
+            "questions": 50,
+            "tag": "appium"
+          },
+          {
+            "questions": 49,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 19,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "mock": [
+          {
+            "questions": 11,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 6,
+            "tag": "java"
+          },
+          {
+            "questions": 5,
+            "tag": "python"
+          }
+        ],
+        "mstest": [
+          {
+            "questions": 18,
+            "tag": "mtm"
+          },
+          {
+            "questions": 7,
+            "tag": "test-management"
+          },
+          {
+            "questions": 6,
+            "tag": "automated-testing"
+          }
+        ],
+        "mtm": [
+          {
+            "questions": 4,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "test-management"
+          },
+          {
+            "questions": 3,
+            "tag": "coded-ui-tests"
+          }
+        ],
+        "nodejs": [
+          {
+            "questions": 16,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 11,
+            "tag": "javascript"
+          },
+          {
+            "questions": 9,
+            "tag": "automated-testing"
+          }
+        ],
+        "nunit": [
+          {
+            "questions": 26,
+            "tag": "c#"
+          },
+          {
+            "questions": 21,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 15,
+            "tag": "automated-testing"
+          }
+        ],
+        "open-source": [
+          {
+            "questions": 18,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "selenium"
+          }
+        ],
+        "page-factory": [
+          {
+            "questions": 31,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 20,
+            "tag": "page-objects"
+          },
+          {
+            "questions": 14,
+            "tag": "java"
+          }
+        ],
+        "page-objects": [
+          {
+            "questions": 70,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 46,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 38,
+            "tag": "selenium"
+          }
+        ],
+        "performance": [
+          {
+            "questions": 74,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 8,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "manual-testing"
+          }
+        ],
+        "performance-testing": [
+          {
+            "questions": 78,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 34,
+            "tag": "load-testing"
+          },
+          {
+            "questions": 19,
+            "tag": "performance"
+          }
+        ],
+        "php": [
+          {
+            "questions": 10,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "phpunit"
+          },
+          {
+            "questions": 6,
+            "tag": "selenium"
+          }
+        ],
+        "pom": [
+          {
+            "questions": 21,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 15,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "java"
+          }
+        ],
+        "postman": [
+          {
+            "questions": 27,
+            "tag": "api-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "javascript"
+          }
+        ],
+        "programmer-relations": [
+          {
+            "questions": 10,
+            "tag": "development-process"
+          },
+          {
+            "questions": 9,
+            "tag": "team"
+          },
+          {
+            "questions": 7,
+            "tag": "qa-developer"
+          }
+        ],
+        "protractor": [
+          {
+            "questions": 42,
+            "tag": "javascript"
+          },
+          {
+            "questions": 38,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 34,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "python": [
+          {
+            "questions": 197,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 69,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 35,
+            "tag": "selenium"
+          }
+        ],
+        "qa-developer": [
+          {
+            "questions": 22,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "test-management"
+          }
+        ],
+        "qa-process": [
+          {
+            "questions": 11,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "development-process"
+          },
+          {
+            "questions": 9,
+            "tag": "qa-role"
+          }
+        ],
+        "qa-role": [
+          {
+            "questions": 15,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "interview"
+          }
+        ],
+        "qtp": [
+          {
+            "questions": 25,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "selenium"
+          },
+          {
+            "questions": 7,
+            "tag": "uft"
+          }
+        ],
+        "quality-assessment": [
+          {
+            "questions": 10,
+            "tag": "quality-assurance"
+          },
+          {
+            "questions": 7,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "manual-testing"
+          }
+        ],
+        "quality-assurance": [
+          {
+            "questions": 14,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "test-design"
+          }
+        ],
+        "quality-center": [
+          {
+            "questions": 9,
+            "tag": "test-management"
+          },
+          {
+            "questions": 4,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "hp-quality-center"
+          }
+        ],
+        "ranorex": [
+          {
+            "questions": 19,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 6,
+            "tag": "c#"
+          },
+          {
+            "questions": 2,
+            "tag": "browser-automation"
+          }
+        ],
+        "regression-testing": [
+          {
+            "questions": 31,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 19,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "test-management"
+          }
+        ],
+        "requirements-validation": [
+          {
+            "questions": 15,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "test-management"
+          },
+          {
+            "questions": 7,
+            "tag": "requirements-engineering"
+          }
+        ],
+        "rest": [
+          {
+            "questions": 13,
+            "tag": "api-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "soapui"
+          }
+        ],
+        "rest-api": [
+          {
+            "questions": 17,
+            "tag": "api-testing"
+          },
+          {
+            "questions": 15,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "jmeter"
+          }
+        ],
+        "rest-assured": [
+          {
+            "questions": 18,
+            "tag": "java"
+          },
+          {
+            "questions": 12,
+            "tag": "api-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "rest-api"
+          }
+        ],
+        "robotframework": [
+          {
+            "questions": 39,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 30,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 19,
+            "tag": "python"
+          }
+        ],
+        "ruby": [
+          {
+            "questions": 19,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 18,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 16,
+            "tag": "selenium"
+          }
+        ],
+        "scrum": [
+          {
+            "questions": 20,
+            "tag": "agile-testing"
+          },
+          {
+            "questions": 19,
+            "tag": "test-management"
+          },
+          {
+            "questions": 18,
+            "tag": "agile"
+          }
+        ],
+        "security-testing": [
+          {
+            "questions": 16,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "security"
+          },
+          {
+            "questions": 12,
+            "tag": "manual-testing"
+          }
+        ],
+        "selenium": [
+          {
+            "questions": 141,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 112,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 98,
+            "tag": "java"
+          }
+        ],
+        "selenium-ide": [
+          {
+            "questions": 45,
+            "tag": "selenium"
+          },
+          {
+            "questions": 39,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 39,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "selenium-webdriver": [
+          {
+            "questions": 118,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "selenium-grid"
+          },
+          {
+            "questions": 5,
+            "tag": "ie11"
+          }
+        ],
+        "selenium-webdriver-c#": [
+          {
+            "questions": 51,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 29,
+            "tag": "c#"
+          },
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          }
+        ],
+        "selenium2": [
+          {
+            "questions": 100,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 90,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 82,
+            "tag": "webdriver"
+          }
+        ],
+        "selenium3": [
+          {
+            "questions": 50,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 22,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 18,
+            "tag": "java"
+          }
+        ],
+        "soapui": [
+          {
+            "questions": 9,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 4,
+            "tag": "readyapi"
+          }
+        ],
+        "specflow": [
+          {
+            "questions": 15,
+            "tag": "bdd"
+          },
+          {
+            "questions": 14,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 12,
+            "tag": "c#"
+          }
+        ],
+        "sql": [
+          {
+            "questions": 14,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "database"
+          },
+          {
+            "questions": 7,
+            "tag": "java"
+          }
+        ],
+        "standards": [
+          {
+            "questions": 5,
+            "tag": "quality-assessment"
+          },
+          {
+            "questions": 4,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "test-management"
+          }
+        ],
+        "stress-testing": [
+          {
+            "questions": 25,
+            "tag": "load-testing"
+          },
+          {
+            "questions": 13,
+            "tag": "jmeter"
+          },
+          {
+            "questions": 13,
+            "tag": "performance"
+          }
+        ],
+        "tdd": [
+          {
+            "questions": 11,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "unit-tests"
+          },
+          {
+            "questions": 7,
+            "tag": "bdd"
+          }
+        ],
+        "team": [
+          {
+            "questions": 8,
+            "tag": "team-management"
+          },
+          {
+            "questions": 5,
+            "tag": "qa-role"
+          },
+          {
+            "questions": 3,
+            "tag": "automated-testing"
+          }
+        ],
+        "team-management": [
+          {
+            "questions": 12,
+            "tag": "test-management"
+          },
+          {
+            "questions": 8,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "manual-testing"
+          }
+        ],
+        "techniques": [
+          {
+            "questions": 10,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 8,
+            "tag": "test-design"
+          }
+        ],
+        "terminology": [
+          {
+            "questions": 20,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 6,
+            "tag": "test-design"
+          }
+        ],
+        "test-automation-framework": [
+          {
+            "questions": 100,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 41,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 24,
+            "tag": "test-design"
+          }
+        ],
+        "test-data": [
+          {
+            "questions": 16,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 10,
+            "tag": "test-design"
+          },
+          {
+            "questions": 9,
+            "tag": "manual-testing"
+          }
+        ],
+        "test-design": [
+          {
+            "questions": 50,
+            "tag": "test-management"
+          },
+          {
+            "questions": 47,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 46,
+            "tag": "manual-testing"
+          }
+        ],
+        "test-management": [
+          {
+            "questions": 39,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 30,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "test-estimation"
+          }
+        ],
+        "test-planning": [
+          {
+            "questions": 25,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 17,
+            "tag": "test-management"
+          },
+          {
+            "questions": 12,
+            "tag": "test-design"
+          }
+        ],
+        "test-report": [
+          {
+            "questions": 15,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 8,
+            "tag": "jmeter"
+          }
+        ],
+        "test-strategy": [
+          {
+            "questions": 58,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 36,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 19,
+            "tag": "test-design"
+          }
+        ],
+        "testcase": [
+          {
+            "questions": 45,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 33,
+            "tag": "test-design"
+          },
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          }
+        ],
+        "testing-team": [
+          {
+            "questions": 18,
+            "tag": "team-management"
+          },
+          {
+            "questions": 13,
+            "tag": "test-management"
+          },
+          {
+            "questions": 11,
+            "tag": "team"
+          }
+        ],
+        "testlink": [
+          {
+            "questions": 7,
+            "tag": "jira"
+          },
+          {
+            "questions": 5,
+            "tag": "test-management"
+          },
+          {
+            "questions": 4,
+            "tag": "manual-testing"
+          }
+        ],
+        "testng": [
+          {
+            "questions": 111,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 92,
+            "tag": "java"
+          },
+          {
+            "questions": 85,
+            "tag": "automated-testing"
+          }
+        ],
+        "tfs": [
+          {
+            "questions": 10,
+            "tag": "mtm"
+          },
+          {
+            "questions": 8,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 6,
+            "tag": "visualstudio"
+          }
+        ],
+        "tools": [
+          {
+            "questions": 57,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 11,
+            "tag": "test-management"
+          }
+        ],
+        "training": [
+          {
+            "questions": 6,
+            "tag": "learning"
+          },
+          {
+            "questions": 5,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 4,
+            "tag": "manual-testing"
+          }
+        ],
+        "uiautomation": [
+          {
+            "questions": 38,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 33,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 16,
+            "tag": "browser-automation"
+          }
+        ],
+        "unit-tests": [
+          {
+            "questions": 24,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 14,
+            "tag": "python"
+          },
+          {
+            "questions": 9,
+            "tag": "test-design"
+          }
+        ],
+        "user-acceptance-testing": [
+          {
+            "questions": 7,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 5,
+            "tag": "unit-tests"
+          }
+        ],
+        "visualstudio": [
+          {
+            "questions": 21,
+            "tag": "c#"
+          },
+          {
+            "questions": 21,
+            "tag": "load-testing"
+          },
+          {
+            "questions": 20,
+            "tag": "automated-testing"
+          }
+        ],
+        "web": [
+          {
+            "questions": 14,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 9,
+            "tag": "manual-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "selenium-webdriver"
+          }
+        ],
+        "web-application": [
+          {
+            "questions": 29,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 19,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 14,
+            "tag": "manual-testing"
+          }
+        ],
+        "web-service": [
+          {
+            "questions": 18,
+            "tag": "soapui"
+          },
+          {
+            "questions": 13,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 6,
+            "tag": "api-testing"
+          }
+        ],
+        "webdriver": [
+          {
+            "questions": 136,
+            "tag": "selenium"
+          },
+          {
+            "questions": 32,
+            "tag": "java"
+          },
+          {
+            "questions": 31,
+            "tag": "automated-testing"
+          }
+        ],
+        "windows": [
+          {
+            "questions": 17,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 7,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 4,
+            "tag": "appium"
+          }
+        ],
+        "xpath": [
+          {
+            "questions": 175,
+            "tag": "selenium-webdriver"
+          },
+          {
+            "questions": 99,
+            "tag": "automated-testing"
+          },
+          {
+            "questions": 54,
+            "tag": "java"
+          }
+        ]
+      },
+      "topEdges": [
+        {
+          "questions": 304,
+          "tag": "selenium-webdriver",
+          "theme": "java"
+        },
+        {
+          "questions": 197,
+          "tag": "selenium-webdriver",
+          "theme": "python"
+        },
+        {
+          "questions": 175,
+          "tag": "selenium-webdriver",
+          "theme": "xpath"
+        },
+        {
+          "questions": 141,
+          "tag": "automated-testing",
+          "theme": "selenium"
+        },
+        {
+          "questions": 136,
+          "tag": "selenium",
+          "theme": "webdriver"
+        },
+        {
+          "questions": 129,
+          "tag": "selenium-webdriver",
+          "theme": "c#"
+        },
+        {
+          "questions": 128,
+          "tag": "automated-testing",
+          "theme": "java"
+        },
+        {
+          "questions": 118,
+          "tag": "automated-testing",
+          "theme": "selenium-webdriver"
+        },
+        {
+          "questions": 116,
+          "tag": "jmeter",
+          "theme": "jmeter-plugins"
+        },
+        {
+          "questions": 112,
+          "tag": "jmeter",
+          "theme": "load-testing"
+        },
+        {
+          "questions": 112,
+          "tag": "selenium-webdriver",
+          "theme": "selenium"
+        },
+        {
+          "questions": 111,
+          "tag": "selenium-webdriver",
+          "theme": "testng"
+        },
+        {
+          "questions": 105,
+          "tag": "selenium-webdriver",
+          "theme": "browser-automation"
+        },
+        {
+          "questions": 100,
+          "tag": "selenium-webdriver",
+          "theme": "selenium2"
+        },
+        {
+          "questions": 100,
+          "tag": "automated-testing",
+          "theme": "test-automation-framework"
+        },
+        {
+          "questions": 99,
+          "tag": "automated-testing",
+          "theme": "xpath"
+        },
+        {
+          "questions": 98,
+          "tag": "automated-testing",
+          "theme": "browser-automation"
+        },
+        {
+          "questions": 98,
+          "tag": "java",
+          "theme": "selenium"
+        },
+        {
+          "questions": 92,
+          "tag": "java",
+          "theme": "testng"
+        },
+        {
+          "questions": 90,
+          "tag": "automated-testing",
+          "theme": "selenium2"
+        },
+        {
+          "questions": 85,
+          "tag": "selenium-webdriver",
+          "theme": "chromedriver"
+        },
+        {
+          "questions": 85,
+          "tag": "automated-testing",
+          "theme": "testng"
+        },
+        {
+          "questions": 82,
+          "tag": "webdriver",
+          "theme": "selenium2"
+        },
+        {
+          "questions": 81,
+          "tag": "performance",
+          "theme": "load-testing"
+        },
+        {
+          "questions": 78,
+          "tag": "jmeter",
+          "theme": "performance-testing"
+        },
+        {
+          "questions": 74,
+          "tag": "jmeter",
+          "theme": "performance"
+        },
+        {
+          "questions": 70,
+          "tag": "selenium-webdriver",
+          "theme": "page-objects"
+        },
+        {
+          "questions": 70,
+          "tag": "selenium",
+          "theme": "selenium2"
+        },
+        {
+          "questions": 69,
+          "tag": "automated-testing",
+          "theme": "python"
+        },
+        {
+          "questions": 65,
+          "tag": "automated-testing",
+          "theme": "c#"
+        },
+        {
+          "questions": 65,
+          "tag": "selenium-webdriver",
+          "theme": "javascript"
+        },
+        {
+          "questions": 60,
+          "tag": "selenium",
+          "theme": "c#"
+        },
+        {
+          "questions": 58,
+          "tag": "selenium",
+          "theme": "browser-automation"
+        },
+        {
+          "questions": 58,
+          "tag": "automated-testing",
+          "theme": "test-strategy"
+        },
+        {
+          "questions": 57,
+          "tag": "automated-testing",
+          "theme": "tools"
+        },
+        {
+          "questions": 56,
+          "tag": "automated-testing",
+          "theme": "manual-testing"
+        },
+        {
+          "questions": 55,
+          "tag": "java",
+          "theme": "selenium2"
+        },
+        {
+          "questions": 54,
+          "tag": "java",
+          "theme": "xpath"
+        },
+        {
+          "questions": 51,
+          "tag": "selenium-webdriver",
+          "theme": "firefoxdriver"
+        },
+        {
+          "questions": 51,
+          "tag": "selenium-webdriver",
+          "theme": "selenium-webdriver-c#"
+        },
+        {
+          "questions": 51,
+          "tag": "selenium",
+          "theme": "testng"
+        },
+        {
+          "questions": 50,
+          "tag": "appium",
+          "theme": "mobile-automation"
+        },
+        {
+          "questions": 50,
+          "tag": "selenium-webdriver",
+          "theme": "selenium3"
+        },
+        {
+          "questions": 50,
+          "tag": "test-management",
+          "theme": "test-design"
+        },
+        {
+          "questions": 49,
+          "tag": "automated-testing",
+          "theme": "mobile-automation"
+        },
+        {
+          "questions": 47,
+          "tag": "automated-testing",
+          "theme": "test-design"
+        },
+        {
+          "questions": 47,
+          "tag": "selenium",
+          "theme": "xpath"
+        },
+        {
+          "questions": 46,
+          "tag": "selenium-webdriver",
+          "theme": "eclipse"
+        },
+        {
+          "questions": 46,
+          "tag": "automated-testing",
+          "theme": "page-objects"
+        },
+        {
+          "questions": 46,
+          "tag": "manual-testing",
+          "theme": "test-design"
+        }
+      ]
+    },
+    "raw": {
+      "degreeSummary": {
+        "max": 395,
+        "mean": 31.6043,
+        "median": 18.0,
+        "min": 1,
+        "nodes": 465
+      },
+      "distinctTags": 465,
+      "edgeCount": 7348,
+      "topEdges": [
+        {
+          "questions": 1190,
+          "tagA": "automated-testing",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 856,
+          "tagA": "java",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 516,
+          "tagA": "automated-testing",
+          "tagB": "selenium"
+        },
+        {
+          "questions": 495,
+          "tagA": "automated-testing",
+          "tagB": "java"
+        },
+        {
+          "questions": 377,
+          "tagA": "selenium",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 335,
+          "tagA": "python",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 301,
+          "tagA": "selenium",
+          "tagB": "webdriver"
+        },
+        {
+          "questions": 284,
+          "tagA": "automated-testing",
+          "tagB": "test-automation-framework"
+        },
+        {
+          "questions": 263,
+          "tagA": "c#",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 256,
+          "tagA": "java",
+          "tagB": "selenium"
+        },
+        {
+          "questions": 246,
+          "tagA": "automated-testing",
+          "tagB": "manual-testing"
+        },
+        {
+          "questions": 238,
+          "tagA": "selenium-webdriver",
+          "tagB": "xpath"
+        },
+        {
+          "questions": 235,
+          "tagA": "jmeter",
+          "tagB": "load-testing"
+        },
+        {
+          "questions": 231,
+          "tagA": "jmeter",
+          "tagB": "performance"
+        },
+        {
+          "questions": 218,
+          "tagA": "selenium-webdriver",
+          "tagB": "selenium2"
+        },
+        {
+          "questions": 214,
+          "tagA": "automated-testing",
+          "tagB": "selenium2"
+        },
+        {
+          "questions": 211,
+          "tagA": "automated-testing",
+          "tagB": "browser-automation"
+        },
+        {
+          "questions": 208,
+          "tagA": "browser-automation",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 207,
+          "tagA": "selenium-webdriver",
+          "tagB": "testng"
+        },
+        {
+          "questions": 172,
+          "tagA": "automated-testing",
+          "tagB": "test-management"
+        },
+        {
+          "questions": 172,
+          "tagA": "manual-testing",
+          "tagB": "test-management"
+        },
+        {
+          "questions": 169,
+          "tagA": "selenium",
+          "tagB": "selenium2"
+        },
+        {
+          "questions": 168,
+          "tagA": "automated-testing",
+          "tagB": "c#"
+        },
+        {
+          "questions": 167,
+          "tagA": "automated-testing",
+          "tagB": "test-design"
+        },
+        {
+          "questions": 164,
+          "tagA": "java",
+          "tagB": "testng"
+        },
+        {
+          "questions": 162,
+          "tagA": "jmeter",
+          "tagB": "jmeter-plugins"
+        },
+        {
+          "questions": 160,
+          "tagA": "load-testing",
+          "tagB": "performance"
+        },
+        {
+          "questions": 159,
+          "tagA": "selenium2",
+          "tagB": "webdriver"
+        },
+        {
+          "questions": 153,
+          "tagA": "manual-testing",
+          "tagB": "test-design"
+        },
+        {
+          "questions": 148,
+          "tagA": "automated-testing",
+          "tagB": "testng"
+        },
+        {
+          "questions": 147,
+          "tagA": "automated-testing",
+          "tagB": "python"
+        },
+        {
+          "questions": 144,
+          "tagA": "chromedriver",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 142,
+          "tagA": "test-design",
+          "tagB": "test-management"
+        },
+        {
+          "questions": 140,
+          "tagA": "jmeter",
+          "tagB": "performance-testing"
+        },
+        {
+          "questions": 132,
+          "tagA": "automated-testing",
+          "tagB": "xpath"
+        },
+        {
+          "questions": 126,
+          "tagA": "javascript",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 117,
+          "tagA": "automated-testing",
+          "tagB": "webdriver"
+        },
+        {
+          "questions": 110,
+          "tagA": "automated-testing",
+          "tagB": "javascript"
+        },
+        {
+          "questions": 109,
+          "tagA": "automated-testing",
+          "tagB": "jmeter"
+        },
+        {
+          "questions": 108,
+          "tagA": "page-objects",
+          "tagB": "selenium-webdriver"
+        },
+        {
+          "questions": 106,
+          "tagA": "appium",
+          "tagB": "automated-testing"
+        },
+        {
+          "questions": 105,
+          "tagA": "selenium-webdriver",
+          "tagB": "test-automation-framework"
+        },
+        {
+          "questions": 102,
+          "tagA": "c#",
+          "tagB": "selenium"
+        },
+        {
+          "questions": 98,
+          "tagA": "java",
+          "tagB": "webdriver"
+        },
+        {
+          "questions": 92,
+          "tagA": "java",
+          "tagB": "selenium2"
+        },
+        {
+          "questions": 88,
+          "tagA": "automated-testing",
+          "tagB": "tools"
+        },
+        {
+          "questions": 86,
+          "tagA": "automated-testing",
+          "tagB": "cucumber"
+        },
+        {
+          "questions": 84,
+          "tagA": "automated-testing",
+          "tagB": "protractor"
+        },
+        {
+          "questions": 83,
+          "tagA": "automated-testing",
+          "tagB": "test-strategy"
+        },
+        {
+          "questions": 83,
+          "tagA": "browser-automation",
+          "tagB": "selenium"
+        }
+      ]
+    }
+  },
+  "gates": {
+    "compiledThreadPurityExpected": true,
+    "postsHashVerified": true,
+    "receiptCarriesNoText": true,
+    "themeInRawTags": true,
+    "themeRuleRecorded": true
+  },
+  "generatedBy": "scripts/measure-weft-se-theme-geometry.py",
+  "inputs": {
+    "corpus": {
+      "dir": "results\\weft-se-corpus-sqa",
+      "droppedUnsupportedTagThreads": 257,
+      "kind": "weft-se-corpus-v1",
+      "minThemeQuestions": 30,
+      "themes": 146,
+      "threadsSha256": "9f935d0f92c8a6ab66084e82d5b8471237d727fe63334b987bfdb3e38520397b",
+      "unitsSha256": "14344d94554d30ba48cd6d53a4177eef7bbe523a28dba9607389e70a3a09b9e0"
+    },
+    "posts": {
+      "path": "C:\\Users\\GEYE ARDIANSYAH\\Downloads\\se-dumps\\sqa\\extracted\\Posts.xml",
+      "sha256": "becafe0996839c75d9c579655d3e300006410eeeb62e8668ffb7f43400630942",
+      "verified": true
+    }
+  },
+  "kind": "weft-se-theme-geometry-v1",
+  "mechanicallyVerified": [
+    "the compiled-corpus cross-tag thread span is 0 because units inherit the question's single assigned theme",
+    "raw tags are the dump's Tags attribute, parsed pipe- or angle-delimited and deduplicated per question",
+    "cross-theme pairs are question pairs with different compiled themes; the unique count is exact, not sampled",
+    "co-occurrence edges count one question per tag pair it carries",
+    "the receipt carries tag names, counts, fractions and hashes only"
+  ],
+  "partial": false,
+  "seed": 20261201,
+  "themeAssignmentRule": "compiled theme is the least frequent raw tag on the question among tags carried by at least min-theme-questions questions, ties broken lexicographically (scripts/build-weft-se-corpus.py)"
+}

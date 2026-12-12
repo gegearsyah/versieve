@@ -1,0 +1,7 @@
+{
+  "k": 3,
+  "maxNewTokens": 16,
+  "readerModel": "Qwen/Qwen2.5-1.5B-Instruct",
+  "sampleIndicesSha256": "b2778fa89de818a5521e9ce32dbd4ef31710e06f491f2af14df540d57bd1d1a9",
+  "sampleSeed": 20261203
+}

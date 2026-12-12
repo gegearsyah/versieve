@@ -1,0 +1,117 @@
+{
+  "kind": "weft-v2-diet-v1",
+  "schemaVersion": 1,
+  "seed": 20261201,
+  "mergeRule": "SE rows first, then Enron rows, each in source file order; raw JSONL lines copied unchanged; no resampling, rebalancing or dropping; train rows only from train.jsonl, eval rows only from eval.jsonl; the merge is deterministic regardless of seed",
+  "trainerContract": {
+    "consumer": "scripts/train-weft-specialist.py load_pairs()",
+    "requiredFields": [
+      "id",
+      "textA",
+      "textB",
+      "label",
+      "provenance.themes[2]"
+    ],
+    "optionalFields": [
+      "pairType"
+    ],
+    "labelMapping": "label == 'positive' -> 1.0, otherwise 0.0",
+    "trainFile": "train.jsonl",
+    "receiptConvention": "receipt.json beside train.jsonl; the trainer records its digest"
+  },
+  "sources": [
+    {
+      "name": "se-crosstheme-sqa",
+      "dir": "C:/Users/GEYE ARDIANSYAH/Downloads/Innovation Hub/matilda-portable/results/weft-se-pairs-crosstheme-sqa",
+      "receiptSha256": "e7c37db0ab922f6bb4f0a17082bd5ae94ae8aa30901032c1bcb72e8c071b67d7",
+      "file": "train.jsonl",
+      "sha256": "25bc9d78b3057e3d002eed634fd909aac67afadc02c4abe245f7b4b36926dd2a",
+      "bytes": 170952484,
+      "rows": 150000,
+      "byPairType": {
+        "se-different-theme-negative": 50000,
+        "se-same-theme-different-thread-negative": 50000,
+        "se-same-thread-positive": 50000
+      }
+    },
+    {
+      "name": "enron-edrm",
+      "dir": "D:/enron-full/compiled/weft-enron-corpus-edrm",
+      "receiptSha256": "d57538a3b3d75840788312f959109afea6065a6f44b12f8568ea7d34386c7f91",
+      "file": "train.jsonl",
+      "sha256": "357b8349e29b4021a0670487e5202c2fa832ef7787685bda44b3cda693411282",
+      "bytes": 469578494,
+      "rows": 138147,
+      "byPairType": {
+        "enron-different-user-negative": 50000,
+        "enron-same-thread-positive": 38147,
+        "enron-same-user-different-thread-negative": 50000
+      }
+    },
+    {
+      "name": "se-crosstheme-sqa",
+      "dir": "C:/Users/GEYE ARDIANSYAH/Downloads/Innovation Hub/matilda-portable/results/weft-se-pairs-crosstheme-sqa",
+      "receiptSha256": "e7c37db0ab922f6bb4f0a17082bd5ae94ae8aa30901032c1bcb72e8c071b67d7",
+      "file": "eval.jsonl",
+      "sha256": "ec7d474c58d233b36f825602ba709760301fe988cb3e65afe5fedf31841acb42",
+      "bytes": 8195962,
+      "rows": 6000,
+      "byPairType": {
+        "se-different-theme-negative": 2000,
+        "se-same-theme-different-thread-negative": 2000,
+        "se-same-thread-positive": 2000
+      },
+      "side": "eval"
+    },
+    {
+      "name": "enron-edrm",
+      "dir": "D:/enron-full/compiled/weft-enron-corpus-edrm",
+      "receiptSha256": "d57538a3b3d75840788312f959109afea6065a6f44b12f8568ea7d34386c7f91",
+      "file": "eval.jsonl",
+      "sha256": "0833bb930a868b9fee7eeaeacf918d28931c1d6105e490470e6fc5a9dcc87abc",
+      "bytes": 15121296,
+      "rows": 4321,
+      "byPairType": {
+        "enron-different-user-negative": 2000,
+        "enron-same-thread-positive": 321,
+        "enron-same-user-different-thread-negative": 2000
+      },
+      "side": "eval"
+    }
+  ],
+  "merged": {
+    "train": {
+      "rows": 288147,
+      "byPairType": {
+        "enron-different-user-negative": 50000,
+        "enron-same-thread-positive": 38147,
+        "enron-same-user-different-thread-negative": 50000,
+        "se-different-theme-negative": 50000,
+        "se-same-theme-different-thread-negative": 50000,
+        "se-same-thread-positive": 50000
+      },
+      "bytes": 640530978,
+      "sha256": "7a39b2480efbb0db5ee74d8058922361823a16330ab698462bd46dcb2ecf21e3"
+    },
+    "eval": {
+      "rows": 10321,
+      "byPairType": {
+        "enron-different-user-negative": 2000,
+        "enron-same-thread-positive": 321,
+        "enron-same-user-different-thread-negative": 2000,
+        "se-different-theme-negative": 2000,
+        "se-same-theme-different-thread-negative": 2000,
+        "se-same-thread-positive": 2000
+      },
+      "bytes": 23317258,
+      "sha256": "0d93d631468950db52250374d0baffa277f718abd574de7d8dcf0f82653174ec"
+    }
+  },
+  "gates": {
+    "perSourceCountsMatchReceipts": true,
+    "mergedTotalsExact": true,
+    "idsUniquePerSide": true,
+    "rowContentUnchanged": "raw JSONL line copy",
+    "lineEndings": "LF (emitted with \\n)"
+  }
+}

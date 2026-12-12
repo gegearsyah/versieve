@@ -1,0 +1,305 @@
+{
+  "device": "cuda",
+  "elapsedSec": 48.19,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "kind": "weft-crosssource-ringbench-v1",
+  "slices": {
+    "S1_incident_to_patch_and_support": {
+      "stackExchangeSqaMultiUnitRings": {
+        "clusters": {
+          "count": 2735,
+          "size4Plus": 746,
+          "sizeMax": 13
+        },
+        "evalUnits": 7447,
+        "queries": 865,
+        "results": {
+          "k=4": {
+            "flat_bm25": {
+              "anyAnswerRecall": 0.484393,
+              "authorDisjointCounterpartCoverage": 0.440462,
+              "bestAnswerRecall": 0.388439
+            },
+            "flat_frozen_cosine": {
+              "anyAnswerRecall": 0.642775,
+              "authorDisjointCounterpartCoverage": 0.598844,
+              "bestAnswerRecall": 0.545665
+            },
+            "positional_window": {
+              "anyAnswerRecall": 0.738728,
+              "authorDisjointCounterpartCoverage": 0.700578,
+              "bestAnswerRecall": 0.656647
+            },
+            "weft_v2_dual_graph_ring": {
+              "anyAnswerRecall": 0.924855,
+              "authorDisjointCounterpartCoverage": 0.869364,
+              "bestAnswerRecall": 0.871676
+            }
+          },
+          "k=6": {
+            "flat_bm25": {
+              "anyAnswerRecall": 0.53526,
+              "authorDisjointCounterpartCoverage": 0.495954,
+              "bestAnswerRecall": 0.452023
+            },
+            "flat_frozen_cosine": {
+              "anyAnswerRecall": 0.701734,
+              "authorDisjointCounterpartCoverage": 0.653179,
+              "bestAnswerRecall": 0.621965
+            },
+            "positional_window": {
+              "anyAnswerRecall": 0.889017,
+              "authorDisjointCounterpartCoverage": 0.836994,
+              "bestAnswerRecall": 0.840462
+            },
+            "weft_v2_dual_graph_ring": {
+              "anyAnswerRecall": 0.936416,
+              "authorDisjointCounterpartCoverage": 0.879769,
+              "bestAnswerRecall": 0.909827
+            }
+          }
+        }
+      },
+      "sweBenchLite12UnseenRepos": {
+        "bm25": {
+          "issuesScored": 300,
+          "lowOverlapPrAuc": 0.693454,
+          "patchHitAt1": 0.796667,
+          "patchHitAt3": 1.0,
+          "prAuc": 0.695523
+        },
+        "frozenEncoder": {
+          "issuesScored": 300,
+          "lowOverlapPrAuc": 0.797312,
+          "patchHitAt1": 0.88,
+          "patchHitAt3": 1.0,
+          "prAuc": 0.798877
+        },
+        "lowOverlapJaccardLe015Pairs": 899,
+        "pairs": 900,
+        "positives": 300,
+        "sha256": "7837665ee663f695a80a6022c1daced1ee05eb3c56577a1e0d20deb7207b2247",
+        "weftV2DualGraph": {
+          "issuesScored": 300,
+          "lowOverlapPrAuc": 0.839551,
+          "patchHitAt1": 0.88,
+          "patchHitAt3": 1.0,
+          "prAuc": 0.840684
+        }
+      },
+      "ubuntuIrcInterleavedRings": {
+        "clusters": {
+          "count": 1907,
+          "size3Plus": 451,
+          "sizeMax": 24
+        },
+        "lowOverlapQueries": 248,
+        "queries": 296,
+        "results": {
+          "k=4": {
+            "flat_bm25": {
+              "closingFixRecall": 0.033784,
+              "completePairPivotPlusFixRecall": 0.003378,
+              "lowOverlapClosingFixRecall": 0.0,
+              "lowOverlapCompletePairRecall": 0.0
+            },
+            "flat_frozen_cosine": {
+              "closingFixRecall": 0.067568,
+              "completePairPivotPlusFixRecall": 0.016892,
+              "lowOverlapClosingFixRecall": 0.028226,
+              "lowOverlapCompletePairRecall": 0.004032
+            },
+            "positional_window": {
+              "closingFixRecall": 0.060811,
+              "completePairPivotPlusFixRecall": 0.054054,
+              "lowOverlapClosingFixRecall": 0.064516,
+              "lowOverlapCompletePairRecall": 0.060484
+            },
+            "weft_v2_dual_graph_ring": {
+              "closingFixRecall": 0.219595,
+              "completePairPivotPlusFixRecall": 0.14527,
+              "lowOverlapClosingFixRecall": 0.189516,
+              "lowOverlapCompletePairRecall": 0.125
+            }
+          },
+          "k=6": {
+            "flat_bm25": {
+              "closingFixRecall": 0.047297,
+              "completePairPivotPlusFixRecall": 0.010135,
+              "lowOverlapClosingFixRecall": 0.0,
+              "lowOverlapCompletePairRecall": 0.0
+            },
+            "flat_frozen_cosine": {
+              "closingFixRecall": 0.094595,
+              "completePairPivotPlusFixRecall": 0.030405,
+              "lowOverlapClosingFixRecall": 0.040323,
+              "lowOverlapCompletePairRecall": 0.008065
+            },
+            "positional_window": {
+              "closingFixRecall": 0.097973,
+              "completePairPivotPlusFixRecall": 0.094595,
+              "lowOverlapClosingFixRecall": 0.104839,
+              "lowOverlapCompletePairRecall": 0.100806
+            },
+            "weft_v2_dual_graph_ring": {
+              "closingFixRecall": 0.243243,
+              "completePairPivotPlusFixRecall": 0.185811,
+              "lowOverlapClosingFixRecall": 0.201613,
+              "lowOverlapCompletePairRecall": 0.165323
+            }
+          }
+        }
+      }
+    },
+    "S2_musique_multidoc_chains": {
+      "arms": {
+        "flat_bm25": {
+          "allHopsAt10": 0.412495,
+          "allHopsAt5": 0.193215,
+          "byHop": {
+            "2hop": {
+              "allHopsAt10": 0.526358,
+              "allHopsAt5": 0.303514,
+              "questions": 1252
+            },
+            "3hop": {
+              "allHopsAt10": 0.340789,
+              "allHopsAt5": 0.103947,
+              "questions": 760
+            },
+            "4hop": {
+              "allHopsAt10": 0.195062,
+              "allHopsAt5": 0.019753,
+              "questions": 405
+            }
+          },
+          "supportRecallAt10": 0.7219,
+          "supportRecallAt5": 0.552165
+        },
+        "flat_frozen_cosine": {
+          "allHopsAt10": 0.551096,
+          "allHopsAt5": 0.285064,
+          "byHop": {
+            "2hop": {
+              "allHopsAt10": 0.670927,
+              "allHopsAt5": 0.421725,
+              "questions": 1252
+            },
+            "3hop": {
+              "allHopsAt10": 0.532895,
+              "allHopsAt5": 0.180263,
+              "questions": 760
+            },
+            "4hop": {
+              "allHopsAt10": 0.214815,
+              "allHopsAt5": 0.059259,
+              "questions": 405
+            }
+          },
+          "supportRecallAt10": 0.802544,
+          "supportRecallAt5": 0.635257
+        },
+        "weft_v2_dual_ring_walk": {
+          "allHopsAt10": 0.686388,
+          "allHopsAt5": 0.472073,
+          "byHop": {
+            "2hop": {
+              "allHopsAt10": 0.836262,
+              "allHopsAt5": 0.670128,
+              "questions": 1252
+            },
+            "3hop": {
+              "allHopsAt10": 0.578947,
+              "allHopsAt5": 0.325,
+              "questions": 760
+            },
+            "4hop": {
+              "allHopsAt10": 0.424691,
+              "allHopsAt5": 0.135802,
+              "questions": 405
+            }
+          },
+          "supportRecallAt10": 0.855916,
+          "supportRecallAt5": 0.707489
+        }
+      },
+      "questions": 2417,
+      "sha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82"
+    },
+    "S3_enterprise_cross_department": {
+      "enterpriseReceiptSha256": "99ad48138bb883731402495f484892e06334b5f0f8151901418147c553f68542",
+      "summary": {
+        "enron_edrm": {
+          "Alibaba-NLP--gte-modernbert-base": {
+            "boot95Ci": [
+              0.599992,
+              0.692339
+            ],
+            "deltaPrAuc": 0.6462,
+            "dualSubstratePrAuc": 0.901,
+            "frozenCosinePrAuc": 0.2547,
+            "lowOverlapDualPrAuc": 0.0,
+            "lowOverlapFrozenPrAuc": 0.0
+          },
+          "sentence-transformers--all-MiniLM-L6-v2": {
+            "boot95Ci": [
+              0.584364,
+              0.673803
+            ],
+            "deltaPrAuc": 0.6308,
+            "dualSubstratePrAuc": 0.8522,
+            "frozenCosinePrAuc": 0.2213,
+            "lowOverlapDualPrAuc": 0.0,
+            "lowOverlapFrozenPrAuc": 0.0
+          }
+        },
+        "estates_heldout": {
+          "Alibaba-NLP--gte-modernbert-base": {
+            "boot95Ci": [
+              0.034868,
+              0.059601
+            ],
+            "deltaPrAuc": 0.0466,
+            "dualSubstratePrAuc": 0.3523,
+            "frozenCosinePrAuc": 0.3057,
+            "lowOverlapDualPrAuc": 0.4599,
+            "lowOverlapFrozenPrAuc": 0.4061
+          },
+          "sentence-transformers--all-MiniLM-L6-v2": {
+            "boot95Ci": [
+              0.032191,
+              0.057729
+            ],
+            "deltaPrAuc": 0.045,
+            "dualSubstratePrAuc": 0.3605,
+            "frozenCosinePrAuc": 0.3155,
+            "lowOverlapDualPrAuc": 0.4849,
+            "lowOverlapFrozenPrAuc": 0.4229
+          }
+        }
+      }
+    },
+    "S4_adversarial_lexical_trap_guard": {
+      "bySource": {
+        "estates_heldout": {
+          "guardedFalseMergeRate": 0.184211,
+          "naiveFalseMergeRate": 0.197368,
+          "traps": 76
+        },
+        "pawsx_en": {
+          "guardedFalseMergeRate": 0.007319,
+          "naiveFalseMergeRate": 0.989021,
+          "traps": 1093
+        }
+      },
+      "gateLimit": 0.05,
+      "gatePassed": true,
+      "highOverlapTrapNegatives": 1169,
+      "naiveCosineFalseMergeRate": 0.937553,
+      "operatingThreshold": 0.75,
+      "weftV2StrictGuardFalseMergeRate": 0.01882
+    }
+  },
+  "zeroCustomerTraining": true,
+  "zeroLlmJudge": true
+}

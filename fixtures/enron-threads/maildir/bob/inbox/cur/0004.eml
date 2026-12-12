@@ -1,0 +1,10 @@
+From: bob@enron.example
+To: carol@enron.example
+Subject: Re: Status update
+Date: Thu, 04 Oct 2001 10:00:00 -0700
+Message-ID: <m9@enron.example>
+References: <m8@enron.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Acknowledged.

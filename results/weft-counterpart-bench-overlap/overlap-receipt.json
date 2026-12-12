@@ -1,0 +1,222 @@
+{
+ "queries": 13145,
+ "meanOverlap": 0.5058226428691212,
+ "arms": {
+  "lowQuarter": {
+   "bm25": {
+    "ap": 0.01668563855261263,
+    "aboveChance": 1.0
+   },
+   "encoder": {
+    "ap": 0.1435276627377916,
+    "aboveChance": 1.0
+   },
+   "linker_drop-basis-6r": {
+    "ap": 0.08630695002774928,
+    "aboveChance": 1.0
+   },
+   "linker_drop-basis-6r_mix": {
+    "ap": 0.14228478962396632,
+    "aboveChance": 1.0
+   },
+   "linker_drop-musique": {
+    "ap": 0.10107990257869115,
+    "aboveChance": 1.0
+   },
+   "linker_drop-musique_mix": {
+    "ap": 0.1345549162053792,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261205": {
+    "ap": 0.09350006962986024,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261205_mix": {
+    "ap": 0.1323942254711037,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261206": {
+    "ap": 0.09176220979637818,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261206_mix": {
+    "ap": 0.12937962097583594,
+    "aboveChance": 1.0
+   },
+   "linker_drop-ring-diet": {
+    "ap": 0.09682021855566009,
+    "aboveChance": 1.0
+   },
+   "linker_drop-ring-diet_mix": {
+    "ap": 0.1352684178708382,
+    "aboveChance": 1.0
+   },
+   "linker_drop-synthetic-v5": {
+    "ap": 0.09340805385703385,
+    "aboveChance": 1.0
+   },
+   "linker_drop-synthetic-v5_mix": {
+    "ap": 0.1281462413123559,
+    "aboveChance": 1.0
+   },
+   "linker_loco-no-se": {
+    "ap": 0.09200452689019675,
+    "aboveChance": 1.0
+   },
+   "linker_loco-no-se_mix": {
+    "ap": 0.13075021022514685,
+    "aboveChance": 1.0
+   }
+  },
+  "lowHalf": {
+   "bm25": {
+    "ap": 0.05902196230177637,
+    "aboveChance": 1.0
+   },
+   "encoder": {
+    "ap": 0.21845550622550577,
+    "aboveChance": 1.0
+   },
+   "linker_drop-basis-6r": {
+    "ap": 0.12778760513995938,
+    "aboveChance": 1.0
+   },
+   "linker_drop-basis-6r_mix": {
+    "ap": 0.21687095694484082,
+    "aboveChance": 1.0
+   },
+   "linker_drop-musique": {
+    "ap": 0.16117787063735076,
+    "aboveChance": 1.0
+   },
+   "linker_drop-musique_mix": {
+    "ap": 0.20695419655319286,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261205": {
+    "ap": 0.15158016833779103,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261205_mix": {
+    "ap": 0.20306124614685483,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261206": {
+    "ap": 0.14891416125185974,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261206_mix": {
+    "ap": 0.20166635236033237,
+    "aboveChance": 1.0
+   },
+   "linker_drop-ring-diet": {
+    "ap": 0.15540950213802557,
+    "aboveChance": 1.0
+   },
+   "linker_drop-ring-diet_mix": {
+    "ap": 0.2070570519764334,
+    "aboveChance": 1.0
+   },
+   "linker_drop-synthetic-v5": {
+    "ap": 0.15363107269994614,
+    "aboveChance": 1.0
+   },
+   "linker_drop-synthetic-v5_mix": {
+    "ap": 0.2004550605156238,
+    "aboveChance": 1.0
+   },
+   "linker_loco-no-se": {
+    "ap": 0.14687871995083793,
+    "aboveChance": 1.0
+   },
+   "linker_loco-no-se_mix": {
+    "ap": 0.2011743351174163,
+    "aboveChance": 1.0
+   }
+  },
+  "highHalf": {
+   "bm25": {
+    "ap": 0.5156907725503366,
+    "aboveChance": 1.0
+   },
+   "encoder": {
+    "ap": 0.5206028179910797,
+    "aboveChance": 1.0
+   },
+   "linker_drop-basis-6r": {
+    "ap": 0.3258575360711813,
+    "aboveChance": 1.0
+   },
+   "linker_drop-basis-6r_mix": {
+    "ap": 0.5262773268850308,
+    "aboveChance": 1.0
+   },
+   "linker_drop-musique": {
+    "ap": 0.4598260793662872,
+    "aboveChance": 1.0
+   },
+   "linker_drop-musique_mix": {
+    "ap": 0.5375048606894015,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261205": {
+    "ap": 0.4564490369922871,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261205_mix": {
+    "ap": 0.5400214678723761,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261206": {
+    "ap": 0.45052719744442943,
+    "aboveChance": 1.0
+   },
+   "linker_drop-none-s20261206_mix": {
+    "ap": 0.5406437190188581,
+    "aboveChance": 1.0
+   },
+   "linker_drop-ring-diet": {
+    "ap": 0.4757535851541594,
+    "aboveChance": 1.0
+   },
+   "linker_drop-ring-diet_mix": {
+    "ap": 0.5475120373918205,
+    "aboveChance": 1.0
+   },
+   "linker_drop-synthetic-v5": {
+    "ap": 0.47342768020817005,
+    "aboveChance": 1.0
+   },
+   "linker_drop-synthetic-v5_mix": {
+    "ap": 0.540368691395393,
+    "aboveChance": 1.0
+   },
+   "linker_loco-no-se": {
+    "ap": 0.44164287358152166,
+    "aboveChance": 1.0
+   },
+   "linker_loco-no-se_mix": {
+    "ap": 0.5342196576204017,
+    "aboveChance": 1.0
+   }
+  }
+ },
+ "lowQuarter": {
+  "queries": 3286,
+  "minOverlap": 0.0,
+  "maxOverlap": 0.25,
+  "meanOverlap": 0.12241750518457606
+ },
+ "lowHalf": {
+  "queries": 6572,
+  "minOverlap": 0.0,
+  "maxOverlap": 0.5,
+  "meanOverlap": 0.24475099185610508
+ },
+ "highHalf": {
+  "queries": 6573,
+  "minOverlap": 0.5,
+  "maxOverlap": 1.0,
+  "meanOverlap": 0.7668545750853912
+ }
+}

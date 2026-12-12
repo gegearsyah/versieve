@@ -1,0 +1,29 @@
+{
+  "kind": "weft-v2-canary-pairs-v1",
+  "sources": {
+    "pawsx_en": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/paws-x/resolve/main/en/test-00000-of-00001.parquet",
+      "license": "Google PAWS: freely usable (see LICENSE in google-research-datasets/paws)",
+      "parquetSha256": "fdb1e43f1068cf0cec955327cfdedc2d3065f15d3cd673c9d0002e6e87cc7915",
+      "out": "D:\\weft-v2-corpora\\canaries\\pawsx-en-test.jsonl",
+      "outSha256": "4ae46740faa31954929673f68496ad2a22cb53622128d25ff9c21afc28ea6564",
+      "rows": 2000,
+      "byPairType": {
+        "pawsx-paraphrase-positive": 907,
+        "pawsx-wordswap-negative": 1093
+      }
+    },
+    "twitter_semeval2015": {
+      "url": "https://huggingface.co/datasets/mteb/twittersemeval2015-pairclassification/resolve/main/data/test-00000-of-00001.parquet",
+      "license": "not specified in the MTEB dataset card",
+      "parquetSha256": "dc835874ee8d3f7d42fa6c27baeb265f9f1d9ec2c70c30c0f46794c04d219b4b",
+      "out": "D:\\weft-v2-corpora\\canaries\\twitter-semeval2015-test.jsonl",
+      "outSha256": "3c7cd41909d9dcffa34144a89b272022515b2eaee4d37c0f958ac4a9927bea6d",
+      "rows": 16777,
+      "byPairType": {
+        "twitter-paraphrase-positive": 3790,
+        "twitter-nonparaphrase-negative": 12987
+      }
+    }
+  }
+}

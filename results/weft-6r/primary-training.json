@@ -1,0 +1,82 @@
+{
+  "kind": "weft-6r-training-receipt-v1",
+  "seed": 20261204,
+  "device": "cuda",
+  "gpuName": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "excludeDomain": null,
+  "includeSwebenchTrain": false,
+  "unfreezeLayers": 3,
+  "l2SpWeight": 0.005,
+  "bucketCounts": {
+    "basis-6r": 35200,
+    "musique": 22000,
+    "ring-diet": 44000,
+    "se-answers": 10199,
+    "se-duplicates": 3387,
+    "se-revisions": 22000,
+    "synthetic-v5": 22000
+  },
+  "totalTrainPairs": 158786,
+  "totalValPairs": 5959,
+  "trainWallSec": 1024.405,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.61735,
+      "bce": 0.33965,
+      "rel": 0.33924,
+      "inv": 0.38593,
+      "l2Sp": 2.6907
+    },
+    {
+      "epoch": 2,
+      "loss": 0.48142,
+      "bce": 0.27664,
+      "rel": 0.17725,
+      "inv": 0.32842,
+      "l2Sp": 4.64058
+    },
+    {
+      "epoch": 3,
+      "loss": 0.42128,
+      "bce": 0.24224,
+      "rel": 0.13954,
+      "inv": 0.3023,
+      "l2Sp": 5.02087
+    },
+    {
+      "epoch": 4,
+      "loss": 0.38451,
+      "bce": 0.21936,
+      "rel": 0.12665,
+      "inv": 0.28708,
+      "l2Sp": 5.02725
+    }
+  ],
+  "validation": {
+    "f1": 0.8520787746170678,
+    "threshold": 0.5710206031799316,
+    "precision": 0.8395860284605433,
+    "recall": 0.8649489115948468
+  },
+  "modelSha256": "d78a3b27727528236b975ed6c6b847c67e2a61dec732a03d41b84f7e9c9bc258",
+  "onnxInt4": {
+    "path": "models\\weft-6r-quantized\\weft-int4.onnx",
+    "bytes": 20138773,
+    "sizeCapBytes": 30000000,
+    "withinCap": true,
+    "headroomBytes": 9861227,
+    "sha256": "28659edb5234dbd30b9a621a33ca7616b32da8e6d65a6c2e80cabb8f32935466",
+    "ortVerified": true,
+    "ptVsInt4MaxAbsProbDiff": 0.04123,
+    "embeddingInt8Report": {
+      "initializer": "base.embeddings.word_embeddings.weight",
+      "rows": 30522,
+      "cols": 384,
+      "scalesPerRow": 30522,
+      "int8Bytes": 11720448,
+      "scalesBytes": 122088
+    }
+  }
+}
