@@ -404,6 +404,12 @@ const CLAIMS = [
     source: 'results/weft-threshold-sensitivity/receipt.json',
     tokens: ['0.924855', '0.926012', '0.256757', '0.27027', '0.236486', '0.003378', '0.027027', '0.054054', '0.013514', '0.28', '0.52', '0.5'],
   },
+  {
+    id: 'KAAR-59',
+    statement: 'Thread-aware baseline on Ubuntu IRC, expansion along the 28012 reply-chain pairs from the top dense hit: closing-fix recall 0.179054 at four results and 0.287162 at six against the ring 0.256757 and 0.293919; ring minus baseline at four results 0.077703, interval 0.023649 to 0.131757; complete pairs at six results 0.209459 for the baseline against 0.185811 for the ring',
+    source: 'results/weft-thread-aware-irc-baseline/receipt.json',
+    tokens: ['28012', '0.179054', '0.287162', '0.256757', '0.293919', '0.077703', '0.023649', '0.131757', '0.209459', '0.185811', '0.173387'],
+  },
 ];
 
 function canonicalJson(value) {

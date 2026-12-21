@@ -866,6 +866,23 @@ def layout_walk(order: list[int], seed: int, k: int, fallback_ranked: list[int])
     return picked
 
 
+def chain_expanded_order(seed: int, chain_adj: dict[int, list[int]], chron: dict[int, Any]) -> list[int]:
+    """Seed first, then reply-chain BFS order: chain hops outward, chronological within a hop."""
+    order = [seed]
+    seen = {seed}
+    frontier = [seed]
+    while frontier:
+        nxt: list[int] = []
+        for cur in frontier:
+            for nb in chain_adj.get(cur, ()):
+                if nb not in seen:
+                    seen.add(nb)
+                    nxt.append(nb)
+        order.extend(sorted(nxt, key=lambda g: chron[g]))
+        frontier = nxt
+    return order
+
+
 _ORDER_MOD: Any = None
 
 
@@ -1118,6 +1135,7 @@ def run_ubuntu_irc_bench(
     tau_latch: float = 0.34,
     tau_core: float = 0.56,
     tau_edge: float = 0.56,
+    thread_aware_baseline: bool = False,
 ) -> dict[str, Any]:
     dj_mod = load_module("weft_dj_irc", ROOT / "scripts" / "run-weft-dual-judge-bench.py")
     stager = load_module("stage_weft_irc", ROOT / "scripts" / "stage-weft-v2-corpora.py")
@@ -1226,6 +1244,10 @@ def run_ubuntu_irc_bench(
     pivot_sizes: list[int] = []
     causal_fold_verified = 0
     causal_fold_total = 0
+    # Thread-aware baseline: the same reply-chain pairs `provenance_pairs` the ring
+    # compiler sees, as an adjacency for seed-first chain expansion.
+    chain_adj: dict[int, list[int]] = defaultdict(list)
+    reply_chain_pair_count = 0
 
     for stem in sorted(log_streams):
         gids = log_streams[stem]
@@ -1326,6 +1348,14 @@ def run_ubuntu_irc_bench(
             )
             strict_ring_index.add_ring(ring, piv)
 
+        # Accumulate the same reply-chain pairs the ring compiler receives
+        # (`provenance_pairs`) as adjacency for the thread-aware baseline.
+        if thread_aware_baseline:
+            for a, b in prov_pairs:
+                chain_adj[a].append(b)
+                chain_adj[b].append(a)
+            reply_chain_pair_count += len(prov_pairs)
+
         # Pivot-Witnessed Concentric Closure (no clique veto on orthogonal opposite-pole A <-> A')
         pivot_scores = dict(augmented_strict)
         for pk_k, sc_v in local_scores_wide.items():
@@ -1396,6 +1426,8 @@ def run_ubuntu_irc_bench(
     )
     if pred_orders:
         arm_names = arm_names + tuple(arm["name"] for arm in pred_orders)
+    if thread_aware_baseline:
+        arm_names = arm_names + ("thread_chain_seed_expand",)
     out_by_k: dict[str, Any] = {}
     hits_by_k: dict[str, Any] = {}
     for k in ks:
@@ -1403,7 +1435,7 @@ def run_ubuntu_irc_bench(
             m: {"q": 0, "latch": 0, "joint": 0, "lowQ": 0, "lowLatch": 0, "lowJoint": 0}
             for m in arm_names
         }
-        closure_hits = {m: {"latch": []} for m in arm_names}
+        closure_hits = {m: {"latch": [], "joint": []} for m in arm_names}
         for qi, qrow in enumerate(eval_queries):
             opener, latch, pivot = qrow["opener"], qrow["latch"], qrow["pivot"]
             low_ov = qrow["lowOverlap"]
@@ -1428,6 +1460,13 @@ def run_ubuntu_irc_bench(
                 arm_sels.append((arm["name"], pred_layout_retrieve(
                     pivot_ring_index, layout_rings, arm["name"], dense_order[0], k, dense_order
                 )))
+            if thread_aware_baseline:
+                chain_seed = dense_order[0]
+                thread_sel = layout_walk(
+                    chain_expanded_order(chain_seed, chain_adj, chron), chain_seed, k, dense_order
+                )
+                assert len(thread_sel) == k, "thread-aware baseline must return exactly k units"
+                arm_sels.append(("thread_chain_seed_expand", thread_sel))
             for m, sel in arm_sels:
                 cred = set(sel) - {opener}
                 hl = int(latch in cred)
@@ -1441,6 +1480,7 @@ def run_ubuntu_irc_bench(
                     st["lowLatch"] += hl
                     st["lowJoint"] += hj
                 closure_hits[m]["latch"].append(hl)
+                closure_hits[m]["joint"].append(hj)
 
         per_k = {
             m: {
@@ -1458,6 +1498,7 @@ def run_ubuntu_irc_bench(
         "queries": len(eval_queries),
         "lowOverlapQueries": sum(1 for q in eval_queries if q["lowOverlap"]),
         "lowOverlapFlags": [bool(q["lowOverlap"]) for q in eval_queries],
+        "replyChainPairs": reply_chain_pair_count,
         "perQueryHits": hits_by_k,
         "semanticChunksCount": len(sem_chunks),
         "causalFoldMultisetVerified": causal_fold_verified == causal_fold_total,
@@ -2533,6 +2574,60 @@ def render_layout_report(receipt: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+THREAD_AWARE_ARM = "thread_chain_seed_expand"
+
+
+def render_thread_baseline_report(receipt: dict[str, Any]) -> str:
+    irc = receipt["benchmarks"]["ubuntuIrc"]["results"]
+    bs = receipt["pairedBootstrap"]
+    arm = THREAD_AWARE_ARM
+    centre = "pivot_witnessed_concentric_rings"
+    lines = [
+        "# Weft v2: Thread-Aware Baseline against the Automatic Ring on Ubuntu IRC",
+        "",
+        f"- **Encoder:** `{receipt['encoder']}` (CPU-only)",
+        f"- **Elapsed:** `{receipt['elapsedSec']}s`",
+        f"- **Reply-chain pairs given to both arms:** `{receipt['replyChainPairs']}`",
+        f"- **Baseline arm:** `{arm}` — flat frozen cosine ranks the units, the walk starts from the "
+        "top hit, remaining places filled by reply-chain expansion from that hit, then dense rank order.",
+        "- **Reproduction check against** `results/weft-pivot-closure-bench/receipt.json`: "
+        + ", ".join(f"{k}={receipt['reproductionCheck'][k]['allMatched']}" for k in ("k=4", "k=6")),
+        f"- **Bootstrap:** `{receipt['bootstrap']['resamples']}` paired resamples of queries, seed "
+        f"`{receipt['bootstrap']['seed']}`, 95% percentile interval of ring minus baseline.",
+        "",
+        "## Recall (296 queries; low-overlap subset in parentheses)",
+        "",
+        "| Arm | Fix@4 | Complete (X+A')@4 | Low-Ov Fix@4 | Low-Ov Complete@4 | Fix@6 | Complete@6 | Low-Ov Fix@6 | Low-Ov Complete@6 |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for name in (arm, centre):
+        r4, r6 = irc["k=4"][name], irc["k=6"][name]
+        lines.append(
+            f"| {name} | {r4['closingFixRecall']:.4f} ({r4['lowOverlapClosingFixRecall']:.4f}) "
+            f"| {r4['completePairPivotPlusFixRecall']:.4f} ({r4['lowOverlapCompletePairRecall']:.4f}) "
+            f"| {r4['lowOverlapClosingFixRecall']:.4f} | {r4['lowOverlapCompletePairRecall']:.4f} "
+            f"| {r6['closingFixRecall']:.4f} ({r6['lowOverlapClosingFixRecall']:.4f}) "
+            f"| {r6['completePairPivotPlusFixRecall']:.4f} ({r6['lowOverlapCompletePairRecall']:.4f}) "
+            f"| {r6['lowOverlapClosingFixRecall']:.4f} | {r6['lowOverlapCompletePairRecall']:.4f} |"
+        )
+    lines += ["", "## Paired bootstrap, ring minus baseline (95% interval)", "",
+        "| Metric | k | Subset | Baseline recall | Mean delta | 95% CI | Excludes zero |",
+        "| :--- | :--- | :--- | ---: | ---: | :--- | :---: |"]
+    for k in ("k=4", "k=6"):
+        for metric, blk in sorted(bs[k].items()):
+            for subset in ("allQueries", "lowOverlap"):
+                sub = blk[subset]
+                if sub is None:
+                    continue
+                d = sub["differences"][arm]
+                tag = "all queries" if subset == "allQueries" else "low overlap"
+                lines.append(
+                    f"| {metric} | {k} | {tag} | {d['recall']:.6f} | {d['meanDelta']:.6f} "
+                    f"| [{d['ci95Low']:.6f}, {d['ci95High']:.6f}] | {d['excludesZero']} |"
+                )
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Weft v2 Slice [N2] Pivot-Witnessed Closure CPU Benchmark")
     ap.add_argument("--encoder", default="sentence-transformers/all-MiniLM-L6-v2")
@@ -2565,6 +2660,12 @@ def main() -> int:
         help="alternative output folder for the --pred-orders receipt/report (default: "
         "results/weft-pivot-closure-layout-bench, or results/weft-pivot-closure-layout-bench-ci with --ci)",
     )
+    ap.add_argument(
+        "--thread-aware-baseline",
+        action="store_true",
+        help="run the fixed thread-aware seed-and-expand baseline on Ubuntu IRC and record "
+        "the paired ring-vs-baseline receipt in results/weft-thread-aware-irc-baseline/",
+    )
     # Closure constants (defaults are the hard-coded headline values, so a run
     # without options is byte-for-byte the previous behaviour).
     ap.add_argument("--tau-pivot", type=float, default=0.60)
@@ -2587,6 +2688,118 @@ def main() -> int:
     rw_cache = Path("D:/weft-v2-corpora/loco-cache/pivot-closure-cache")
     rw_cache.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+
+    if args.thread_aware_baseline:
+        assert not args.pred_orders, "--thread-aware-baseline runs on its own (no --pred-orders)"
+        spec = "gegearsyah/versieve#103"
+        ref_path = ROOT / "results" / "weft-pivot-closure-bench" / "receipt.json"
+        ref = json.loads(ref_path.read_text(encoding="utf-8"))
+        irc = run_ubuntu_irc_bench(
+            Path("D:/weft-v2-corpora/raw/irc-disentanglement/data/test"),
+            args.encoder,
+            ro_cache,
+            rw_cache,
+            tau_pivot=args.tau_pivot,
+            tau_latch=args.tau_latch,
+            tau_core=args.tau_core,
+            tau_edge=args.tau_edge,
+            thread_aware_baseline=True,
+        )
+        print(json.dumps({"bench": "ubuntu_irc", "k4": irc["results"]["k=4"]}), flush=True)
+        reproduction: dict[str, Any] = {}
+        for k in ("k=4", "k=6"):
+            new = irc["results"][k]["pivot_witnessed_concentric_rings"]
+            old = ref["benchmarks"]["ubuntuIrc"]["results"][k]["pivot_witnessed_concentric_rings"]
+            per_metric = {m: new[m] == old[m] for m in old}
+            per_metric["allMatched"] = all(per_metric.values())
+            reproduction[k] = per_metric
+
+        flags = [bool(f) for f in irc["lowOverlapFlags"]]
+        low_idx = [i for i, f in enumerate(flags) if f]
+        boot: dict[str, Any] = {}
+
+        def boot_block(metric_key: str, centre_hits: list[int], arm_hits: list[int]) -> dict[str, Any]:
+            def run(c_hits: list[int], a_hits: list[int]) -> dict[str, Any]:
+                blk = paired_layout_bootstrap(c_hits, {THREAD_AWARE_ARM: a_hits})
+                for d in blk["differences"].values():
+                    d["excludesZero"] = bool(d["ci95Low"] > 0 or d["ci95High"] < 0)
+                return blk
+
+            if metric_key.startswith("lowOverlap"):
+                # Low-overlap metrics are population-defined, so only the
+                # low-overlap subset exists.
+                return {
+                    "allQueries": None,
+                    "lowOverlap": run(
+                        subset_hits(centre_hits, low_idx), subset_hits(arm_hits, low_idx)
+                    ),
+                }
+            return {
+                "allQueries": run(centre_hits, arm_hits),
+                "lowOverlap": run(subset_hits(centre_hits, low_idx), subset_hits(arm_hits, low_idx)),
+            }
+
+        for k in ("k=4", "k=6"):
+            centre = irc["perQueryHits"][k]["pivot_witnessed_concentric_rings"]
+            arm = irc["perQueryHits"][k][THREAD_AWARE_ARM]
+            boot[k] = {}
+            for metric_key, hits_key in (
+                ("closingFixRecall", "latch"),
+                ("completePairPivotPlusFixRecall", "joint"),
+                ("lowOverlapClosingFixRecall", "latch"),
+                ("lowOverlapCompletePairRecall", "joint"),
+            ):
+                boot[k][metric_key] = boot_block(metric_key, centre[hits_key], arm[hits_key])
+        receipt = {
+            "kind": "weft-thread-aware-irc-baseline-v1",
+            "ticket": "gegearsyah/versieve#103",
+            "spec": spec,
+            "encoder": args.encoder,
+            "device": "cpu",
+            "cudaVisibleDevices": os.environ.get("CUDA_VISIBLE_DEVICES", ""),
+            "cpuThreads": 3,
+            "zeroCustomerTraining": True,
+            "elapsedSec": round(time.time() - t0, 2),
+            "scriptSha256": sha256_file(Path(__file__).resolve()),
+            "arm": THREAD_AWARE_ARM,
+            "baselineDefinition": "flat frozen MiniLM-L6 cosine ranks the units; the walk starts "
+            "from the top hit; remaining places are filled by expansion along the reply-chain "
+            "pairs the ring compiler receives, chain distance first (chronological within a hop), "
+            "then dense rank order as fallback",
+            "replyChainPairs": irc["replyChainPairs"],
+            "reproductionCheck": reproduction,
+            "referenceReceipt": "results/weft-pivot-closure-bench/receipt.json",
+            "referenceReceiptSha256": sha256_file(ref_path),
+            "bootstrap": {"seed": BOOTSTRAP_SEED, "resamples": BOOTSTRAP_RESAMPLES},
+            "pairedBootstrap": boot,
+            "benchmarks": {
+                "ubuntuIrc": {
+                    "queries": irc["queries"],
+                    "lowOverlapQueries": irc["lowOverlapQueries"],
+                    "lowOverlapFlags": flags,
+                    "replyChainPairs": irc["replyChainPairs"],
+                    "clusters": irc["clusters"],
+                    "results": irc["results"],
+                    "perQueryHits": irc["perQueryHits"],
+                },
+            },
+        }
+        assert_no_text_leak(receipt)
+        out = ROOT / "results" / "weft-thread-aware-irc-baseline" / "receipt.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        (out.parent / "REPORT.md").write_text(render_thread_baseline_report(receipt), encoding="utf-8")
+        reproduction_passed = (
+            reproduction["k=4"]["allMatched"] and reproduction["k=6"]["allMatched"]
+        )
+        print(json.dumps({
+            "out": str(out),
+            "receiptSha256": sha256_file(out),
+            "reproductionCheckPassed": reproduction_passed,
+            "replyChainPairs": irc["replyChainPairs"],
+            "elapsedSec": round(time.time() - t0, 2),
+        }), flush=True)
+        return 0
 
     pred_specs = [s.strip() for s in args.pred_orders.split(",") if s.strip()]
     if pred_specs:
