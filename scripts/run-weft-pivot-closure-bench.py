@@ -1391,11 +1391,13 @@ def run_ubuntu_irc_bench(
     if pred_orders:
         arm_names = arm_names + tuple(arm["name"] for arm in pred_orders)
     out_by_k: dict[str, Any] = {}
+    hits_by_k: dict[str, Any] = {}
     for k in ks:
         arms_acc = {
             m: {"q": 0, "latch": 0, "joint": 0, "lowQ": 0, "lowLatch": 0, "lowJoint": 0}
             for m in arm_names
         }
+        closure_hits = {m: {"latch": []} for m in arm_names}
         for qi, qrow in enumerate(eval_queries):
             opener, latch, pivot = qrow["opener"], qrow["latch"], qrow["pivot"]
             low_ov = qrow["lowOverlap"]
@@ -1432,8 +1434,9 @@ def run_ubuntu_irc_bench(
                     st["lowQ"] += 1
                     st["lowLatch"] += hl
                     st["lowJoint"] += hj
+                closure_hits[m]["latch"].append(hl)
 
-        out_by_k[f"k={k}"] = {
+        per_k = {
             m: {
                 "closingFixRecall": round(st["latch"] / st["q"], 6),
                 "completePairPivotPlusFixRecall": round(st["joint"] / st["q"], 6),
@@ -1442,10 +1445,14 @@ def run_ubuntu_irc_bench(
             }
             for m, st in arms_acc.items()
         }
+        out_by_k[f"k={k}"] = per_k
+        hits_by_k[f"k={k}"] = closure_hits
 
     return {
         "queries": len(eval_queries),
         "lowOverlapQueries": sum(1 for q in eval_queries if q["lowOverlap"]),
+        "lowOverlapFlags": [bool(q["lowOverlap"]) for q in eval_queries],
+        "perQueryHits": hits_by_k,
         "semanticChunksCount": len(sem_chunks),
         "causalFoldMultisetVerified": causal_fold_verified == causal_fold_total,
         "causalFoldRingsChecked": causal_fold_total,
@@ -1761,8 +1768,10 @@ def run_se_sqa_bench(
     if pred_orders:
         arm_names = arm_names + tuple(arm["name"] for arm in pred_orders)
     out_by_k: dict[str, Any] = {}
+    hits_by_k: dict[str, Any] = {}
     for k in ks:
         arms_acc = {m: {"q": 0, "anyAns": 0, "bestAns": 0, "authDisj": 0} for m in arm_names}
+        closure_hits = {m: {"anyAns": [], "bestAns": [], "authDisj": []} for m in arm_names}
         for qi, qrow in enumerate(eval_qs):
             bm_top = bm25.topk(qrow["question"], k)
             dense_order = np.argsort(-cos_all[qi])[: max(k, 12)].tolist()
@@ -1787,14 +1796,20 @@ def run_se_sqa_bench(
             for m, sel in arm_sels:
                 ss = set(sel)
                 st = arms_acc[m]
-                st["q"] += 1
-                st["anyAns"] += int(bool(ss & qrow["allAns"]))
-                st["bestAns"] += int(qrow["bestAns"] in ss)
-                st["authDisj"] += int(
+                any_ans = int(bool(ss & qrow["allAns"]))
+                best_ans = int(qrow["bestAns"] in ss)
+                auth_disj = int(
                     any(authors[u] is not None and authors[u] != qrow["qAuthor"] for u in (ss & qrow["allAns"]))
                 )
+                st["q"] += 1
+                st["anyAns"] += any_ans
+                st["bestAns"] += best_ans
+                st["authDisj"] += auth_disj
+                closure_hits[m]["anyAns"].append(any_ans)
+                closure_hits[m]["bestAns"].append(best_ans)
+                closure_hits[m]["authDisj"].append(auth_disj)
 
-        out_by_k[f"k={k}"] = {
+        per_k = {
             m: {
                 "anyAnswerRecall": round(st["anyAns"] / st["q"], 6),
                 "bestAnswerRecall": round(st["bestAns"] / st["q"], 6),
@@ -1802,10 +1817,13 @@ def run_se_sqa_bench(
             }
             for m, st in arms_acc.items()
         }
+        out_by_k[f"k={k}"] = per_k
+        hits_by_k[f"k={k}"] = closure_hits
 
     return {
         "evalUnits": len(eval_unit_records),
         "queries": len(eval_qs),
+        "perQueryHits": hits_by_k,
         "semanticChunksCount": len(sem_chunks),
         "causalFoldMultisetVerified": causal_fold_verified == causal_fold_total,
         "causalFoldRingsChecked": causal_fold_total,
@@ -2342,6 +2360,121 @@ def render_report(receipt: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+BOOTSTRAP_RESAMPLES = 10000
+BOOTSTRAP_SEED = 20261203
+
+
+def paired_layout_bootstrap(
+    center_hits: list[int],
+    arm_hits: dict[str, list[int]],
+    seed: int = BOOTSTRAP_SEED,
+    resamples: int = BOOTSTRAP_RESAMPLES,
+) -> dict[str, Any]:
+    """95% percentile interval of the paired recall difference, centre minus one arm."""
+    c = np.asarray(center_hits, dtype=np.float64)
+    n = c.shape[0]
+    differences: dict[str, Any] = {}
+    if n == 0:
+        return {"n": 0, "centerRecall": 0.0, "differences": differences}
+    arrs = {m: np.asarray(h, dtype=np.float64) for m, h in arm_hits.items()}
+    means = {m: np.empty(resamples, dtype=np.float64) for m in arrs}
+    rng = np.random.default_rng(seed)
+    batch = 1000
+    for s in range(0, resamples, batch):
+        b = min(batch, resamples - s)
+        idx = rng.integers(0, n, size=(b, n))
+        c_mean = c[idx].mean(axis=1)
+        for m, a in arrs.items():
+            means[m][s : s + b] = c_mean - a[idx].mean(axis=1)
+    for m, a in arrs.items():
+        lo, hi = np.percentile(means[m], [2.5, 97.5])
+        differences[m] = {
+            "recall": round(float(a.mean()), 6),
+            "meanDelta": round(float((c - a).mean()), 6),
+            "ci95Low": round(float(lo), 6),
+            "ci95High": round(float(hi), 6),
+        }
+    return {"n": n, "centerRecall": round(float(c.mean()), 6), "differences": differences}
+
+
+def subset_hits(hits: list[int], idx: list[int]) -> list[int]:
+    return [hits[i] for i in idx]
+
+
+def layout_bootstraps(irc: dict[str, Any], se: dict[str, Any], pred_names: list[str]) -> dict[str, Any]:
+    """Per-k paired bootstrap of centre minus every pred arm on the layout-table metric."""
+    irc_flags = [bool(f) for f in irc["lowOverlapFlags"]]
+    low_idx = [i for i, f in enumerate(irc_flags) if f]
+    block_irc: dict[str, Any] = {}
+    for k in ("k=4", "k=6"):
+        per = irc["perQueryHits"][k]
+        center_hits = per["pivot_witnessed_concentric_rings"]["latch"]
+        arms = {m: per[m]["latch"] for m in pred_names}
+        block_irc[k] = {
+            "metric": "closingFixRecall",
+            "allQueries": paired_layout_bootstrap(center_hits, arms),
+            "lowOverlap": paired_layout_bootstrap(
+                subset_hits(center_hits, low_idx), {m: subset_hits(h, low_idx) for m, h in arms.items()}
+            ),
+        }
+    block_se: dict[str, Any] = {}
+    for k in ("k=4", "k=6"):
+        per = se["perQueryHits"][k]
+        center_hits = per["pivot_witnessed_concentric_rings"]["anyAns"]
+        arms = {m: per[m]["anyAns"] for m in pred_names}
+        # The SE SQA query loop has no low-overlap indicator, so that subset stays empty here.
+        block_se[k] = {
+            "metric": "anyAnswerRecall",
+            "lowOverlap": None,
+            "allQueries": paired_layout_bootstrap(center_hits, arms),
+        }
+    return {
+        "ubuntuIrc": {"lowOverlap": {"queries": len(low_idx), "flags": irc_flags}, "byK": block_irc},
+        "stackExchangeSqa": {"lowOverlap": None, "byK": block_se},
+    }
+
+
+def render_ci_report(receipt: dict[str, Any]) -> str:
+    bs = receipt["bootstrap"]
+    pb = receipt["pairedBootstrap"]
+    irc = receipt["benchmarks"]["ubuntuIrc"]
+    se = receipt["benchmarks"]["stackExchangeSqa"]
+    lines = [
+        "# Weft v2: Ring Order against Plain Packing on Automatic Clusters, Paired Bootstrap",
+        "",
+        f"- **Encoder:** `{receipt['encoder']}` (CPU-only)",
+        f"- **Elapsed:** `{receipt['elapsedSec']}s`",
+        f"- **Bootstrap:** `{bs['resamples']}` paired resamples of queries, seed `{bs['seed']}`, "
+        "95% percentile interval of centre minus arm",
+        "- **Same run as** `results/weft-pivot-closure-layout-bench/REPORT.md`; the point estimates below are identical.",
+        f"- **Ubuntu IRC:** {irc['queries']} queries, `lowOverlap` subset {irc['queriesLowOverlap']} (from the layout bench).",
+        f"- **Stack Exchange SQA:** {se['queries']} queries; this bench composes no `lowOverlap` indicator, so only all-queries differences exist; "
+        "the SE layout-table metric is any-answer recall (the closing-fix metric exists only on Ubuntu IRC).",
+        "",
+        "| Corpus | k | Subset | Arm | Recall | Paired diff vs centre | 95% CI |",
+        "| :--- | :--- | :--- | :--- | ---: | ---: | :--- |",
+    ]
+
+    def rows(label: str, by_k: dict[str, Any]) -> None:
+        for k in ("k=4", "k=6"):
+            for subset in ("allQueries", "lowOverlap"):
+                blk = by_k[k][subset]
+                if blk is None:
+                    continue
+                tag = "all queries" if subset == "allQueries" else "low overlap"
+                lines.append(f"| {label} | {k} | {tag} | centre | {blk['centerRecall']:.6f} | baseline (centre) | - |")
+                for name, d in blk["differences"].items():
+                    lines.append(
+                        f"| {label} | {k} | {tag} | {name} | {d['recall']:.6f} | {d['meanDelta']:.6f} "
+                        f"| [{d['ci95Low']:.6f}, {d['ci95High']:.6f}] |"
+                    )
+            lines.append("")
+
+    rows("Ubuntu IRC (closing fix)", pb["ubuntuIrc"]["byK"])
+    rows("Stack Exchange SQA (any answer)", pb["stackExchangeSqa"]["byK"])
+    return "\n".join(lines) + "\n"
+
+
 def select_layout_results(raw: dict[str, Any], names: list[str]) -> dict[str, Any]:
     """Keep only the centre arm and the extra layouts from a benchmark's per-k results."""
     out: dict[str, Any] = {}
@@ -2410,6 +2543,19 @@ def main() -> int:
         help="comma list of extra packed-cluster layouts on the automatic clusters: "
         "pivot_first, chronological, random_s1, random_s2, random_s3",
     )
+    ap.add_argument(
+        "--ci",
+        action="store_true",
+        help="record a paired-bootstrap confidence-interval receipt "
+        "in results/weft-pivot-closure-layout-bench-ci/ (point estimates unchanged)",
+    )
+    ap.add_argument(
+        "--layout-dir",
+        type=Path,
+        default=None,
+        help="alternative output folder for the --pred-orders receipt/report (default: "
+        "results/weft-pivot-closure-layout-bench, or results/weft-pivot-closure-layout-bench-ci with --ci)",
+    )
     args = ap.parse_args()
 
     ro_cache = Path("D:/weft-v2-corpora/loco-cache/crosssource-ringbench-cache")
@@ -2437,7 +2583,7 @@ def main() -> int:
             pred_orders=arms,
         )
         receipt = {
-            "kind": "weft-pivot-closure-layout-bench-v1",
+            "kind": "weft-pivot-closure-layout-bench-ci-v1" if args.ci else "weft-pivot-closure-layout-bench-v1",
             "ticket": "gegearsyah/versieve#101",
             "spec": "gegearsyah/versieve#101",
             "encoder": args.encoder,
@@ -2452,11 +2598,27 @@ def main() -> int:
                 "stackExchangeSqa": {"queries": se["queries"], "results": select_layout_results(se, names)},
             },
         }
-        out = ROOT / "results" / "weft-pivot-closure-layout-bench" / "receipt.json"
+        if args.ci:
+            receipt["scriptSha256"] = sha256_file(Path(__file__).resolve())
+            receipt["bootstrap"] = {"seed": BOOTSTRAP_SEED, "resamples": BOOTSTRAP_RESAMPLES}
+            receipt["pairedBootstrap"] = layout_bootstraps(irc, se, names)
+            receipt["benchmarks"]["ubuntuIrc"]["queriesLowOverlap"] = irc["lowOverlapQueries"]
+            receipt["benchmarks"]["ubuntuIrc"]["perQueryClosureFix"] = {
+                k: {m: h["latch"] for m, h in irc["perQueryHits"][k].items()} for k in ("k=4", "k=6")
+            }
+            receipt["benchmarks"]["stackExchangeSqa"]["perQueryAnyAnswer"] = {
+                k: {m: h["anyAns"] for m, h in se["perQueryHits"][k].items()} for k in ("k=4", "k=6")
+            }
+        out = (
+            args.layout_dir
+            or ROOT / "results" / ("weft-pivot-closure-layout-bench-ci" if args.ci else "weft-pivot-closure-layout-bench")
+        ) / "receipt.json"
         assert_no_text_leak(receipt)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        (out.parent / "REPORT.md").write_text(render_layout_report(receipt), encoding="utf-8")
+        (out.parent / "REPORT.md").write_text(
+            render_ci_report(receipt) if args.ci else render_layout_report(receipt), encoding="utf-8"
+        )
         print(json.dumps({
             "out": str(out),
             "receiptSha256": sha256_file(out),

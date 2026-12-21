@@ -1,9 +1,9 @@
 {
   "kind": "weft-kaar-claim-audit-v1",
-  "runId": "c4867bf36d88296dfcc1cacf7d3ee01179f3d94064148d6c19a4f2f5057ea2ab",
+  "runId": "6d76a616036ed61c15b48176ab6d59bba0de301df944f77ace94e58f34cde7b0",
   "manuscript": "paper/versieve-knowledge-as-a-ring.tex",
-  "manuscriptSha256": "436b46697854308a1c990ed49c84cab659034fd3b04bfae5931b5bd4045d2403",
-  "claimCount": 53,
+  "manuscriptSha256": "cc141ab80d3d8eb4a243b1c24167b9ceccf1a6469bde4cea16b235aa31691e91",
+  "claimCount": 55,
   "verdicts": [
     {
       "id": "KAAR-01",
@@ -322,6 +322,18 @@
       "source": "results/weft-public-multihop-bench-gpu-k5/receipt-musique-answer-q2417.json",
       "tokensVerified": 81,
       "verdict": "pass"
+    },
+    {
+      "id": "KAAR-54",
+      "source": "results/weft-pivot-closure-layout-bench-ci/receipt.json",
+      "tokensVerified": 50,
+      "verdict": "pass"
+    },
+    {
+      "id": "KAAR-55",
+      "source": "results/weft-v2-ring-closure-hierarchy/receipt.json",
+      "tokensVerified": 5,
+      "verdict": "pass"
     }
   ],
   "sourceDigests": {
@@ -384,12 +396,13 @@
     "results/weft-public-multihop-bench-gpu-k3/receipt-musique-answer-q2417.json": "8a741f445b4bd5bdd69d025b83a0c364e6f1c3daddff70e02f1880bd9b8848fe",
     "results/weft-public-multihop-bench-gpu-k3/per-hop-musique-answer-q2417.json": "c2bd15ec60e55496a66c170eab0b5186b49ff5fa5b98e3ceb0198ceb68c70bc4",
     "results/weft-public-multihop-bench-gpu-k5/receipt-musique-answer-q2417.json": "70621c05ed937092bd12bc757fb6a506de4ed702d9ecebc72f19e438d2b3dbef",
-    "results/weft-public-multihop-bench-gpu-k5/per-hop-musique-answer-q2417.json": "0f9e5a21a874559d07c2f4340b3f6a12648a5e9aea4e7058552cd8f90ef3ea46"
+    "results/weft-public-multihop-bench-gpu-k5/per-hop-musique-answer-q2417.json": "0f9e5a21a874559d07c2f4340b3f6a12648a5e9aea4e7058552cd8f90ef3ea46",
+    "results/weft-pivot-closure-layout-bench-ci/receipt.json": "c3608f922649c0c3c72c46243ca13a1bb9baca65679240090abbf921bf721f79"
   },
   "styleSweep": {
-    "linesScanned": 688,
+    "linesScanned": 690,
     "bannedRulesChecked": 8,
     "hits": []
   },
-  "createdAt": "2026-12-12T14:06:54.771Z"
+  "createdAt": "2026-12-21T04:15:59.995Z"
 }
