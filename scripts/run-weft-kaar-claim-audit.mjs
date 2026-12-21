@@ -392,6 +392,12 @@ const CLAIMS = [
     source: 'results/weft-v2-prefix-cache-bench/receipt.json',
     tokens: ['0.051584', '0.00335', '10180', '719'],
   },
+  {
+    id: 'KAAR-57',
+    statement: 'Per-query comparison of the automatic ring and the gold-thread reference on Stack Exchange at four results: 738 queries both hit, 53 only the reference, 62 only the automatic ring; all 62 hold the answer inside the gold thread beyond the first four places, which hold 186 comment units and 62 question units; at six results the reference alone hits 55',
+    source: 'results/weft-gold-thread-reference-analysis/receipt.json',
+    tokens: ['738', '53', '62', '186', '55', '0.924855', '0.914451', '0.99422', '0.936416'],
+  },
 ];
 
 function canonicalJson(value) {
