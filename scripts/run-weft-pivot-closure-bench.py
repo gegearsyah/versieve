@@ -30,7 +30,8 @@ from __future__ import annotations
 
 import os
 
-os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+if os.environ.get("WEFT_ALLOW_GPU") != "1":
+    os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
 os.environ.setdefault("OMP_NUM_THREADS", "3")
 os.environ.setdefault("MKL_NUM_THREADS", "3")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -53,7 +54,8 @@ import torch
 from scipy import sparse
 
 torch.set_num_threads(3)
-assert not torch.cuda.is_available(), "CUDA must remain completely disabled for CPU-only slice N2"
+assert os.environ.get("WEFT_ALLOW_GPU") == "1" or not torch.cuda.is_available(), \
+    "CUDA must remain completely disabled for CPU-only slice N2 (set WEFT_ALLOW_GPU=1 to opt in)"
 DEVICE = torch.device("cpu")
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1112,6 +1114,10 @@ def run_ubuntu_irc_bench(
     rw_cache_dir: Path,
     ks: tuple[int, ...] = (4, 6),
     pred_orders: list[dict[str, Any]] | None = None,
+    tau_pivot: float = 0.60,
+    tau_latch: float = 0.34,
+    tau_core: float = 0.56,
+    tau_edge: float = 0.56,
 ) -> dict[str, Any]:
     dj_mod = load_module("weft_dj_irc", ROOT / "scripts" / "run-weft-dual-judge-bench.py")
     stager = load_module("stage_weft_irc", ROOT / "scripts" / "stage-weft-v2-corpora.py")
@@ -1269,7 +1275,7 @@ def run_ubuntu_irc_bench(
 
                 if gap <= 35:
                     local_scores_strict[pair] = sc_clamped
-                    if sc_clamped >= 0.56:
+                    if sc_clamped >= tau_edge:
                         adj_prov_strict[ga].append((gb, sc_clamped))
                         adj_prov_strict[gb].append((ga, sc_clamped))
 
@@ -1332,9 +1338,9 @@ def run_ubuntu_irc_bench(
             roles=roles,
             texts=texts_by_id,
             provenance_pairs=prov_pairs,
-            tau_pivot=0.60,
-            tau_latch=0.34,
-            tau_core=0.56,
+            tau_pivot=tau_pivot,
+            tau_latch=tau_latch,
+            tau_core=tau_core,
             max_trap_penalty=0.15,
             hub_clearance_margin=0.06,
             max_cluster_size=28,
@@ -1484,6 +1490,9 @@ def run_se_sqa_bench(
     rw_cache_dir: Path,
     ks: tuple[int, ...] = (4, 6),
     pred_orders: list[dict[str, Any]] | None = None,
+    assign_floor: float = 0.28,
+    witness_attach: float = 0.52,
+    rescue_floor: float = 0.50,
 ) -> dict[str, Any]:
     dj_mod = load_module("weft_dj_se2", ROOT / "scripts" / "run-weft-dual-judge-bench.py")
 
@@ -1589,7 +1598,7 @@ def run_se_sqa_bench(
                     best_sc = sc
                     best_q = qg
 
-            if best_q is not None and best_sc >= 0.28:
+            if best_q is not None and best_sc >= assign_floor:
                 assigned_strict[best_q].append((u, best_sc))
                 assigned_pivot[best_q].append((u, best_sc))
                 pair_scores[(min(best_q, u), max(best_q, u))] = min(1.0, best_sc)
@@ -1604,7 +1613,7 @@ def run_se_sqa_bench(
         attached_witnesses: list[tuple[int, int, float]] = []
         for qg, items in assigned_pivot.items():
             for w_gid, w_sc in items:
-                if w_sc >= 0.52:
+                if w_sc >= witness_attach:
                     attached_witnesses.append((w_gid, qg, w_sc))
 
         rescued_pivot: dict[int, list[tuple[int, float]]] = {q: [] for q in q_nodes}
@@ -1642,7 +1651,7 @@ def run_se_sqa_bench(
 
                 if (
                     best_q_w is not None
-                    and best_w_sc >= 0.50
+                    and best_w_sc >= rescue_floor
                     and (best_w_sc - max(0.0, second_w_sc)) >= 0.06
                     and lexical_inversion_and_swap_penalty(bodies[best_q_w], bodies[u]) < 0.15
                 ):
@@ -2556,6 +2565,22 @@ def main() -> int:
         help="alternative output folder for the --pred-orders receipt/report (default: "
         "results/weft-pivot-closure-layout-bench, or results/weft-pivot-closure-layout-bench-ci with --ci)",
     )
+    # Closure constants (defaults are the hard-coded headline values, so a run
+    # without options is byte-for-byte the previous behaviour).
+    ap.add_argument("--tau-pivot", type=float, default=0.60)
+    ap.add_argument("--tau-latch", type=float, default=0.34)
+    ap.add_argument("--tau-core", type=float, default=0.56)
+    ap.add_argument("--tau-edge", type=float, default=0.56)
+    # Stack Exchange SQA attachment-path constants (run_se_sqa_bench).
+    ap.add_argument("--se-assign-floor", type=float, default=0.28)
+    ap.add_argument("--se-witness-attach", type=float, default=0.52)
+    ap.add_argument("--se-rescue-floor", type=float, default=0.50)
+    ap.add_argument(
+        "--bench",
+        choices=("all", "irc", "se"),
+        default="all",
+        help="run only one benchmark for the constant sweep (default: all three + slice S4)",
+    )
     args = ap.parse_args()
 
     ro_cache = Path("D:/weft-v2-corpora/loco-cache/crosssource-ringbench-cache")
@@ -2573,6 +2598,10 @@ def main() -> int:
             ro_cache,
             rw_cache,
             pred_orders=arms,
+            tau_pivot=args.tau_pivot,
+            tau_latch=args.tau_latch,
+            tau_core=args.tau_core,
+            tau_edge=args.tau_edge,
         )
         se = run_se_sqa_bench(
             ROOT / "results" / "weft-se-corpus-sqa",
@@ -2581,6 +2610,9 @@ def main() -> int:
             ro_cache,
             rw_cache,
             pred_orders=arms,
+            assign_floor=args.se_assign_floor,
+            witness_attach=args.se_witness_attach,
+            rescue_floor=args.se_rescue_floor,
         )
         receipt = {
             "kind": "weft-pivot-closure-layout-bench-ci-v1" if args.ci else "weft-pivot-closure-layout-bench-v1",
@@ -2631,6 +2663,10 @@ def main() -> int:
         args.encoder,
         ro_cache,
         rw_cache,
+        tau_pivot=args.tau_pivot,
+        tau_latch=args.tau_latch,
+        tau_core=args.tau_core,
+        tau_edge=args.tau_edge,
     )
     print(json.dumps({"bench": "ubuntu_irc", "k4": irc["results"]["k=4"]}), flush=True)
 
@@ -2640,8 +2676,63 @@ def main() -> int:
         args.encoder,
         ro_cache,
         rw_cache,
+        assign_floor=args.se_assign_floor,
+        witness_attach=args.se_witness_attach,
+        rescue_floor=args.se_rescue_floor,
     )
     print(json.dumps({"bench": "se_sqa", "k4": se["results"]["k=4"]}), flush=True)
+
+    if args.bench != "all":
+        # Single-benchmark constant-sweep receipt (issue #102): metrics plus the
+        # per-query hit arrays the sweep driver pairs bootstrap against.
+        if args.bench == "irc":
+            receipt = {
+                "kind": "weft-pivot-closure-constant-sweep-v1",
+                "spec": "gegearsyah/versieve#102",
+                "encoder": args.encoder,
+                "device": "cpu",
+                "cudaVisibleDevices": os.environ.get("CUDA_VISIBLE_DEVICES", ""),
+                "cpuThreads": 3,
+                "constants": {
+                    "tauPivot": args.tau_pivot,
+                    "tauLatch": args.tau_latch,
+                    "tauCore": args.tau_core,
+                    "tauEdge": args.tau_edge,
+                    "seAssignFloor": args.se_assign_floor,
+                    "seWitnessAttach": args.se_witness_attach,
+                    "seRescueFloor": args.se_rescue_floor,
+                },
+                "benchmark": "ubuntuIrc",
+                "benchmarks": {"ubuntuIrc": irc},
+            }
+        else:
+            receipt = {
+                "kind": "weft-pivot-closure-constant-sweep-v1",
+                "spec": "gegearsyah/versieve#102",
+                "encoder": args.encoder,
+                "device": "cpu",
+                "cudaVisibleDevices": os.environ.get("CUDA_VISIBLE_DEVICES", ""),
+                "cpuThreads": 3,
+                "constants": {
+                    "tauPivot": args.tau_pivot,
+                    "tauLatch": args.tau_latch,
+                    "tauCore": args.tau_core,
+                    "tauEdge": args.tau_edge,
+                    "seAssignFloor": args.se_assign_floor,
+                    "seWitnessAttach": args.se_witness_attach,
+                    "seRescueFloor": args.se_rescue_floor,
+                },
+                "benchmark": "stackExchangeSqa",
+                "benchmarks": {"stackExchangeSqa": se},
+            }
+        assert_no_text_leak(receipt)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(json.dumps({
+            "out": str(args.out),
+            "receiptSha256": sha256_file(args.out),
+        }), flush=True)
+        return 0
 
     est = run_estates_v5_bench(
         ROOT / "results" / "weft-training-pairs-fullscale-live-v5" / "heldout-eval.jsonl",

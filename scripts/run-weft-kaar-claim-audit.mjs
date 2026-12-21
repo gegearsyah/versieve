@@ -398,6 +398,12 @@ const CLAIMS = [
     source: 'results/weft-gold-thread-reference-analysis/receipt.json',
     tokens: ['738', '53', '62', '186', '55', '0.924855', '0.914451', '0.99422', '0.936416'],
   },
+  {
+    id: 'KAAR-58',
+    statement: 'Threshold sensitivity sweep: each constant varied alone by 0.10 and 0.05 around its default; defaults reproduce the headline receipts; Stack Exchange floors keep recall at four results within one query of 0.924855 (highest 0.926012); Ubuntu IRC latch 0.24 to 0.44 gives 0.256757 at every value, pivot 0.50 gives 0.27027 (setting minus default +0.013514, interval +0.003378 to +0.027027), core 0.61 gives 0.236486 (interval -0.054054 to +0.013514)',
+    source: 'results/weft-threshold-sensitivity/receipt.json',
+    tokens: ['0.924855', '0.926012', '0.256757', '0.27027', '0.236486', '0.003378', '0.027027', '0.054054', '0.013514', '0.28', '0.52', '0.5'],
+  },
 ];
 
 function canonicalJson(value) {

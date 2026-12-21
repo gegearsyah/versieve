@@ -1,0 +1,1310 @@
+{
+  "bootstrap": {
+    "approach": "paired_bootstrap_ci in scripts/run-weft-openpool-ringwalk-bench.py; delta = default minus setting per query",
+    "resamples": 10000,
+    "seed": 20261203
+  },
+  "date": "2026-12-21",
+  "grid": {
+    "irc_tau_core": [
+      0.46,
+      0.51,
+      0.56,
+      0.61,
+      0.66
+    ],
+    "irc_tau_edge": [
+      0.46,
+      0.51,
+      0.56,
+      0.61,
+      0.66
+    ],
+    "irc_tau_latch": [
+      0.24,
+      0.29,
+      0.34,
+      0.39,
+      0.44
+    ],
+    "irc_tau_pivot": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7
+    ],
+    "se_assign_floor": [
+      0.18,
+      0.23,
+      0.28,
+      0.33,
+      0.38
+    ],
+    "se_rescue_floor": [
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6
+    ],
+    "se_ring_tau_latch": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+    ],
+    "se_ring_tau_pivot": [
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65
+    ],
+    "se_witness_attach": [
+      0.42,
+      0.47,
+      0.52,
+      0.57,
+      0.62
+    ]
+  },
+  "kind": "weft-threshold-sensitivity-v1",
+  "notSwept": "hub clearance margin 0.06, cluster cap 28 (IRC closure call), trap penalty 0.15, attachment cap 12, rescue cap 2, pair fill floor 0.30, and the SE-path rescue clearance 0.06 are not swept per the measurement brief (margin and cap fixed).",
+  "origins": {
+    "irc_tau_core=0.56": "passed as tau_core=0.56 to the same pivot_witnessed_cluster call; no receipt records a selection. Origin: not recorded.",
+    "irc_tau_edge=0.56": "the strict pair-score gate building adj_prov_strict inside run_ubuntu_irc_bench (line ~1272); shares its value with tau_core but is a separate code point; no receipt records a selection. Origin: not recorded.",
+    "irc_tau_latch=0.34": "hard-coded alongside tau_pivot=0.60 in the same closure call; no receipt records a selection. Origin: not recorded.",
+    "irc_tau_pivot=0.60": "hard-coded in the closure call inside run_ubuntu_irc_bench (scripts/run-weft-pivot-closure-bench.py); same value appears in strict_latch_cluster defaults (line ~337) and in run-weft-crosssource-ringbench.py; no receipt in results/ records a selection sweep. Origin: not recorded.",
+    "se_assign_floor=0.28": "the automatic SE headline arm (0.924855) is built inside run_se_sqa_bench in scripts/run-weft-pivot-closure-bench.py, not via tau_pivot/tau_latch: per-question assignment keeps non-question units with best question score >= 0.28. Hard-coded; no receipt records a selection. Origin: not recorded.",
+    "se_rescue_floor=0.50": "same assignment path: second-hop rescue admits a CLOSING answer when score(X, u) >= 0.50. Hard-coded; origin: not recorded.",
+    "se_tau_pivot=0.55/tau_latch=0.25": "comment 'Tuned Strict-Latch parameters from Step 3' at run-weft-ring-retrieval-bench.py ~line 1112 feeds the supervised SE2 pred arm (0.584971), NOT the 0.9249 headline. The Step-3 run is scripts/build-weft-ring-closure-hierarchy.py ('Weft v2 Step 3: Two-Threshold Ring-Closure'); its SE-SQA receipt results/weft-v2-ring-closure-hierarchy/se-sqa.json records strict_latch_ring_closure tunedParam tau_pivot=0.55 but tau_latch=0.1. So tau_pivot=0.55 traces to the Step-3 tuning on Stack Exchange SQA; tau_latch=0.25 has no recorded origin (nearest recorded value 0.1). Tuning on the evaluation corpus must be raised to the founder.",
+    "se_witness_attach=0.52": "same assignment path: witnesses rescuable when score(Q, X) >= 0.52. Hard-coded; origin: not recorded."
+  },
+  "perQueryHitsFile": "perquery-hits.json",
+  "reproduction": {
+    "irc": {
+      "defaultRun": {
+        "closingFixRecall@4": 0.256757,
+        "closingFixRecall@6": 0.293919,
+        "lowOverlapClosingFixRecall@4": 0.233871,
+        "lowOverlapClosingFixRecall@6": 0.258065
+      },
+      "exact": true,
+      "headline": "results/weft-pivot-closure-bench/receipt.json"
+    },
+    "note": "Scripts run with C:\\Python312\\python.exe, PYTHONPATH=D:/rtio-tf5-site, CUDA_VISIBLE_DEVICES=-1, CPU only. The ring-retrieval worktree script carries pre-existing uncommitted changes from the #103 branch (pair_mode/return_edge, meanDistinctThreads rows); a no-options default run reproduces every traced headline metric value of results/weft-v2-ring-retrieval-bench/receipt.json exactly, plus those pre-existing extra diagnostic fields.",
+    "se": {
+      "exact": true,
+      "headline": "results/weft-pivot-closure-bench/receipt.json"
+    },
+    "se_ring_pred": {
+      "exact": true,
+      "headline": "results/weft-v2-ring-retrieval-bench/receipt.json"
+    }
+  },
+  "round": "gegearsyah/versieve#103 measurement 5",
+  "scriptSha256": "584804b2574a5e577d19124f9078aeee0e0068ac44434af06e60c7867a70c738",
+  "scriptsSha256": {
+    "C:\\Users\\GEYE ARDIANSYAH\\Downloads\\Innovation Hub\\matilda-portable\\scripts\\run-weft-pivot-closure-bench.py": "2a4df24bfa5c1e06ec655884f7a6a44dc7321ef39b23e0dd871b4ea98af6bd9b",
+    "C:\\Users\\GEYE ARDIANSYAH\\Downloads\\Innovation Hub\\matilda-portable\\scripts\\run-weft-ring-retrieval-bench.py": "ab31dcad9cfefd5750a2ff4520b4c301301ac0aa35dfa325b31179e4ba14b2e0"
+  },
+  "settings": [
+    {
+      "closingFixRecall@4": 0.27027,
+      "closingFixRecall@6": 0.304054,
+      "constant": "tau_pivot",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": -0.003378,
+        "ci95Low": -0.027027,
+        "excludesZero": true,
+        "meanDelta": -0.013514,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": -0.023649,
+        "excludesZero": false,
+        "meanDelta": -0.010135,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.0,
+        "ci95Low": -0.028226,
+        "excludesZero": false,
+        "meanDelta": -0.012097,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": -0.020161,
+        "excludesZero": false,
+        "meanDelta": -0.008065,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_pivot",
+      "label": "pivot-irc-tau_pivot-0p5",
+      "lowOverlapClosingFixRecall@4": 0.245968,
+      "lowOverlapClosingFixRecall@6": 0.266129,
+      "value": 0.5
+    },
+    {
+      "closingFixRecall@4": 0.260135,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_pivot",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": -0.010135,
+        "excludesZero": false,
+        "meanDelta": -0.003378,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.0,
+        "ci95Low": -0.012097,
+        "excludesZero": false,
+        "meanDelta": -0.004032,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_pivot",
+      "label": "pivot-irc-tau_pivot-0p55",
+      "lowOverlapClosingFixRecall@4": 0.237903,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.55
+    },
+    {
+      "closingFixRecall@4": 0.253378,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_pivot",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.010135,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.003378,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.012097,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.004032,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_pivot",
+      "label": "pivot-irc-tau_pivot-0p65",
+      "lowOverlapClosingFixRecall@4": 0.229839,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.65
+    },
+    {
+      "closingFixRecall@4": 0.253378,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_pivot",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.010135,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.003378,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.012097,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.004032,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_pivot",
+      "label": "pivot-irc-tau_pivot-0p7",
+      "lowOverlapClosingFixRecall@4": 0.229839,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.7
+    },
+    {
+      "closingFixRecall@4": 0.256757,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_latch",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_latch",
+      "label": "pivot-irc-tau_latch-0p24",
+      "lowOverlapClosingFixRecall@4": 0.233871,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.24
+    },
+    {
+      "closingFixRecall@4": 0.256757,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_latch",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_latch",
+      "label": "pivot-irc-tau_latch-0p29",
+      "lowOverlapClosingFixRecall@4": 0.233871,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.29
+    },
+    {
+      "closingFixRecall@4": 0.256757,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_latch",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_latch",
+      "label": "pivot-irc-tau_latch-0p39",
+      "lowOverlapClosingFixRecall@4": 0.233871,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.39
+    },
+    {
+      "closingFixRecall@4": 0.256757,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_latch",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_latch",
+      "label": "pivot-irc-tau_latch-0p44",
+      "lowOverlapClosingFixRecall@4": 0.233871,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.44
+    },
+    {
+      "closingFixRecall@4": 0.253378,
+      "closingFixRecall@6": 0.283784,
+      "constant": "tau_core",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.047297,
+        "ci95Low": -0.040541,
+        "excludesZero": false,
+        "meanDelta": 0.003378,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.054054,
+        "ci95Low": -0.030405,
+        "excludesZero": false,
+        "meanDelta": 0.010135,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.03629,
+        "ci95Low": -0.060484,
+        "excludesZero": false,
+        "meanDelta": -0.012097,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.040323,
+        "ci95Low": -0.056452,
+        "excludesZero": false,
+        "meanDelta": -0.008065,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_core",
+      "label": "pivot-irc-tau_core-0p46",
+      "lowOverlapClosingFixRecall@4": 0.245968,
+      "lowOverlapClosingFixRecall@6": 0.266129,
+      "value": 0.46
+    },
+    {
+      "closingFixRecall@4": 0.263514,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_core",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.023649,
+        "ci95Low": -0.040541,
+        "excludesZero": false,
+        "meanDelta": -0.006757,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.033784,
+        "ci95Low": -0.033784,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.024194,
+        "ci95Low": -0.048387,
+        "excludesZero": false,
+        "meanDelta": -0.012097,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.032258,
+        "ci95Low": -0.040323,
+        "excludesZero": false,
+        "meanDelta": -0.004032,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_core",
+      "label": "pivot-irc-tau_core-0p51",
+      "lowOverlapClosingFixRecall@4": 0.245968,
+      "lowOverlapClosingFixRecall@6": 0.262097,
+      "value": 0.51
+    },
+    {
+      "closingFixRecall@4": 0.236486,
+      "closingFixRecall@6": 0.280405,
+      "constant": "tau_core",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.054054,
+        "ci95Low": -0.013514,
+        "excludesZero": false,
+        "meanDelta": 0.02027,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.040541,
+        "ci95Low": -0.013514,
+        "excludesZero": false,
+        "meanDelta": 0.013514,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.052419,
+        "ci95Low": -0.020161,
+        "excludesZero": false,
+        "meanDelta": 0.016129,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.044355,
+        "ci95Low": -0.020161,
+        "excludesZero": false,
+        "meanDelta": 0.012097,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_core",
+      "label": "pivot-irc-tau_core-0p61",
+      "lowOverlapClosingFixRecall@4": 0.217742,
+      "lowOverlapClosingFixRecall@6": 0.245968,
+      "value": 0.61
+    },
+    {
+      "closingFixRecall@4": 0.239865,
+      "closingFixRecall@6": 0.280405,
+      "constant": "tau_core",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.054054,
+        "ci95Low": -0.02027,
+        "excludesZero": false,
+        "meanDelta": 0.016892,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.050676,
+        "ci95Low": -0.023649,
+        "excludesZero": false,
+        "meanDelta": 0.013514,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.068548,
+        "ci95Low": -0.016129,
+        "excludesZero": false,
+        "meanDelta": 0.024194,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.060484,
+        "ci95Low": -0.020161,
+        "excludesZero": false,
+        "meanDelta": 0.020161,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_core",
+      "label": "pivot-irc-tau_core-0p66",
+      "lowOverlapClosingFixRecall@4": 0.209677,
+      "lowOverlapClosingFixRecall@6": 0.237903,
+      "value": 0.66
+    },
+    {
+      "closingFixRecall@4": 0.256757,
+      "closingFixRecall@6": 0.297297,
+      "constant": "tau_edge",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.010135,
+        "ci95Low": -0.010135,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": -0.010135,
+        "excludesZero": false,
+        "meanDelta": -0.003378,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.012097,
+        "ci95Low": -0.012097,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": -0.012097,
+        "excludesZero": false,
+        "meanDelta": -0.004032,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_edge",
+      "label": "pivot-irc-tau_edge-0p46",
+      "lowOverlapClosingFixRecall@4": 0.233871,
+      "lowOverlapClosingFixRecall@6": 0.262097,
+      "value": 0.46
+    },
+    {
+      "closingFixRecall@4": 0.253378,
+      "closingFixRecall@6": 0.293919,
+      "constant": "tau_edge",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.010135,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.003378,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.012097,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.004032,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_edge",
+      "label": "pivot-irc-tau_edge-0p51",
+      "lowOverlapClosingFixRecall@4": 0.229839,
+      "lowOverlapClosingFixRecall@6": 0.258065,
+      "value": 0.51
+    },
+    {
+      "closingFixRecall@4": 0.25,
+      "closingFixRecall@6": 0.287162,
+      "constant": "tau_edge",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.02027,
+        "ci95Low": -0.006757,
+        "excludesZero": false,
+        "meanDelta": 0.006757,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.016892,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.006757,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.020161,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.008065,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.020161,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.008065,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_edge",
+      "label": "pivot-irc-tau_edge-0p61",
+      "lowOverlapClosingFixRecall@4": 0.225806,
+      "lowOverlapClosingFixRecall@6": 0.25,
+      "value": 0.61
+    },
+    {
+      "closingFixRecall@4": 0.243243,
+      "closingFixRecall@6": 0.283784,
+      "constant": "tau_edge",
+      "corpus": "irc",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.037162,
+        "ci95Low": -0.010135,
+        "excludesZero": false,
+        "meanDelta": 0.013514,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.033784,
+        "ci95Low": -0.010135,
+        "excludesZero": false,
+        "meanDelta": 0.010135,
+        "n": 296,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@4": {
+        "ci95High": 0.040323,
+        "ci95Low": -0.008065,
+        "excludesZero": false,
+        "meanDelta": 0.016129,
+        "n": 248,
+        "resamples": 10000
+      },
+      "deltaDefaultMinusLowOverlap@6": {
+        "ci95High": 0.040323,
+        "ci95Low": -0.012097,
+        "excludesZero": false,
+        "meanDelta": 0.012097,
+        "n": 248,
+        "resamples": 10000
+      },
+      "gridKey": "irc_tau_edge",
+      "label": "pivot-irc-tau_edge-0p66",
+      "lowOverlapClosingFixRecall@4": 0.217742,
+      "lowOverlapClosingFixRecall@6": 0.245968,
+      "value": 0.66
+    },
+    {
+      "anyAnswerRecall@4": 0.926012,
+      "anyAnswerRecall@6": 0.937572,
+      "constant": "assign_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": -0.003468,
+        "excludesZero": false,
+        "meanDelta": -0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": -0.003468,
+        "excludesZero": false,
+        "meanDelta": -0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_assign_floor",
+      "label": "pivot-se-assign_floor-0p18",
+      "value": 0.18
+    },
+    {
+      "anyAnswerRecall@4": 0.926012,
+      "anyAnswerRecall@6": 0.937572,
+      "constant": "assign_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": -0.003468,
+        "excludesZero": false,
+        "meanDelta": -0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": -0.003468,
+        "excludesZero": false,
+        "meanDelta": -0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_assign_floor",
+      "label": "pivot-se-assign_floor-0p23",
+      "value": 0.23
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.934104,
+      "constant": "assign_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.004624,
+        "ci95Low": -0.004624,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.00578,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.002312,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_assign_floor",
+      "label": "pivot-se-assign_floor-0p33",
+      "value": 0.33
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.934104,
+      "constant": "assign_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.00578,
+        "ci95Low": -0.00578,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.006936,
+        "ci95Low": -0.002312,
+        "excludesZero": false,
+        "meanDelta": 0.002312,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_assign_floor",
+      "label": "pivot-se-assign_floor-0p38",
+      "value": 0.38
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "witness_attach",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_witness_attach",
+      "label": "pivot-se-witness_attach-0p42",
+      "value": 0.42
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "witness_attach",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_witness_attach",
+      "label": "pivot-se-witness_attach-0p47",
+      "value": 0.47
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "witness_attach",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_witness_attach",
+      "label": "pivot-se-witness_attach-0p57",
+      "value": 0.57
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "witness_attach",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_witness_attach",
+      "label": "pivot-se-witness_attach-0p62",
+      "value": 0.62
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "rescue_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_rescue_floor",
+      "label": "pivot-se-rescue_floor-0p4",
+      "value": 0.4
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "rescue_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_rescue_floor",
+      "label": "pivot-se-rescue_floor-0p45",
+      "value": 0.45
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "rescue_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_rescue_floor",
+      "label": "pivot-se-rescue_floor-0p55",
+      "value": 0.55
+    },
+    {
+      "anyAnswerRecall@4": 0.924855,
+      "anyAnswerRecall@6": 0.936416,
+      "constant": "rescue_floor",
+      "corpus": "se",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": 0.0,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_rescue_floor",
+      "label": "pivot-se-rescue_floor-0p6",
+      "value": 0.6
+    },
+    {
+      "anyAnswerRecall@4": 0.591908,
+      "anyAnswerRecall@6": 0.691329,
+      "constant": "tau_pivot",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.002312,
+        "ci95Low": -0.016185,
+        "excludesZero": false,
+        "meanDelta": -0.006936,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": -0.00578,
+        "ci95Low": -0.020809,
+        "excludesZero": true,
+        "meanDelta": -0.012717,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_pivot",
+      "label": "ring-tau-pivot-0p45",
+      "value": 0.45
+    },
+    {
+      "anyAnswerRecall@4": 0.589595,
+      "anyAnswerRecall@6": 0.684393,
+      "constant": "tau_pivot",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.001156,
+        "ci95Low": -0.011561,
+        "excludesZero": false,
+        "meanDelta": -0.004624,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": -0.001156,
+        "ci95Low": -0.011561,
+        "excludesZero": true,
+        "meanDelta": -0.00578,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_pivot",
+      "label": "ring-tau-pivot-0p5",
+      "value": 0.5
+    },
+    {
+      "anyAnswerRecall@4": 0.587283,
+      "anyAnswerRecall@6": 0.679769,
+      "constant": "tau_pivot",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.0,
+        "ci95Low": -0.00578,
+        "excludesZero": false,
+        "meanDelta": -0.002312,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.0,
+        "ci95Low": -0.003468,
+        "excludesZero": false,
+        "meanDelta": -0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_pivot",
+      "label": "ring-tau-pivot-0p6",
+      "value": 0.6
+    },
+    {
+      "anyAnswerRecall@4": 0.584971,
+      "anyAnswerRecall@6": 0.677457,
+      "constant": "tau_pivot",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.004624,
+        "ci95Low": -0.004624,
+        "excludesZero": false,
+        "meanDelta": 0.0,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.00578,
+        "ci95Low": -0.002312,
+        "excludesZero": false,
+        "meanDelta": 0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_pivot",
+      "label": "ring-tau-pivot-0p65",
+      "value": 0.65
+    },
+    {
+      "anyAnswerRecall@4": 0.571098,
+      "anyAnswerRecall@6": 0.676301,
+      "constant": "tau_latch",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.02659,
+        "ci95Low": 0.002312,
+        "excludesZero": true,
+        "meanDelta": 0.013873,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.012717,
+        "ci95Low": -0.008092,
+        "excludesZero": false,
+        "meanDelta": 0.002312,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_latch",
+      "label": "ring-tau-latch-0p15",
+      "value": 0.15
+    },
+    {
+      "anyAnswerRecall@4": 0.579191,
+      "anyAnswerRecall@6": 0.673988,
+      "constant": "tau_latch",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.015029,
+        "ci95Low": -0.003468,
+        "excludesZero": false,
+        "meanDelta": 0.00578,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.012717,
+        "ci95Low": -0.003468,
+        "excludesZero": false,
+        "meanDelta": 0.004624,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_latch",
+      "label": "ring-tau-latch-0p2",
+      "value": 0.2
+    },
+    {
+      "anyAnswerRecall@4": 0.589595,
+      "anyAnswerRecall@6": 0.677457,
+      "constant": "tau_latch",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.003468,
+        "ci95Low": -0.012717,
+        "excludesZero": false,
+        "meanDelta": -0.004624,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.009249,
+        "ci95Low": -0.005809,
+        "excludesZero": false,
+        "meanDelta": 0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_latch",
+      "label": "ring-tau-latch-0p3",
+      "value": 0.3
+    },
+    {
+      "anyAnswerRecall@4": 0.586127,
+      "anyAnswerRecall@6": 0.671676,
+      "constant": "tau_latch",
+      "corpus": "se_ring_pred",
+      "deltaDefaultMinus@4": {
+        "ci95High": 0.010405,
+        "ci95Low": -0.012717,
+        "excludesZero": false,
+        "meanDelta": -0.001156,
+        "n": 865,
+        "resamples": 10000
+      },
+      "deltaDefaultMinus@6": {
+        "ci95High": 0.016185,
+        "ci95Low": -0.001156,
+        "excludesZero": false,
+        "meanDelta": 0.006936,
+        "n": 865,
+        "resamples": 10000
+      },
+      "gridKey": "se_ring_tau_latch",
+      "label": "ring-tau-latch-0p35",
+      "value": 0.35
+    }
+  ],
+  "settingsCount": 39,
+  "spec": "gegearsyah/versieve#102",
+  "trace": {
+    "ircHeadline": "results/weft-pivot-closure-bench/receipt.json -> benchmarks.ubuntuIrc.results.{k=4,k=6}.pivot_witnessed_concentric_rings; clusters from run_ubuntu_irc_bench pivot_witnessed_cluster call (scripts/run-weft-pivot-closure-bench.py, lines ~1329-1341: tau_pivot=0.60, tau_latch=0.34, tau_core=0.56, max_trap_penalty=0.15, hub_clearance_margin=0.06, max_cluster_size=28, max_provenance_hops=2) plus the strict pair-score gate >= 0.56 at line ~1272",
+    "seHeadline": "results/weft-pivot-closure-bench/receipt.json -> benchmarks.stackExchangeSqa.results.{k=4,k=6}.pivot_witnessed_concentric_rings; clusters from run_se_sqa_bench per-question attachment path (scripts/run-weft-pivot-closure-bench.py, lines ~1575-1690): assign floor >= 0.28, witness attach >= 0.52, rescue >= 0.50 with clearance 0.06 and penalty < 0.15, attachment cap 12, rescue cap 2. NOT produced by any tau_pivot/tau_latch closure call.",
+    "seRingPredRow": "run-weft-ring-retrieval-bench.py line ~1113 strict_latch_cluster(tgids, t_scores, tau_pivot=0.55, tau_latch=0.25) produces the SUPERVISED SE2 pred arm 0.584971 (paper row 'SE2 specialist rings'), not the 0.9249 headline; the earlier review's assumption is corrected by this trace."
+  }
+}

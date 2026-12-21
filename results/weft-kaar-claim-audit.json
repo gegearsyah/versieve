@@ -1,9 +1,9 @@
 {
   "kind": "weft-kaar-claim-audit-v1",
-  "runId": "70d421335f4bde86dc5950ebd59ea6bc1596421398de13150787bb4aa683151a",
+  "runId": "94a004bb9e2722a1c58310a2eaede0403d090f15ab0e18750dfb8888ae580a64",
   "manuscript": "paper/versieve-knowledge-as-a-ring.tex",
-  "manuscriptSha256": "65b37b4a2c5cfaf2f2cad4bc329019b82b4fb0e061a11f5a59e6dc4a30a361f1",
-  "claimCount": 57,
+  "manuscriptSha256": "c3d3ddb39de2c1c824f90bc0cfeb2bbeb9d7ca13e54404a87c13d21f07c54b05",
+  "claimCount": 58,
   "verdicts": [
     {
       "id": "KAAR-01",
@@ -346,6 +346,12 @@
       "source": "results/weft-gold-thread-reference-analysis/receipt.json",
       "tokensVerified": 9,
       "verdict": "pass"
+    },
+    {
+      "id": "KAAR-58",
+      "source": "results/weft-threshold-sensitivity/receipt.json",
+      "tokensVerified": 12,
+      "verdict": "pass"
     }
   ],
   "sourceDigests": {
@@ -410,12 +416,13 @@
     "results/weft-public-multihop-bench-gpu-k5/receipt-musique-answer-q2417.json": "70621c05ed937092bd12bc757fb6a506de4ed702d9ecebc72f19e438d2b3dbef",
     "results/weft-public-multihop-bench-gpu-k5/per-hop-musique-answer-q2417.json": "0f9e5a21a874559d07c2f4340b3f6a12648a5e9aea4e7058552cd8f90ef3ea46",
     "results/weft-pivot-closure-layout-bench-ci/receipt.json": "c3608f922649c0c3c72c46243ca13a1bb9baca65679240090abbf921bf721f79",
-    "results/weft-gold-thread-reference-analysis/receipt.json": "83f5b1b6c1ac415b67b3a0d3be749d79fcb05ef32a8abf25f1e4a80fd36edd29"
+    "results/weft-gold-thread-reference-analysis/receipt.json": "83f5b1b6c1ac415b67b3a0d3be749d79fcb05ef32a8abf25f1e4a80fd36edd29",
+    "results/weft-threshold-sensitivity/receipt.json": "094bef2fdbea0544f033ddd5757ec7196e0d38a72db0853f196b090207733557"
   },
   "styleSweep": {
-    "linesScanned": 692,
+    "linesScanned": 715,
     "bannedRulesChecked": 8,
     "hits": []
   },
-  "createdAt": "2026-12-21T05:33:34.822Z"
+  "createdAt": "2026-12-21T06:07:22.326Z"
 }
