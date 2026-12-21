@@ -1,0 +1,766 @@
+{
+  "closedPool20Para": {
+    "paragraphsPerQuestion": 20,
+    "proposers": {
+      "bm25_okapi": {
+        "anchorCoverage": 0.997104,
+        "flat": {
+          "k10": {
+            "allHopsHitRate": 0.4137,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.5288,
+                "count": 1252,
+                "supportRecall": 0.748
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.3408,
+                "count": 760,
+                "supportRecall": 0.7268
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.1951,
+                "count": 405,
+                "supportRecall": 0.6389
+              }
+            },
+            "supportRecall": 0.723
+          },
+          "k5": {
+            "allHopsHitRate": 0.1936,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.3027,
+                "count": 1252,
+                "supportRecall": 0.5899
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.1066,
+                "count": 760,
+                "supportRecall": 0.5583
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0198,
+                "count": 405,
+                "supportRecall": 0.442
+              }
+            },
+            "supportRecall": 0.5552
+          }
+        },
+        "ringWalk": {
+          "k10": {
+            "allHopsHitRate": 0.7671,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.845,
+                "count": 1252,
+                "supportRecall": 0.9117
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.7382,
+                "count": 760,
+                "supportRecall": 0.8943
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.5802,
+                "count": 405,
+                "supportRecall": 0.8457
+              }
+            },
+            "supportRecall": 0.8952
+          },
+          "k5": {
+            "allHopsHitRate": 0.405,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.5711,
+                "count": 1252,
+                "supportRecall": 0.7412
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.2711,
+                "count": 760,
+                "supportRecall": 0.6636
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.1432,
+                "count": 405,
+                "supportRecall": 0.5586
+              }
+            },
+            "supportRecall": 0.6862
+          }
+        }
+      },
+      "minilm_l6": {
+        "anchorCoverage": 0.997104,
+        "flat": {
+          "k10": {
+            "allHopsHitRate": 0.5515,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.6717,
+                "count": 1252,
+                "supportRecall": 0.8311
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.5329,
+                "count": 760,
+                "supportRecall": 0.8219
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.2148,
+                "count": 405,
+                "supportRecall": 0.6772
+              }
+            },
+            "supportRecall": 0.8024
+          },
+          "k5": {
+            "allHopsHitRate": 0.2859,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.4209,
+                "count": 1252,
+                "supportRecall": 0.6909
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.1829,
+                "count": 760,
+                "supportRecall": 0.6325
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0617,
+                "count": 405,
+                "supportRecall": 0.4673
+              }
+            },
+            "supportRecall": 0.6351
+          }
+        },
+        "ringWalk": {
+          "k10": {
+            "allHopsHitRate": 0.813,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.8962,
+                "count": 1252,
+                "supportRecall": 0.9433
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.7776,
+                "count": 760,
+                "supportRecall": 0.9136
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.6222,
+                "count": 405,
+                "supportRecall": 0.863
+              }
+            },
+            "supportRecall": 0.9205
+          },
+          "k5": {
+            "allHopsHitRate": 0.4696,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.6446,
+                "count": 1252,
+                "supportRecall": 0.8051
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.3487,
+                "count": 760,
+                "supportRecall": 0.7088
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.1556,
+                "count": 405,
+                "supportRecall": 0.5722
+              }
+            },
+            "supportRecall": 0.7358
+          }
+        }
+      }
+    },
+    "questions": 2417
+  },
+  "elapsedSec": 601.69,
+  "gates": {
+    "allOpenPool3Hop4HopAboveZero": true,
+    "allOpenPoolCi95Positive": true,
+    "allRingWalkBeatFlatBm25": true,
+    "cudaAvailable": false,
+    "zeroDevTuning": true,
+    "zeroTextInReceipt": true
+  },
+  "graphStats": {
+    "openPool21100": {
+      "s1AnchorsKept": 17809,
+      "s2AnchorsKept": 92155,
+      "titleAnchorsKept": 19271
+    },
+    "pooled500Split": {
+      "s1AnchorsKept": 12133,
+      "s2AnchorsKept": 75152,
+      "titleAnchorsKept": 6268
+    }
+  },
+  "inputs": {
+    "distinctParagraphs": 21100,
+    "musiqueDev": {
+      "path": "D:/weft-v2-corpora/musique/musique_dev_eval.jsonl",
+      "sha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82"
+    },
+    "pooled500Paragraphs": 9998,
+    "pooled500Questions": 500,
+    "questionCount": 2417,
+    "s1EntityCache": {
+      "sha256": "333799f63a53eafba638d77f0505e2f8414604accf3c5c037ebfbd47fd06394f",
+      "source": "D:/weft-v2-corpora/musique/counterpart/dual-anchor-cache/musique-dev-corpus.s1.jsonl"
+    },
+    "scriptSha256": "adbf8a4e63008ea95a6c76c414f58a6d6e193fdbfa69c6b16b6b4c74dea3e7fb"
+  },
+  "kind": "weft-openpool-ringwalk-bench-v1",
+  "models": {
+    "minilm_l6": {
+      "dim": 384,
+      "maxTokens": 256,
+      "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+      "pooling": "mean",
+      "precision": "cpu_bfloat16_autocast",
+      "queryPrefix": null
+    }
+  },
+  "openPool21100": {
+    "bootstrapResamples": 10000,
+    "passages": 21100,
+    "proposers": {
+      "bm25_okapi": {
+        "anchorCoverage": 0.998759,
+        "flat": {
+          "k10": {
+            "allHopsHitRate": 0.1324,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.234,
+                "count": 1252,
+                "supportRecall": 0.5607
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0342,
+                "count": 760,
+                "supportRecall": 0.4654
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0025,
+                "count": 405,
+                "supportRecall": 0.3006
+              }
+            },
+            "supportRecall": 0.4871
+          },
+          "k5": {
+            "allHopsHitRate": 0.0918,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.1717,
+                "count": 1252,
+                "supportRecall": 0.4984
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0092,
+                "count": 760,
+                "supportRecall": 0.3789
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 405,
+                "supportRecall": 0.2451
+              }
+            },
+            "supportRecall": 0.4184
+          }
+        },
+        "pairedBootstrap": {
+          "allHopsAt10": {
+            "better": 346,
+            "ci95High": 0.131154,
+            "ci95Low": 0.100124,
+            "meanDelta": 0.115846,
+            "n": 2417,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 2005,
+            "worse": 66
+          },
+          "allHopsAt5": {
+            "better": 270,
+            "ci95High": 0.102193,
+            "ci95Low": 0.074059,
+            "meanDelta": 0.088126,
+            "n": 2417,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 2090,
+            "worse": 57
+          },
+          "byHopAllHopsAt10": {
+            "2-hop": {
+              "better": 290,
+              "ci95High": 0.214058,
+              "ci95Low": 0.159744,
+              "meanDelta": 0.186901,
+              "n": 1252,
+              "pValueOneSided": 0.0,
+              "resamples": 10000,
+              "tied": 906,
+              "worse": 56
+            },
+            "3-hop": {
+              "better": 52,
+              "ci95High": 0.076316,
+              "ci95Low": 0.036842,
+              "meanDelta": 0.056579,
+              "n": 760,
+              "pValueOneSided": 0.0,
+              "resamples": 10000,
+              "tied": 699,
+              "worse": 9
+            },
+            "4-hop": {
+              "better": 4,
+              "ci95High": 0.019753,
+              "ci95Low": -0.002469,
+              "meanDelta": 0.007407,
+              "n": 405,
+              "pValueOneSided": 0.1197,
+              "resamples": 10000,
+              "tied": 400,
+              "worse": 1
+            }
+          },
+          "supportRecallAt10": {
+            "better": 582,
+            "ci95High": 0.067473,
+            "ci95Low": 0.047614,
+            "meanDelta": 0.057613,
+            "n": 2417,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 1553,
+            "worse": 282
+          }
+        },
+        "ringWalk": {
+          "k10": {
+            "allHopsHitRate": 0.2482,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.4209,
+                "count": 1252,
+                "supportRecall": 0.6542
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0908,
+                "count": 760,
+                "supportRecall": 0.4798
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0099,
+                "count": 405,
+                "supportRecall": 0.3284
+              }
+            },
+            "supportRecall": 0.5448
+          },
+          "k5": {
+            "allHopsHitRate": 0.18,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.3211,
+                "count": 1252,
+                "supportRecall": 0.5759
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0408,
+                "count": 760,
+                "supportRecall": 0.4053
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0049,
+                "count": 405,
+                "supportRecall": 0.2735
+              }
+            },
+            "supportRecall": 0.4716
+          }
+        }
+      },
+      "minilm_l6": {
+        "anchorCoverage": 0.998759,
+        "flat": {
+          "k10": {
+            "allHopsHitRate": 0.1758,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.2939,
+                "count": 1252,
+                "supportRecall": 0.615
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.075,
+                "count": 760,
+                "supportRecall": 0.5145
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 405,
+                "supportRecall": 0.2988
+              }
+            },
+            "supportRecall": 0.5304
+          },
+          "k5": {
+            "allHopsHitRate": 0.1158,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.2061,
+                "count": 1252,
+                "supportRecall": 0.5455
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0289,
+                "count": 760,
+                "supportRecall": 0.4268
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 405,
+                "supportRecall": 0.2426
+              }
+            },
+            "supportRecall": 0.4574
+          }
+        },
+        "pairedBootstrap": {
+          "allHopsAt10": {
+            "better": 348,
+            "ci95High": 0.117087,
+            "ci95Low": 0.083575,
+            "meanDelta": 0.100538,
+            "n": 2417,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 1964,
+            "worse": 105
+          },
+          "allHopsAt5": {
+            "better": 265,
+            "ci95High": 0.095573,
+            "ci95Low": 0.066612,
+            "meanDelta": 0.081092,
+            "n": 2417,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 2083,
+            "worse": 69
+          },
+          "byHopAllHopsAt10": {
+            "2-hop": {
+              "better": 298,
+              "ci95High": 0.205272,
+              "ci95Low": 0.146965,
+              "meanDelta": 0.176518,
+              "n": 1252,
+              "pValueOneSided": 0.0,
+              "resamples": 10000,
+              "tied": 877,
+              "worse": 77
+            },
+            "3-hop": {
+              "better": 48,
+              "ci95High": 0.048684,
+              "ci95Low": 0.003947,
+              "meanDelta": 0.026316,
+              "n": 760,
+              "pValueOneSided": 0.0129,
+              "resamples": 10000,
+              "tied": 684,
+              "worse": 28
+            },
+            "4-hop": {
+              "better": 2,
+              "ci95High": 0.012346,
+              "ci95Low": 0.0,
+              "meanDelta": 0.004938,
+              "n": 405,
+              "pValueOneSided": 0.132,
+              "resamples": 10000,
+              "tied": 403,
+              "worse": 0
+            }
+          },
+          "supportRecallAt10": {
+            "better": 504,
+            "ci95High": 0.046545,
+            "ci95Low": 0.02641,
+            "meanDelta": 0.036685,
+            "n": 2417,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 1578,
+            "worse": 335
+          }
+        },
+        "ringWalk": {
+          "k10": {
+            "allHopsHitRate": 0.2764,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.4704,
+                "count": 1252,
+                "supportRecall": 0.6965
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.1013,
+                "count": 760,
+                "supportRecall": 0.4917
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0049,
+                "count": 405,
+                "supportRecall": 0.3086
+              }
+            },
+            "supportRecall": 0.5671
+          },
+          "k5": {
+            "allHopsHitRate": 0.1969,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.3594,
+                "count": 1252,
+                "supportRecall": 0.6146
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0329,
+                "count": 760,
+                "supportRecall": 0.4215
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0025,
+                "count": 405,
+                "supportRecall": 0.2432
+              }
+            },
+            "supportRecall": 0.4917
+          }
+        }
+      }
+    },
+    "questions": 2417
+  },
+  "pooled500Split": {
+    "legacyPrototypeRef": {
+      "allHopsAt10": 0.128,
+      "fourHopAt10": 0.0,
+      "threeHopAt10": 0.0
+    },
+    "passages": 9998,
+    "proposers": {
+      "bm25_okapi": {
+        "anchorCoverage": 0.998,
+        "flat": {
+          "k10": {
+            "allHopsHitRate": 0.124,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.2375,
+                "count": 261,
+                "supportRecall": 0.546
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.3548
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.2321
+              }
+            },
+            "supportRecall": 0.434
+          },
+          "k5": {
+            "allHopsHitRate": 0.084,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.1609,
+                "count": 261,
+                "supportRecall": 0.4751
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 155,
+                "supportRecall": 0.2624
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.1875
+              }
+            },
+            "supportRecall": 0.3608
+          }
+        },
+        "ringWalk": {
+          "k10": {
+            "allHopsHitRate": 0.244,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.433,
+                "count": 261,
+                "supportRecall": 0.6552
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0452,
+                "count": 155,
+                "supportRecall": 0.3871
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0238,
+                "count": 84,
+                "supportRecall": 0.2619
+              }
+            },
+            "supportRecall": 0.506
+          },
+          "k5": {
+            "allHopsHitRate": 0.158,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.2989,
+                "count": 261,
+                "supportRecall": 0.5517
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0065,
+                "count": 155,
+                "supportRecall": 0.2817
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.1815
+              }
+            },
+            "supportRecall": 0.4058
+          }
+        }
+      },
+      "minilm_l6": {
+        "anchorCoverage": 0.998,
+        "flat": {
+          "k10": {
+            "allHopsHitRate": 0.152,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.2759,
+                "count": 261,
+                "supportRecall": 0.5996
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0258,
+                "count": 155,
+                "supportRecall": 0.4086
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.2649
+              }
+            },
+            "supportRecall": 0.4842
+          },
+          "k5": {
+            "allHopsHitRate": 0.098,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.1839,
+                "count": 261,
+                "supportRecall": 0.5211
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0065,
+                "count": 155,
+                "supportRecall": 0.2903
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.1905
+              }
+            },
+            "supportRecall": 0.394
+          }
+        },
+        "ringWalk": {
+          "k10": {
+            "allHopsHitRate": 0.294,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.5287,
+                "count": 261,
+                "supportRecall": 0.7126
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0581,
+                "count": 155,
+                "supportRecall": 0.3935
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.253
+              }
+            },
+            "supportRecall": 0.5365
+          },
+          "k5": {
+            "allHopsHitRate": 0.194,
+            "byHop": {
+              "2-hop": {
+                "allHopsHitRate": 0.364,
+                "count": 261,
+                "supportRecall": 0.6111
+              },
+              "3-hop": {
+                "allHopsHitRate": 0.0129,
+                "count": 155,
+                "supportRecall": 0.2882
+              },
+              "4-hop": {
+                "allHopsHitRate": 0.0,
+                "count": 84,
+                "supportRecall": 0.2054
+              }
+            },
+            "supportRecall": 0.4428
+          }
+        }
+      }
+    },
+    "questions": 500
+  },
+  "schemaVersion": 1,
+  "seed": 20261203,
+  "timingsSec": {
+    "bm25_okapi": 59.33,
+    "minilm_l6": 474.78
+  },
+  "torchThreads": 3
+}

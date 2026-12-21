@@ -27,8 +27,10 @@ from __future__ import annotations
 
 import os
 
-# STRICT ZERO-GPU GUARD (Windows requires "-1" rather than "" to hide CUDA from PyTorch)
-os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+# STRICT ZERO-GPU GUARD (Windows requires "-1" rather than "" to hide CUDA from PyTorch);
+# WEFT_ALLOW_GPU=1 opts in to leaving the GPU visible for an explicitly --device cuda run
+if os.environ.get("WEFT_ALLOW_GPU") != "1":
+    os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
 os.environ.setdefault("HF_HOME", "D:/weft-models/huggingface")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
@@ -50,7 +52,7 @@ import scipy.sparse as sp  # noqa: E402
 import torch  # noqa: E402
 from sklearn.feature_extraction.text import TfidfVectorizer  # noqa: E402
 
-if torch.cuda.is_available():
+if torch.cuda.is_available() and os.environ.get("WEFT_ALLOW_GPU") != "1":
     raise RuntimeError("CUDA is still available despite CUDA_VISIBLE_DEVICES='-1'; refusing to touch GPU.")
 
 torch.set_num_threads(4)
@@ -1144,8 +1146,13 @@ def evaluate_pool_for_proposer(
     ring_index: DualSubstrateRingWalkIndex,
     query_anchors: list[tuple[list[str], list[str]]],
     bootstrap: bool = False,
+    per_q_k10: dict[str, list[int]] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate Flat E vs. E + Dual-Substrate Ring Walk on one pool & score matrix."""
+    """Evaluate Flat E vs. E + Dual-Substrate Ring Walk on one pool & score matrix.
+
+    per_q_k10, when given, is filled with the per-question 0/1 all_hops@10 hit
+    arrays for flat and ringWalk (opt-in; used by the walk-vs-iterative CI run).
+    """
     n_q = len(records)
     flat_preds: dict[int, list[list[int]]] = {k: [] for k in KS}
     walk_preds: dict[int, list[list[int]]] = {k: [] for k in KS}
@@ -1172,6 +1179,9 @@ def evaluate_pool_for_proposer(
         "ringWalk": walk_metrics,
         "anchorCoverage": round(anchor_covered / max(n_q, 1), 6),
     }
+    if per_q_k10 is not None:
+        per_q_k10["flat"] = [int(v) for v in flat_ah[10]]
+        per_q_k10["ringWalk"] = [int(v) for v in walk_ah[10]]
     if bootstrap:
         out["pairedBootstrap"] = {
             "allHopsAt10": paired_bootstrap_ci(walk_ah[10] - flat_ah[10]),
@@ -1278,6 +1288,13 @@ def main() -> int:
             "gte_modernbert_base",
             "bge_large_en_v15",
         ],
+    )
+    ap.add_argument(
+        "--per-question-hits",
+        type=Path,
+        default=None,
+        help="Opt-in path for a side receipt holding per-question 0/1 all_hops@10 hits "
+        "(flat & ringWalk, open pool) per proposer; does not alter the main receipt.",
     )
     args = ap.parse_args()
 
@@ -1400,6 +1417,11 @@ def main() -> int:
     closed_results: dict[str, Any] = {}
     model_meta: dict[str, Any] = {}
     timings: dict[str, float] = {}
+    open_per_q: dict[str, dict[str, list[int]]] = {}
+
+    def probe_per_q(key: str) -> dict[str, list[int]] | None:
+        # Opt-in only: keep the default run identical to the original bench.
+        return open_per_q.setdefault(key, {}) if args.per_question_hits else None
 
     requested = list(args.proposers)
 
@@ -1410,7 +1432,12 @@ def main() -> int:
         bm_open = OkapiBM25Index(uniq_texts, k1=1.5, b=0.75)
         sc_open = bm_open.score_batch(questions)
         open_results["bm25_okapi"] = evaluate_pool_for_proposer(
-            sc_open, open_records, open_ring_index, open_query_anchors, bootstrap=True
+            sc_open,
+            open_records,
+            open_ring_index,
+            open_query_anchors,
+            bootstrap=True,
+            per_q_k10=probe_per_q("bm25_okapi"),
         )
         bm_500 = OkapiBM25Index(pool500_texts, k1=1.5, b=0.75)
         sc_500 = bm_500.score_batch(pool500_questions)
@@ -1489,7 +1516,12 @@ def main() -> int:
             }
             sc_open = (q_vecs @ p_vecs.T).astype(np.float64)
             open_results[enc_key] = evaluate_pool_for_proposer(
-                sc_open, open_records, open_ring_index, open_query_anchors, bootstrap=True
+                sc_open,
+                open_records,
+                open_ring_index,
+                open_query_anchors,
+                bootstrap=True,
+                per_q_k10=probe_per_q(enc_key),
             )
             # Reuse the EXACT same passage/question embeddings for the 500-q / 9,998-para split & 20-para closed pool!
             sc_500 = sc_open[np.ix_(sampled_idxs, pool500_uids_arr)]
@@ -1646,6 +1678,24 @@ def main() -> int:
     receipt_sha = write_receipt_json(receipt_path, receipt)
     report_md = render_report(receipt, receipt_sha)
     report_path.write_text(report_md, encoding="utf-8", newline="\n")
+
+    hits_sha = None
+    if args.per_question_hits:
+        hits_receipt: dict[str, Any] = {
+            "kind": "weft-openpool-ringwalk-per-question-hits-v1",
+            "schemaVersion": 1,
+            "seed": SEED,
+            "questionCount": n_q,
+            # Hashes of the MuSiQue dev item ids, one per question in file order; the
+            # iterative-retrieval scores file is keyed by questionIndex into that same order.
+            "questionIdHashes": [
+                hashlib.sha256(str(it["id"]).encode("utf-8")).hexdigest()[:16] for it in items
+            ],
+            "inputs": {"scriptSha256": sha256_file(Path(__file__).resolve())},
+            "openPool21100": {"proposers": open_per_q},
+        }
+        hits_sha = write_receipt_json(Path(args.per_question_hits), hits_receipt)
+        print(f"per-question hits receipt: {args.per_question_hits} sha256={hits_sha}", flush=True)
 
     print(
         json.dumps(

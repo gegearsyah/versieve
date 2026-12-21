@@ -416,6 +416,12 @@ const CLAIMS = [
     source: 'results/weft-iterative-retrieval-baseline/receipt-iterative-retrieval-q2417.json',
     tokens: ['0.1324', '0.3165', '0.166736', '0.201903', '0.1758', '0.3012', '0.108399', '0.142739', '6055', '9136891', '323', '1343', '751', '2417'],
   },
+  {
+    id: 'KAAR-61',
+    statement: 'Ring walk minus iterative loop on all_hops@10, paired over 2417 questions: -0.068266 with Okapi BM25 (interval -0.087712 to -0.048821) and -0.024824 with MiniLM (interval -0.043856 to -0.006206); walk 0.2482 and 0.2764, loop 0.3165 and 0.3012',
+    source: 'results/weft-walk-vs-iterative/receipt.json',
+    tokens: ['-0.068266', '0.068266', '-0.087712', '0.087712', '-0.048821', '0.048821', '-0.024824', '0.024824', '-0.043856', '0.043856', '-0.006206', '0.006206', '0.2482', '0.2764', '0.3165', '0.3012'],
+  },
 ];
 
 function canonicalJson(value) {
