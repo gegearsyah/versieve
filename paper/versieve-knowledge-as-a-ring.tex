@@ -338,7 +338,7 @@ Estates run rescales its pair scores and then passes a different set of
 constants, printed in the benchmark script, and the ring retrieval runs build
 their Stack Exchange clusters with $\tau_p{=}0.55$, $\tau_\ell{=}0.25$ and
 their Ubuntu IRC clusters with $\tau_p{=}0.65$, $\tau_\ell{=}0.35$
-(\receipt{results/weft-v2-ring-retrieval-bench/receipt.json}). The Stack Exchange pivot threshold is the value that a sweep on a training split of Stack Exchange SQA, separated by thread so that no thread spans both sides, selected for strict-latch closure with $\tau_\ell{=}0.1$ (\receipt{results/weft-v2-ring-closure-hierarchy/receipt.json}); the retrieval run pairs it with $\tau_\ell{=}0.25$, which the benchmark script describes as tuned in an earlier step and for which the receipts record no selection.
+(\receipt{results/weft-v2-ring-retrieval-bench/receipt.json}). The Stack Exchange pivot threshold is the value that a sweep on a training split of Stack Exchange SQA, separated by thread so that no thread spans both sides, selected for strict-latch closure with $\tau_\ell{=}0.1$ (\receipt{results/weft-v2-ring-closure-hierarchy/receipt.json}); the retrieval run pairs it with $\tau_\ell{=}0.25$, which the benchmark script describes as tuned in an earlier step and for which the receipts record no selection; the receipts record no selection for the Ubuntu IRC pair either.
 Rule (W) should therefore be read as a rule whose constants are fixed
 before each run, with the receipts recording outcomes rather than the
 selection of constants.

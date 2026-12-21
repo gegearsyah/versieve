@@ -1,8 +1,8 @@
 {
   "kind": "weft-kaar-claim-audit-v1",
-  "runId": "e2a978ac4b0c995c07f58b89f0677fc19d721139e63f70496aa8a978a3d79775",
+  "runId": "70d421335f4bde86dc5950ebd59ea6bc1596421398de13150787bb4aa683151a",
   "manuscript": "paper/versieve-knowledge-as-a-ring.tex",
-  "manuscriptSha256": "6684f965bd4d287089b16c89ed220e9f1b5b05952050138bfa8d8b53e683b3c5",
+  "manuscriptSha256": "65b37b4a2c5cfaf2f2cad4bc329019b82b4fb0e061a11f5a59e6dc4a30a361f1",
   "claimCount": 57,
   "verdicts": [
     {
@@ -417,5 +417,5 @@
     "bannedRulesChecked": 8,
     "hits": []
   },
-  "createdAt": "2026-12-21T05:33:05.150Z"
+  "createdAt": "2026-12-21T05:33:34.822Z"
 }
