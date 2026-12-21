@@ -410,6 +410,12 @@ const CLAIMS = [
     source: 'results/weft-thread-aware-irc-baseline/receipt.json',
     tokens: ['28012', '0.179054', '0.287162', '0.256757', '0.293919', '0.077703', '0.023649', '0.131757', '0.209459', '0.185811', '0.173387'],
   },
+  {
+    id: 'KAAR-60',
+    statement: 'Iterative retrieval baseline on the MuSiQue open pool with mistral-small-latest: all_hops@10 rises from 0.1324 to 0.3165 for Okapi BM25 (interval 0.166736 to 0.201903) and from 0.1758 to 0.3012 for MiniLM (interval 0.108399 to 0.142739); 6055 calls, 9136891 prompt tokens; the model stopped in 323 questions, repeated a query in 1343 and reached the step limit in 751',
+    source: 'results/weft-iterative-retrieval-baseline/receipt-iterative-retrieval-q2417.json',
+    tokens: ['0.1324', '0.3165', '0.166736', '0.201903', '0.1758', '0.3012', '0.108399', '0.142739', '6055', '9136891', '323', '1343', '751', '2417'],
+  },
 ];
 
 function canonicalJson(value) {

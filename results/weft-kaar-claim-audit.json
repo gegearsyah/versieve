@@ -1,9 +1,9 @@
 {
   "kind": "weft-kaar-claim-audit-v1",
-  "runId": "f3406195ea8e43d58af02f894208a3f694f0839ecb44600b832ead888709ddb3",
+  "runId": "a0f837ca592697c82b58a5f15d9f26855eaa2666c124d0deeb07cc8b79fac181",
   "manuscript": "paper/versieve-knowledge-as-a-ring.tex",
-  "manuscriptSha256": "807a5cffd85646ff5946fa35077ef90ce376466629bcf8323f40f51fe12ccbbf",
-  "claimCount": 59,
+  "manuscriptSha256": "61d552dd5c71b7a765e541e5e8c61089b76d13f5de92737b6c9f1dca8db6d143",
+  "claimCount": 60,
   "verdicts": [
     {
       "id": "KAAR-01",
@@ -358,6 +358,12 @@
       "source": "results/weft-thread-aware-irc-baseline/receipt.json",
       "tokensVerified": 11,
       "verdict": "pass"
+    },
+    {
+      "id": "KAAR-60",
+      "source": "results/weft-iterative-retrieval-baseline/receipt-iterative-retrieval-q2417.json",
+      "tokensVerified": 14,
+      "verdict": "pass"
     }
   ],
   "sourceDigests": {
@@ -424,12 +430,13 @@
     "results/weft-pivot-closure-layout-bench-ci/receipt.json": "c3608f922649c0c3c72c46243ca13a1bb9baca65679240090abbf921bf721f79",
     "results/weft-gold-thread-reference-analysis/receipt.json": "83f5b1b6c1ac415b67b3a0d3be749d79fcb05ef32a8abf25f1e4a80fd36edd29",
     "results/weft-threshold-sensitivity/receipt.json": "094bef2fdbea0544f033ddd5757ec7196e0d38a72db0853f196b090207733557",
-    "results/weft-thread-aware-irc-baseline/receipt.json": "fa34d4e5206f2c9853a32b5d7c6e379b60e8349189959ea7500e05350458a481"
+    "results/weft-thread-aware-irc-baseline/receipt.json": "fa34d4e5206f2c9853a32b5d7c6e379b60e8349189959ea7500e05350458a481",
+    "results/weft-iterative-retrieval-baseline/receipt-iterative-retrieval-q2417.json": "af9fc0f776ade060bd30176a83ebba5264c00991fd629c87d49ca497bc7088b1"
   },
   "styleSweep": {
-    "linesScanned": 716,
+    "linesScanned": 718,
     "bannedRulesChecked": 8,
     "hits": []
   },
-  "createdAt": "2026-12-21T06:21:26.739Z"
+  "createdAt": "2026-12-21T09:58:42.009Z"
 }
