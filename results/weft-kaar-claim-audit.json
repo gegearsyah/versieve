@@ -1,9 +1,9 @@
 {
   "kind": "weft-kaar-claim-audit-v1",
-  "runId": "6d76a616036ed61c15b48176ab6d59bba0de301df944f77ace94e58f34cde7b0",
+  "runId": "58f95ccb692b118e0a164473893f20184c8d7dc9d81625ebc53554d9212cda41",
   "manuscript": "paper/versieve-knowledge-as-a-ring.tex",
-  "manuscriptSha256": "cc141ab80d3d8eb4a243b1c24167b9ceccf1a6469bde4cea16b235aa31691e91",
-  "claimCount": 55,
+  "manuscriptSha256": "f7a12ae531231982f4ef5d8cec24b8c93ad40236c1477e18edd548c88200a0b3",
+  "claimCount": 56,
   "verdicts": [
     {
       "id": "KAAR-01",
@@ -334,6 +334,12 @@
       "source": "results/weft-v2-ring-closure-hierarchy/receipt.json",
       "tokensVerified": 5,
       "verdict": "pass"
+    },
+    {
+      "id": "KAAR-56",
+      "source": "results/weft-v2-prefix-cache-bench/receipt.json",
+      "tokensVerified": 4,
+      "verdict": "pass"
     }
   ],
   "sourceDigests": {
@@ -404,5 +410,5 @@
     "bannedRulesChecked": 8,
     "hits": []
   },
-  "createdAt": "2026-12-21T04:15:59.995Z"
+  "createdAt": "2026-12-21T05:28:23.928Z"
 }

@@ -386,6 +386,12 @@ const CLAIMS = [
     extraSources: ['results/weft-v2-ring-retrieval-bench/receipt.json'],
     tokens: ['66959', '7447', '0.55', '0.1', '0.25'],
   },
+  {
+    id: 'KAAR-56',
+    statement: 'Prefix-cache hit rates on Stack Exchange session queries under an 8192-block LRU cache: centre-pivot ring documents 0.051584 against 0.00335 for flat top-k ranking by query, whose unrounded ratio rounds to 15.4',
+    source: 'results/weft-v2-prefix-cache-bench/receipt.json',
+    tokens: ['0.051584', '0.00335', '10180', '719'],
+  },
 ];
 
 function canonicalJson(value) {
