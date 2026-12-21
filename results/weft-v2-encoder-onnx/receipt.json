@@ -1,0 +1,22 @@
+{
+  "artifactPath": "models\\weft-v2-encoder-quantized\\weft-encoder-int4.onnx",
+  "artifactSha256": "c9523ecb0c6f61485ff6c2c614027cf0add52c5fba24d8826b0591b273ed1608",
+  "baseModel": "sentence-transformers/all-MiniLM-L6-v2",
+  "bytes": 24522422,
+  "elapsedSec": 3.573,
+  "embeddingDim": 384,
+  "headroomBytes": 5477578,
+  "kind": "weft-v2-encoder-onnx-receipt-v1",
+  "license": "Apache-2.0",
+  "ortCpuVerified": true,
+  "parity": {
+    "maxPairwiseCosineDiffVsFp32": 0.032961,
+    "meanRowCosineVsFp32": 0.966178,
+    "minRowCosineVsFp32": 0.947756,
+    "probeCount": 6
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "sizeCapBytes": 30000000,
+  "tokenizerSha256": "5f218e0ea9eaa9f154815cc067351fb941bea26da81bfd12af3ded3cc66fa3ff",
+  "within30MbCap": true
+}

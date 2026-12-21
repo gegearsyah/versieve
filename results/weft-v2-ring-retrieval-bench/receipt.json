@@ -1,0 +1,376 @@
+{
+  "benchmarks": {
+    "stack_exchange_sqa": {
+      "corpus": "stack_exchange_sqa_heldout_eval",
+      "evalThreadsTotal": 2152,
+      "evalUnits": 7447,
+      "multiUnitQueriesN4Plus": 865,
+      "predictedStrictLatchClusters": {
+        "count": 3102,
+        "size4Plus": 599,
+        "sizeMax": 28,
+        "tauLatch": 0.25,
+        "tauPivot": 0.55
+      },
+      "results": {
+        "k=4": {
+          "concentric_mirror_latch_gold": {
+            "anyAnswerRecall": 0.914451,
+            "authorDisjointCounterpartCoverage": 0.857803,
+            "bestAnswerRecall": 0.855491,
+            "meanDistinctThreadAuthors": 2.838,
+            "meanRetrievedTokens": 606.44,
+            "meanRetrievedUnits": 4.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 32366,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 32366
+            }
+          },
+          "concentric_mirror_latch_pred": {
+            "anyAnswerRecall": 0.584971,
+            "authorDisjointCounterpartCoverage": 0.547977,
+            "bestAnswerRecall": 0.514451,
+            "meanDistinctThreadAuthors": 1.889,
+            "meanRetrievedTokens": 1042.34,
+            "meanRetrievedUnits": 4.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.038189,
+              "totalBlocks": 55933,
+              "unboundedHitRate": 0.038189,
+              "uniqueKvBlocks": 53797
+            }
+          },
+          "flat_bm25_topk": {
+            "anyAnswerRecall": 0.484393,
+            "authorDisjointCounterpartCoverage": 0.440462,
+            "bestAnswerRecall": 0.388439,
+            "meanDistinctThreadAuthors": 1.55,
+            "meanRetrievedTokens": 1400.96,
+            "meanRetrievedUnits": 4.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 75319,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 75319
+            }
+          },
+          "flat_tfidf_svd_topk": {
+            "anyAnswerRecall": 0.168786,
+            "authorDisjointCounterpartCoverage": 0.152601,
+            "bestAnswerRecall": 0.130636,
+            "meanDistinctThreadAuthors": 1.164,
+            "meanRetrievedTokens": 1371.74,
+            "meanRetrievedUnits": 4.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 73756,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 73756
+            }
+          },
+          "positional_window_parent": {
+            "anyAnswerRecall": 0.738728,
+            "authorDisjointCounterpartCoverage": 0.700578,
+            "bestAnswerRecall": 0.656647,
+            "meanDistinctThreadAuthors": 2.335,
+            "meanRetrievedTokens": 643.04,
+            "meanRetrievedUnits": 4.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 34367,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 34367
+            }
+          }
+        },
+        "k=6": {
+          "concentric_mirror_latch_gold": {
+            "anyAnswerRecall": 0.99422,
+            "authorDisjointCounterpartCoverage": 0.94104,
+            "bestAnswerRecall": 0.987283,
+            "meanDistinctThreadAuthors": 3.184,
+            "meanRetrievedTokens": 1166.27,
+            "meanRetrievedUnits": 6.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 62648,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 62648
+            }
+          },
+          "concentric_mirror_latch_pred": {
+            "anyAnswerRecall": 0.678613,
+            "authorDisjointCounterpartCoverage": 0.636994,
+            "bestAnswerRecall": 0.597688,
+            "meanDistinctThreadAuthors": 2.057,
+            "meanRetrievedTokens": 1706.04,
+            "meanRetrievedUnits": 6.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.049016,
+              "totalBlocks": 91827,
+              "unboundedHitRate": 0.049016,
+              "uniqueKvBlocks": 87326
+            }
+          },
+          "flat_bm25_topk": {
+            "anyAnswerRecall": 0.53526,
+            "authorDisjointCounterpartCoverage": 0.495954,
+            "bestAnswerRecall": 0.452023,
+            "meanDistinctThreadAuthors": 1.65,
+            "meanRetrievedTokens": 2227.6,
+            "meanRetrievedUnits": 6.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 120030,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 120030
+            }
+          },
+          "flat_tfidf_svd_topk": {
+            "anyAnswerRecall": 0.216185,
+            "authorDisjointCounterpartCoverage": 0.196532,
+            "bestAnswerRecall": 0.16763,
+            "meanDistinctThreadAuthors": 1.222,
+            "meanRetrievedTokens": 2133.5,
+            "meanRetrievedUnits": 6.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 114942,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 114942
+            }
+          },
+          "positional_window_parent": {
+            "anyAnswerRecall": 0.889017,
+            "authorDisjointCounterpartCoverage": 0.836994,
+            "bestAnswerRecall": 0.840462,
+            "meanDistinctThreadAuthors": 2.687,
+            "meanRetrievedTokens": 903.32,
+            "meanRetrievedUnits": 6.0,
+            "queries": 865,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 48451,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 48451
+            }
+          }
+        }
+      }
+    },
+    "ubuntu_irc": {
+      "corpus": "ubuntu_irc_heldout_test",
+      "logsCount": 10,
+      "lowOverlapStratumQueries": 248,
+      "multiTurnQueriesN3Plus": 296,
+      "predictedStrictLatchClusters": {
+        "count": 1629,
+        "size3Plus": 768,
+        "sizeMax": 14,
+        "tauLatch": 0.35,
+        "tauPivot": 0.65,
+        "windowRadius": 35
+      },
+      "results": {
+        "k=4": {
+          "concentric_mirror_latch_gold": {
+            "latchRecall": 0.97973,
+            "lowOverlapJointRecall": 0.979839,
+            "lowOverlapLatchRecall": 0.979839,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 73.0,
+            "meanRetrievedUnits": 4.0,
+            "pivotPlusLatchJointRecall": 0.97973,
+            "pivotRecall": 0.97973,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.000825,
+              "totalBlocks": 1212,
+              "unboundedHitRate": 0.000825,
+              "uniqueKvBlocks": 1211
+            }
+          },
+          "concentric_mirror_latch_pred": {
+            "latchRecall": 0.097973,
+            "lowOverlapJointRecall": 0.024194,
+            "lowOverlapLatchRecall": 0.060484,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 82.21,
+            "meanRetrievedUnits": 4.0,
+            "pivotPlusLatchJointRecall": 0.037162,
+            "pivotRecall": 0.256757,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.051449,
+              "totalBlocks": 1380,
+              "unboundedHitRate": 0.051449,
+              "uniqueKvBlocks": 1309
+            }
+          },
+          "flat_bm25_topk": {
+            "latchRecall": 0.033784,
+            "lowOverlapJointRecall": 0.0,
+            "lowOverlapLatchRecall": 0.0,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 79.97,
+            "meanRetrievedUnits": 4.0,
+            "pivotPlusLatchJointRecall": 0.003378,
+            "pivotRecall": 0.131757,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 1341,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 1341
+            }
+          },
+          "flat_tfidf_svd_topk": {
+            "latchRecall": 0.023649,
+            "lowOverlapJointRecall": 0.004032,
+            "lowOverlapLatchRecall": 0.004032,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 75.68,
+            "meanRetrievedUnits": 4.0,
+            "pivotPlusLatchJointRecall": 0.010135,
+            "pivotRecall": 0.074324,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 1259,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 1259
+            }
+          },
+          "positional_window_parent": {
+            "latchRecall": 0.050676,
+            "lowOverlapJointRecall": 0.056452,
+            "lowOverlapLatchRecall": 0.056452,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 73.34,
+            "meanRetrievedUnits": 4.0,
+            "pivotPlusLatchJointRecall": 0.050676,
+            "pivotRecall": 0.283784,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.017199,
+              "totalBlocks": 1221,
+              "unboundedHitRate": 0.017199,
+              "uniqueKvBlocks": 1200
+            }
+          }
+        },
+        "k=6": {
+          "concentric_mirror_latch_gold": {
+            "latchRecall": 0.97973,
+            "lowOverlapJointRecall": 0.979839,
+            "lowOverlapLatchRecall": 0.979839,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 101.99,
+            "meanRetrievedUnits": 6.0,
+            "pivotPlusLatchJointRecall": 0.97973,
+            "pivotRecall": 0.983108,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.00057,
+              "totalBlocks": 1754,
+              "unboundedHitRate": 0.00057,
+              "uniqueKvBlocks": 1753
+            }
+          },
+          "concentric_mirror_latch_pred": {
+            "latchRecall": 0.118243,
+            "lowOverlapJointRecall": 0.028226,
+            "lowOverlapLatchRecall": 0.068548,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 117.25,
+            "meanRetrievedUnits": 6.0,
+            "pivotPlusLatchJointRecall": 0.050676,
+            "pivotRecall": 0.290541,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.055064,
+              "totalBlocks": 2034,
+              "unboundedHitRate": 0.055064,
+              "uniqueKvBlocks": 1922
+            }
+          },
+          "flat_bm25_topk": {
+            "latchRecall": 0.047297,
+            "lowOverlapJointRecall": 0.0,
+            "lowOverlapLatchRecall": 0.0,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 117.88,
+            "meanRetrievedUnits": 6.0,
+            "pivotPlusLatchJointRecall": 0.010135,
+            "pivotRecall": 0.14527,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 2032,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 2032
+            }
+          },
+          "flat_tfidf_svd_topk": {
+            "latchRecall": 0.023649,
+            "lowOverlapJointRecall": 0.004032,
+            "lowOverlapLatchRecall": 0.004032,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 107.63,
+            "meanRetrievedUnits": 6.0,
+            "pivotPlusLatchJointRecall": 0.010135,
+            "pivotRecall": 0.084459,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.0,
+              "totalBlocks": 1852,
+              "unboundedHitRate": 0.0,
+              "uniqueKvBlocks": 1852
+            }
+          },
+          "positional_window_parent": {
+            "latchRecall": 0.084459,
+            "lowOverlapJointRecall": 0.092742,
+            "lowOverlapLatchRecall": 0.092742,
+            "lowOverlapQueries": 248,
+            "meanRetrievedTokens": 106.19,
+            "meanRetrievedUnits": 6.0,
+            "pivotPlusLatchJointRecall": 0.084459,
+            "pivotRecall": 0.375,
+            "queries": 296,
+            "radixCache": {
+              "lruHitRate": 0.038335,
+              "totalBlocks": 1826,
+              "unboundedHitRate": 0.038335,
+              "uniqueKvBlocks": 1756
+            }
+          }
+        }
+      },
+      "totalThreads": 583,
+      "totalUnits": 4661
+    }
+  },
+  "cudaVisibleDevices": "-1",
+  "elapsedSec": 61.163,
+  "inputs": {
+    "se2ModelSha256": "c7347c76c70066ccc64c86a53678592f41fd03393fb7b15998885683229c3885",
+    "seCorpusReceiptSha256": "49fa22a236106bc2a46b08f35755b56da5ded8cf97c8bc0950bf7d72ef9079f3",
+    "seEvalqSha256": "43de26e95e6b9d0c68cd93f111015c93522e25b8dc191fe471409dcce15e1f82",
+    "sePairsNpzSha256": "81c0fa59d92b243bd556758321eab0666eb18b078df02ad9de28e5c015950c4a"
+  },
+  "kind": "weft-v2-ring-retrieval-bench-v1",
+  "seed": 20261203,
+  "torchCudaInitialized": false
+}

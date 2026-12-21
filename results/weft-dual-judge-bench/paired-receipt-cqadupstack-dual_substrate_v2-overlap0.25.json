@@ -1,0 +1,16 @@
+{
+ "receiptA": "receipt-cqadupstack.json",
+ "receiptB": "receipt-cqadupstack.json",
+ "armA": "encoder",
+ "armB": "dual_substrate_v2",
+ "maxOverlap": 0.25,
+ "questions": 3479,
+ "meanChange": 0.00264,
+ "ci95": [
+  0.00104,
+  0.00428
+ ],
+ "better": 864,
+ "worse": 599,
+ "same": 2016
+}

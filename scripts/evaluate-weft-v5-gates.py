@@ -50,10 +50,19 @@ K1, B = 1.2, 0.75
 DEFAULT_EVAL = ROOT / "results" / "weft-training-pairs-fullscale-live-v5" / "eval.jsonl"
 DEFAULT_MODEL = ROOT / "models" / "weft-specialist"
 DEFAULT_OUT = ROOT / "results" / "weft-v5-gate-evaluation.json"
+QUANTIZED_MODEL_BYTES_LIMIT = 30_000_000  # in-browser/WebAssembly deployment ceiling
 
 
 class WeftGateEvalError(Exception):
     code = "WEFT_GATE_EVAL"
+
+
+class QuantizedModelMissing(WeftGateEvalError):
+    code = "WEFT_GATE_EVAL_QUANTIZED_MODEL_MISSING"
+
+
+class QuantizedModelTooLarge(WeftGateEvalError):
+    code = "WEFT_GATE_EVAL_QUANTIZED_MODEL_TOO_LARGE"
 
 
 def load_module(name, path):
@@ -61,6 +70,23 @@ def load_module(name, path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def quantized_artifact_path(model_dir: Path) -> Path:
+    """The exporter writes the shipped int4 artifact to the sibling -quantized dir."""
+    return model_dir.with_name(model_dir.name + "-quantized") / "weft-int4.onnx"
+
+
+def check_quantized_model_bytes(path: Path) -> int:
+    """The shipped artifact must exist and fit the 30MB browser budget; fail closed."""
+    if not path.is_file():
+        raise QuantizedModelMissing(f"quantized artifact is missing: {path}")
+    size = path.stat().st_size
+    if size > QUANTIZED_MODEL_BYTES_LIMIT:
+        raise QuantizedModelTooLarge(
+            f"quantized artifact is {size} bytes, over the "
+            f"{QUANTIZED_MODEL_BYTES_LIMIT}-byte deployment limit: {path}")
+    return size
 
 
 def read_pairs(path: Path) -> list[dict]:
@@ -165,6 +191,38 @@ def link_scores(model, tokenizer, rows: list[dict]) -> np.ndarray:
     return ((fwd + bwd) / 2.0).numpy()
 
 
+def self_test() -> int:
+    """Dependency-light size-gate check: fake artifacts both ways, no models, no GPU."""
+    import tempfile
+    checks = {}
+    with tempfile.TemporaryDirectory(prefix="weft-size-gate-") as tmp:
+        base = Path(tmp)
+        under = base / "under.onnx"
+        under.write_bytes(b"\0" * 1024)
+        exact = base / "exact.onnx"
+        with exact.open("wb") as fh:
+            fh.truncate(QUANTIZED_MODEL_BYTES_LIMIT)
+        over = base / "over.onnx"
+        with over.open("wb") as fh:
+            fh.truncate(QUANTIZED_MODEL_BYTES_LIMIT + 1)
+        missing = base / "missing.onnx"
+        checks["underLimitPasses"] = check_quantized_model_bytes(under) == 1024
+        checks["atLimitPasses"] = check_quantized_model_bytes(exact) == QUANTIZED_MODEL_BYTES_LIMIT
+        try:
+            check_quantized_model_bytes(over)
+            checks["overLimitFailsClosed"] = False
+        except QuantizedModelTooLarge:
+            checks["overLimitFailsClosed"] = True
+        try:
+            check_quantized_model_bytes(missing)
+            checks["missingFailsClosed"] = False
+        except QuantizedModelMissing:
+            checks["missingFailsClosed"] = True
+    ok = all(checks.values())
+    print(json.dumps({"selfTest": True, "checks": checks, "ok": ok}))
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="run")
@@ -172,7 +230,12 @@ def main() -> int:
     ap.add_argument("--eval-jsonl", default=str(DEFAULT_EVAL))
     ap.add_argument("--heldout-jsonl", default=None)
     ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--self-test", action="store_true",
+                    help="exercise the size gate both ways with fake artifacts; no models")
     args = ap.parse_args()
+
+    if args.self_test:
+        return self_test()
 
     if args.mode == "plan":
         print(json.dumps({"mode": "plan", "modelDir": args.model_dir,
@@ -184,6 +247,8 @@ def main() -> int:
         model_dir = Path(args.model_dir)
         if not (model_dir / "model.pt").exists():
             raise WeftGateEvalError(f"trained model is missing: {model_dir / 'model.pt'}")
+        # Fail closed before any scoring: no passing receipt without a size-checked artifact.
+        quantized_bytes = check_quantized_model_bytes(quantized_artifact_path(model_dir))
         rows = read_pairs(Path(args.eval_jsonl))
         heldout_rows = read_pairs(Path(args.heldout_jsonl)) if args.heldout_jsonl else None
 
@@ -270,6 +335,8 @@ def main() -> int:
             "kind": "weft-v5-gate-evaluation",
             "modelDir": str(model_dir),
             "modelSha256": hashlib.sha256((model_dir / "model.pt").read_bytes()).hexdigest(),
+            "quantizedModelBytes": quantized_bytes,
+            "quantizedModelBytesLimit": QUANTIZED_MODEL_BYTES_LIMIT,
             "evalJsonl": str(args.eval_jsonl),
             "thresholdSelection": "in-sample max-F1 sweep (disclosed), same convention as the W1 harness",
             "counts": {"eval": len(rows), "heldout": len(heldout_rows) if heldout_rows else 0},

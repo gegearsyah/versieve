@@ -1,0 +1,692 @@
+{
+  "datasets": {
+    "enron_edrm": {
+      "encoders": {
+        "Alibaba-NLP/gte-modernbert-base": {
+          "dualSubstrateGraphV2": {
+            "fixedAt050": {
+              "accepted": 3093,
+              "accuracy": 0.35663040962740106,
+              "f1": 0.18570591681312243,
+              "fpr": 0.694,
+              "precision": 0.10248949240219851,
+              "recall": 0.9875389408099688,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.9306930693069307,
+              "precision": 0.9894736842105263,
+              "recall": 0.8785046728971962,
+              "threshold": 0.8697455586493015
+            },
+            "negatives": 4000,
+            "pairs": 4321,
+            "positives": 321,
+            "prAuc": 0.9009643254435832,
+            "rocAuc": 0.9580221962616823,
+            "scoreSummary": {
+              "max": 1.428447951376438,
+              "meanNeg": 0.6023929562106611,
+              "meanPos": 1.2051674518987112,
+              "min": 0.25894917964935305,
+              "p10": 0.41135449141263963,
+              "p25": 0.48508512467145926,
+              "p50": 0.6140375965833664,
+              "p75": 0.7667196804285049,
+              "p90": 0.8353819853067399
+            }
+          },
+          "frozenCosine128": {
+            "fixedAt050": {
+              "accepted": 3869,
+              "accuracy": 0.17843091876880351,
+              "f1": 0.15274463007159905,
+              "fpr": 0.88725,
+              "precision": 0.08270871026104937,
+              "recall": 0.9968847352024922,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.2734584450402145,
+              "precision": 0.9807692307692307,
+              "recall": 0.1588785046728972,
+              "threshold": 0.9999999403953552
+            },
+            "negatives": 4000,
+            "pairs": 4321,
+            "positives": 321,
+            "prAuc": 0.25472860334582587,
+            "rocAuc": 0.6994758566978193,
+            "scoreSummary": {
+              "max": 1.000000238418579,
+              "meanNeg": 0.6844998584464193,
+              "meanPos": 0.7856921595390712,
+              "min": 0.35247495770454407,
+              "p10": 0.49778831005096436,
+              "p25": 0.5521880984306335,
+              "p50": 0.628677248954773,
+              "p75": 0.8509876728057861,
+              "p90": 0.9999998807907104
+            }
+          },
+          "lowOverlapJaccardLe015": {
+            "dualSubstratePrAuc": 0.0,
+            "frozenCosinePrAuc": 0.0
+          },
+          "pairedBootstrapVsFrozen": {
+            "boot95Ci": [
+              0.599992,
+              0.692339
+            ],
+            "deltaPrAuc": 0.646236,
+            "probDeltaGt0": 1.0
+          },
+          "slicesDualSubstrate": {},
+          "slicesFrozenCosine": {}
+        },
+        "sentence-transformers/all-MiniLM-L6-v2": {
+          "dualSubstrateGraphV2": {
+            "fixedAt050": {
+              "accepted": 1767,
+              "accuracy": 0.6560981254339273,
+              "f1": 0.2883141762452107,
+              "fpr": 0.3665,
+              "precision": 0.17034521788341822,
+              "recall": 0.9376947040498442,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.899488926746167,
+              "precision": 0.9924812030075187,
+              "recall": 0.822429906542056,
+              "threshold": 0.8631858189404011
+            },
+            "negatives": 4000,
+            "pairs": 4321,
+            "positives": 321,
+            "prAuc": 0.8521599457725103,
+            "rocAuc": 0.9405276479750779,
+            "scoreSummary": {
+              "max": 1.4621599239110945,
+              "meanNeg": 0.37876159673123705,
+              "meanPos": 1.1380455719136773,
+              "min": -0.22538168050348759,
+              "p10": 0.029386332929134368,
+              "p25": 0.15457727253437045,
+              "p50": 0.3936734265089036,
+              "p75": 0.6716426235242398,
+              "p90": 0.8356308552622795
+            }
+          },
+          "frozenCosine128": {
+            "fixedAt050": {
+              "accepted": 1406,
+              "accuracy": 0.6965980097199722,
+              "f1": 0.24088013896931093,
+              "fpr": 0.2995,
+              "precision": 0.14793741109530584,
+              "recall": 0.6479750778816199,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.24514697726012202,
+              "precision": 0.14912280701754385,
+              "recall": 0.6884735202492211,
+              "threshold": 0.4797760248184204
+            },
+            "negatives": 4000,
+            "pairs": 4321,
+            "positives": 321,
+            "prAuc": 0.22132281062806072,
+            "rocAuc": 0.7207161214953272,
+            "scoreSummary": {
+              "max": 1.000000238418579,
+              "meanNeg": 0.4010236553492723,
+              "meanPos": 0.6159346984623935,
+              "min": -0.12711958587169647,
+              "p10": 0.07659544795751572,
+              "p25": 0.16803352534770966,
+              "p50": 0.31781113147735596,
+              "p75": 0.6472379565238953,
+              "p90": 0.9999999403953552
+            }
+          },
+          "lowOverlapJaccardLe015": {
+            "dualSubstratePrAuc": 0.0,
+            "frozenCosinePrAuc": 0.0
+          },
+          "pairedBootstrapVsFrozen": {
+            "boot95Ci": [
+              0.584364,
+              0.673803
+            ],
+            "deltaPrAuc": 0.630837,
+            "probDeltaGt0": 1.0
+          },
+          "slicesDualSubstrate": {},
+          "slicesFrozenCosine": {}
+        }
+      },
+      "lowOverlapJaccardLe015Pairs": 399,
+      "lowOverlapPositives": 0,
+      "negatives": 4000,
+      "pairs": 4321,
+      "positives": 321,
+      "sha256": "4cb930f97c853c49a118ea3bd4d87acc6b2a6a75370628cd0e41275c0abbb7d7",
+      "uniquePassages": 4489
+    },
+    "estates_heldout": {
+      "encoders": {
+        "Alibaba-NLP/gte-modernbert-base": {
+          "dualSubstrateGraphV2": {
+            "fixedAt050": {
+              "accepted": 951,
+              "accuracy": 0.6809090909090909,
+              "f1": 0.5,
+              "fpr": 0.34344590726960506,
+              "precision": 0.36908517350157727,
+              "recall": 0.7748344370860927,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.5007132667617689,
+              "precision": 0.3698630136986301,
+              "recall": 0.7748344370860927,
+              "threshold": 0.5001809060038068
+            },
+            "negatives": 1747,
+            "pairs": 2200,
+            "positives": 453,
+            "prAuc": 0.3523484103879025,
+            "rocAuc": 0.7567119161072087,
+            "scoreSummary": {
+              "max": 1.1364751152694226,
+              "meanNeg": 0.4869178144004261,
+              "meanPos": 0.546106121477488,
+              "min": 0.20155823640321613,
+              "p10": 0.3771135462340609,
+              "p25": 0.4345555268473254,
+              "p50": 0.48757079676201104,
+              "p75": 0.5396917221786862,
+              "p90": 0.6062960904563662
+            }
+          },
+          "frozenCosine128": {
+            "fixedAt050": {
+              "accepted": 2010,
+              "accuracy": 0.28136363636363637,
+              "f1": 0.35809987819732036,
+              "fpr": 0.8981110475100171,
+              "precision": 0.21940298507462686,
+              "recall": 0.9735099337748344,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.4300077339520495,
+              "precision": 0.33095238095238094,
+              "recall": 0.6136865342163356,
+              "threshold": 0.6013217568397522
+            },
+            "negatives": 1747,
+            "pairs": 2200,
+            "positives": 453,
+            "prAuc": 0.30570990329769215,
+            "rocAuc": 0.6846950496025352,
+            "scoreSummary": {
+              "max": 0.9171032905578613,
+              "meanNeg": 0.5837920994402411,
+              "meanPos": 0.6206241307932283,
+              "min": 0.362666517496109,
+              "p10": 0.5066543221473694,
+              "p25": 0.5426497012376785,
+              "p50": 0.5817300379276276,
+              "p75": 0.62632255256176,
+              "p90": 0.6828978776931763
+            }
+          },
+          "lowOverlapJaccardLe015": {
+            "dualSubstratePrAuc": 0.459923,
+            "frozenCosinePrAuc": 0.406067
+          },
+          "pairedBootstrapVsFrozen": {
+            "boot95Ci": [
+              0.034868,
+              0.059601
+            ],
+            "deltaPrAuc": 0.046639,
+            "probDeltaGt0": 1.0
+          },
+          "slicesDualSubstrate": {
+            "coverage_cross_theme": {
+              "fixedAt050": {
+                "accepted": 757,
+                "accuracy": 0.702,
+                "f1": 0.46306306306306305,
+                "fpr": 0.3035822707953855,
+                "precision": 0.3394980184940555,
+                "recall": 0.7280453257790368,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.46764091858037576,
+                "precision": 0.3702479338842975,
+                "recall": 0.6345609065155807,
+                "threshold": 0.515851564259865
+              },
+              "negatives": 1647,
+              "pairs": 2000,
+              "positives": 353,
+              "prAuc": 0.42565158896545646,
+              "rocAuc": 0.782232611099931,
+              "scoreSummary": {
+                "max": 0.7671066097170114,
+                "meanNeg": 0.4627613550309885,
+                "meanPos": 0.5419446954542366,
+                "min": 0.20155823640321613,
+                "p10": 0.37282364637661525,
+                "p25": 0.4261786836571992,
+                "p50": 0.47933790155773753,
+                "p75": 0.5262133436294971,
+                "p90": 0.5773233122492675
+              }
+            },
+            "hard_near_topic": {
+              "fixedAt050": {
+                "accepted": 194,
+                "accuracy": 0.47,
+                "f1": 0.6394557823129252,
+                "fpr": 1.0,
+                "precision": 0.4845360824742268,
+                "recall": 0.94,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.6666666666666666,
+                "precision": 0.5,
+                "recall": 1.0,
+                "threshold": 0.44904507832601664
+              },
+              "negatives": 100,
+              "pairs": 200,
+              "positives": 100,
+              "prAuc": 0.3108142549479682,
+              "rocAuc": 0.0105,
+              "scoreSummary": {
+                "max": 1.1364751152694226,
+                "meanNeg": 0.8847747002150629,
+                "meanPos": 0.5607959553395657,
+                "min": 0.44904507832601664,
+                "p10": 0.5173081751374994,
+                "p25": 0.5551670627648126,
+                "p50": 0.65528455555439,
+                "p75": 0.8747390669584274,
+                "p90": 0.9971736518889666
+              }
+            }
+          },
+          "slicesFrozenCosine": {
+            "coverage_cross_theme": {
+              "fixedAt050": {
+                "accepted": 1811,
+                "accuracy": 0.26,
+                "f1": 0.31608133086876156,
+                "fpr": 0.8919247115968427,
+                "precision": 0.18884594146880176,
+                "recall": 0.9688385269121813,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.41798941798941797,
+                "precision": 0.3920595533498759,
+                "recall": 0.4475920679886686,
+                "threshold": 0.6251504421234131
+              },
+              "negatives": 1647,
+              "pairs": 2000,
+              "positives": 353,
+              "prAuc": 0.39274990005590793,
+              "rocAuc": 0.7081800371866781,
+              "scoreSummary": {
+                "max": 0.8236671686172485,
+                "meanNeg": 0.5699361871970952,
+                "meanPos": 0.617974837086356,
+                "min": 0.362666517496109,
+                "p10": 0.5037067592144012,
+                "p25": 0.5394517630338669,
+                "p50": 0.5760306715965271,
+                "p75": 0.6149390041828156,
+                "p90": 0.6593047976493835
+              }
+            },
+            "hard_near_topic": {
+              "fixedAt050": {
+                "accepted": 199,
+                "accuracy": 0.495,
+                "f1": 0.6622073578595318,
+                "fpr": 1.0,
+                "precision": 0.49748743718592964,
+                "recall": 0.99,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.6666666666666666,
+                "precision": 0.5,
+                "recall": 1.0,
+                "threshold": 0.49477341771125793
+              },
+              "negatives": 100,
+              "pairs": 200,
+              "positives": 100,
+              "prAuc": 0.3104238241599807,
+              "rocAuc": 0.0128,
+              "scoreSummary": {
+                "max": 0.9171032905578613,
+                "meanNeg": 0.8119989740848541,
+                "meanPos": 0.6299761375784874,
+                "min": 0.49477341771125793,
+                "p10": 0.5860337853431702,
+                "p25": 0.6279532611370087,
+                "p50": 0.7324155867099762,
+                "p75": 0.8152705132961273,
+                "p90": 0.8522135615348816
+              }
+            }
+          }
+        },
+        "sentence-transformers/all-MiniLM-L6-v2": {
+          "dualSubstrateGraphV2": {
+            "fixedAt050": {
+              "accepted": 129,
+              "accuracy": 0.7618181818181818,
+              "f1": 0.09965635738831616,
+              "fpr": 0.057240984544934176,
+              "precision": 0.2248062015503876,
+              "recall": 0.0640176600441501,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.4956063268892794,
+              "precision": 0.4116788321167883,
+              "recall": 0.6225165562913907,
+              "threshold": 0.273847873454215
+            },
+            "negatives": 1747,
+            "pairs": 2200,
+            "positives": 453,
+            "prAuc": 0.36047797609387855,
+            "rocAuc": 0.7522514155455394,
+            "scoreSummary": {
+              "max": 1.0994825367629528,
+              "meanNeg": 0.19777007966115337,
+              "meanPos": 0.3087602482658938,
+              "min": -0.19493264533113688,
+              "p10": 0.03241951348943258,
+              "p25": 0.10446805261619375,
+              "p50": 0.19606699496041985,
+              "p75": 0.2998197483025433,
+              "p90": 0.42419829090102584
+            }
+          },
+          "frozenCosine128": {
+            "fixedAt050": {
+              "accepted": 154,
+              "accuracy": 0.7668181818181818,
+              "f1": 0.15485996705107083,
+              "fpr": 0.061247853463079566,
+              "precision": 0.3051948051948052,
+              "recall": 0.10375275938189846,
+              "threshold": 0.5
+            },
+            "fixedAtOwnValThreshold": null,
+            "maxF1": {
+              "f1": 0.44575645756457566,
+              "precision": 0.3348115299334812,
+              "recall": 0.6666666666666666,
+              "threshold": 0.2944253087043762
+            },
+            "negatives": 1747,
+            "pairs": 2200,
+            "positives": 453,
+            "prAuc": 0.3154654621032837,
+            "rocAuc": 0.6921294278049662,
+            "scoreSummary": {
+              "max": 0.8506662845611572,
+              "meanNeg": 0.26527578209414354,
+              "meanPos": 0.34407310698502114,
+              "min": -0.016436884179711342,
+              "p10": 0.11998396292328835,
+              "p25": 0.18666452169418335,
+              "p50": 0.26568640768527985,
+              "p75": 0.3562728688120842,
+              "p90": 0.454051148891449
+            }
+          },
+          "lowOverlapJaccardLe015": {
+            "dualSubstratePrAuc": 0.484851,
+            "frozenCosinePrAuc": 0.422946
+          },
+          "pairedBootstrapVsFrozen": {
+            "boot95Ci": [
+              0.032191,
+              0.057729
+            ],
+            "deltaPrAuc": 0.045013,
+            "probDeltaGt0": 1.0
+          },
+          "slicesDualSubstrate": {
+            "coverage_cross_theme": {
+              "fixedAt050": {
+                "accepted": 34,
+                "accuracy": 0.8305,
+                "f1": 0.12403100775193798,
+                "fpr": 0.006071645415907711,
+                "precision": 0.7058823529411765,
+                "recall": 0.0679886685552408,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.49695493300852617,
+                "precision": 0.4358974358974359,
+                "recall": 0.5779036827195467,
+                "threshold": 0.2836789260210935
+              },
+              "negatives": 1647,
+              "pairs": 2000,
+              "positives": 353,
+              "prAuc": 0.4760737492519049,
+              "rocAuc": 0.7891505028457613,
+              "scoreSummary": {
+                "max": 0.6976769227441401,
+                "meanNeg": 0.16513156770810222,
+                "meanPos": 0.30756004937627623,
+                "min": -0.19493264533113688,
+                "p10": 0.025392626811401003,
+                "p25": 0.096962424897647,
+                "p50": 0.1832637438020902,
+                "p75": 0.2769582625362091,
+                "p90": 0.36910967547935436
+              }
+            },
+            "hard_near_topic": {
+              "fixedAt050": {
+                "accepted": 95,
+                "accuracy": 0.075,
+                "f1": 0.05128205128205128,
+                "fpr": 0.9,
+                "precision": 0.05263157894736842,
+                "recall": 0.05,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.6666666666666666,
+                "precision": 0.5,
+                "recall": 1.0,
+                "threshold": 0.04153538990794914
+              },
+              "negatives": 100,
+              "pairs": 200,
+              "positives": 100,
+              "prAuc": 0.3131923040450827,
+              "rocAuc": 0.0284,
+              "scoreSummary": {
+                "max": 1.0994825367629528,
+                "meanNeg": 0.7353263715279056,
+                "meanPos": 0.31299695034624375,
+                "min": 0.04153538990794914,
+                "p10": 0.21177006071340296,
+                "p25": 0.31699456547292354,
+                "p50": 0.47966241343878213,
+                "p75": 0.7205830804724247,
+                "p90": 0.9450247857049109
+              }
+            }
+          },
+          "slicesFrozenCosine": {
+            "coverage_cross_theme": {
+              "fixedAt050": {
+                "accepted": 60,
+                "accuracy": 0.8345,
+                "f1": 0.19854721549636803,
+                "fpr": 0.01153612629022465,
+                "precision": 0.6833333333333333,
+                "recall": 0.11614730878186968,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.4340175953079179,
+                "precision": 0.33134328358208953,
+                "recall": 0.6288951841359773,
+                "threshold": 0.30427098274230957
+              },
+              "negatives": 1647,
+              "pairs": 2000,
+              "positives": 353,
+              "prAuc": 0.41982560612183706,
+              "rocAuc": 0.7299511000342283,
+              "scoreSummary": {
+                "max": 0.7141785621643066,
+                "meanNeg": 0.24344480865701137,
+                "meanPos": 0.3470363839933116,
+                "min": -0.016436884179711342,
+                "p10": 0.11601858660578727,
+                "p25": 0.17845157533884048,
+                "p50": 0.25434882938861847,
+                "p75": 0.33617715537548065,
+                "p90": 0.41893146038055423
+              }
+            },
+            "hard_near_topic": {
+              "fixedAt050": {
+                "accepted": 94,
+                "accuracy": 0.09,
+                "f1": 0.061855670103092786,
+                "fpr": 0.88,
+                "precision": 0.06382978723404255,
+                "recall": 0.06,
+                "threshold": 0.5
+              },
+              "fixedAtOwnValThreshold": null,
+              "maxF1": {
+                "f1": 0.6666666666666666,
+                "precision": 0.5,
+                "recall": 1.0,
+                "threshold": 0.08148518949747086
+              },
+              "negatives": 100,
+              "pairs": 200,
+              "positives": 100,
+              "prAuc": 0.31425571956607173,
+              "rocAuc": 0.0393,
+              "scoreSummary": {
+                "max": 0.8506662845611572,
+                "meanNeg": 0.6248319146037101,
+                "meanPos": 0.3336127391457558,
+                "min": 0.08148518949747086,
+                "p10": 0.2527016162872314,
+                "p25": 0.3269217386841774,
+                "p50": 0.4689975827932358,
+                "p75": 0.6321150362491608,
+                "p90": 0.7280918180942535
+              }
+            }
+          }
+        }
+      },
+      "lowOverlapJaccardLe015Pairs": 2084,
+      "lowOverlapPositives": 451,
+      "negatives": 1747,
+      "pairs": 2200,
+      "positives": 453,
+      "sha256": "e3bfcdbaf4e86adb5ef21a13b59767a4366fb9a700406933df43e7b2cac0bac9",
+      "uniquePassages": 1517
+    }
+  },
+  "device": "cuda",
+  "elapsedSec": 394.6,
+  "kind": "weft-enterprise-dual-judge-receipt-v1",
+  "summary": {
+    "enron_edrm": {
+      "Alibaba-NLP--gte-modernbert-base": {
+        "boot95Ci": [
+          0.599992,
+          0.692339
+        ],
+        "deltaPrAuc": 0.6462,
+        "dualSubstratePrAuc": 0.901,
+        "frozenCosinePrAuc": 0.2547,
+        "lowOverlapDualPrAuc": 0.0,
+        "lowOverlapFrozenPrAuc": 0.0
+      },
+      "sentence-transformers--all-MiniLM-L6-v2": {
+        "boot95Ci": [
+          0.584364,
+          0.673803
+        ],
+        "deltaPrAuc": 0.6308,
+        "dualSubstratePrAuc": 0.8522,
+        "frozenCosinePrAuc": 0.2213,
+        "lowOverlapDualPrAuc": 0.0,
+        "lowOverlapFrozenPrAuc": 0.0
+      }
+    },
+    "estates_heldout": {
+      "Alibaba-NLP--gte-modernbert-base": {
+        "boot95Ci": [
+          0.034868,
+          0.059601
+        ],
+        "deltaPrAuc": 0.0466,
+        "dualSubstratePrAuc": 0.3523,
+        "frozenCosinePrAuc": 0.3057,
+        "lowOverlapDualPrAuc": 0.4599,
+        "lowOverlapFrozenPrAuc": 0.4061
+      },
+      "sentence-transformers--all-MiniLM-L6-v2": {
+        "boot95Ci": [
+          0.032191,
+          0.057729
+        ],
+        "deltaPrAuc": 0.045,
+        "dualSubstratePrAuc": 0.3605,
+        "frozenCosinePrAuc": 0.3155,
+        "lowOverlapDualPrAuc": 0.4849,
+        "lowOverlapFrozenPrAuc": 0.4229
+      }
+    }
+  },
+  "zeroCustomerTraining": true
+}

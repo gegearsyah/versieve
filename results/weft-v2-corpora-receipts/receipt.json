@@ -1,0 +1,375 @@
+{
+  "components": {
+    "localview": {
+      "downloadedFiles": {
+        "codebook.md": {
+          "bytes": 6387,
+          "sha256": "f175fb1f6866a1e3ab3313791691620b38a7b82dd051a94117c8078ae07bec2f",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/14077924"
+        },
+        "meta_localview.parquet": {
+          "bytes": 36373585,
+          "sha256": "24ea125998bdf570cef602d7df60975e70914cb17b3c324f7c3649f94937deb3",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/14470001"
+        }
+      },
+      "fetchedTranscriptArchives": {},
+      "license": "CC BY 4.0",
+      "manifestSha256": "af6bf15b7a46594df6901a6bd62b5aef244c34cb85fbff0ab79267745253ed05",
+      "metadataColumns": [
+        "id",
+        "title",
+        "description",
+        "published_at",
+        "thumbnail",
+        "view_count",
+        "like_count",
+        "comment_count",
+        "duration",
+        "channel_id",
+        "st_fips",
+        "place_names",
+        "multiple_cities",
+        "predicted_st_fips",
+        "meeting_date",
+        "government_type"
+      ],
+      "metadataRows": 307399
+    },
+    "musique": {
+      "devCompiled": {
+        "byHops": {
+          "2": 1252,
+          "3": 760,
+          "4": 405
+        },
+        "bytes": 30429820,
+        "meanSupportingParagraphs": 2.6496,
+        "questions": 2417,
+        "sha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82",
+        "totalParagraphs": 48315
+      },
+      "license": "CC BY 4.0",
+      "rawFiles": {
+        "musique_ans_v1.0_dev.jsonl": {
+          "bytes": 30439728,
+          "sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+          "url": "https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/main/musique_ans_v1.0_dev.jsonl"
+        },
+        "musique_ans_v1.0_train.jsonl": {
+          "bytes": 241046755,
+          "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+          "url": "https://huggingface.co/datasets/dgslibisey/MuSiQue/resolve/main/musique_ans_v1.0_train.jsonl"
+        }
+      },
+      "trainCompiled": {
+        "byHops": {
+          "2": 14376,
+          "3": 4387,
+          "4": 1175
+        },
+        "bytes": 241039165,
+        "meanSupportingParagraphs": 2.3379,
+        "questions": 19938,
+        "sha256": "06b590b21205f094f1dd4d259953b9521823a112f1c3280eef76b0aedc829427",
+        "totalParagraphs": 398724
+      }
+    },
+    "quranSymmetryProbe": {
+      "farrinRingIndicesSha256": "07a80f5f5efda5fcfcc20c825ea2e227a666b8ed1f47bfe9e613b17c6a1908cb",
+      "licenses": {
+        "qsac": "CC BY 4.0",
+        "quran_bil_quran": "Apache 2.0",
+        "tanzil": "CC BY 3.0 (verbatim text invariant)"
+      },
+      "qbqConnections": {
+        "compiledLinksBytes": 2067366,
+        "compiledLinksSha256": "61543e44d81f9d3c41d690e785974ee0507f6483409b55dc40130327bc8926df",
+        "multiVerseReferences": 7712,
+        "rows": 21112
+      },
+      "qsacRows": 6236,
+      "rawFiles": {
+        "ar-tafseer-tahrir-al-tanwir-qbq.jsonl": {
+          "bytes": 79130132,
+          "sha256": "2658e44a6a90104f032c76ff6ff04f86d2bfe06b58598cbbd7980a872f84cae7",
+          "url": "https://huggingface.co/datasets/ShahamFarooq/quran-bil-quran-connections/resolve/main/ar-tafseer-tahrir-al-tanwir-qbq.jsonl"
+        },
+        "qsac-LICENSE": {
+          "bytes": 2846,
+          "sha256": "e1df8ce74dbd86e1e597ffcfbf43a60887767406ba791fcf9605bbdcef6cda8e",
+          "url": "https://raw.githubusercontent.com/dev-ahmadbilal/quran-semantic-annotation-corpus/master/LICENSE"
+        },
+        "qsac-dataset.csv": {
+          "bytes": 2471287,
+          "sha256": "e242e15533eea643a5181006501d56fb95b8674362e7b18ea16c08793471b7a2",
+          "url": "https://raw.githubusercontent.com/dev-ahmadbilal/quran-semantic-annotation-corpus/master/data/qsac-dataset.csv"
+        },
+        "qsac-ontology.json": {
+          "bytes": 398104,
+          "sha256": "95637f6ee8be5d7eb234820a2149805eae51e43d5526343290cca51fec2a7524",
+          "url": "https://raw.githubusercontent.com/dev-ahmadbilal/quran-semantic-annotation-corpus/master/data/qsac-ontology.json"
+        },
+        "quran-data.xml": {
+          "bytes": 77234,
+          "sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+          "url": "https://tanzil.net/res/text/metadata/quran-data.xml"
+        }
+      },
+      "tanzilMetadata": {
+        "hizbQuarters": 240,
+        "juzs": 30,
+        "rukus": 556,
+        "sajdas": 15,
+        "suras": 114,
+        "totalAyahs": 6236
+      },
+      "totalProbeBytes": 5020124,
+      "zeroTrainingEvalOnly": true
+    },
+    "sweBenchLite": {
+      "dev": {
+        "crossRepoNegatives": 23,
+        "instances": 23,
+        "positivePairs": 23,
+        "repos": 6,
+        "sameRepoNegatives": 22,
+        "sha256": "07360c472ffa362049b4370833a84da016fbb283037398b22da1569dbcf3477d",
+        "totalPairs": 68
+      },
+      "license": "MIT",
+      "rawFiles": {
+        "dev-00000-of-00001.parquet": {
+          "bytes": 119551,
+          "sha256": "8312f321838051849d2fa7c6ca071244733a3e90bb517ff6ca8186f722199b5c",
+          "url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite/resolve/main/data/dev-00000-of-00001.parquet"
+        },
+        "test-00000-of-00001.parquet": {
+          "bytes": 1119540,
+          "sha256": "7a21f37b8bc179c7db5beeb14e88ac538ba283455c776e6b2535bbfb6e3551b4",
+          "url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Lite/resolve/main/data/test-00000-of-00001.parquet"
+        }
+      },
+      "test": {
+        "crossRepoNegatives": 300,
+        "instances": 300,
+        "positivePairs": 300,
+        "repos": 12,
+        "sameRepoNegatives": 300,
+        "sha256": "7837665ee663f695a80a6022c1daced1ee05eb3c56577a1e0d20deb7207b2247",
+        "totalPairs": 900
+      }
+    },
+    "ubuntuIrc": {
+      "devPairs": {
+        "pools": {
+          "irc-ring0-same-thread-positive": 24027,
+          "irc-ring2-interleaved-window-negative": 30190,
+          "irc-ring3-cross-log-negative": 2504879
+        },
+        "sampled": {
+          "irc-ring0-same-thread-positive": 1000,
+          "irc-ring2-interleaved-window-negative": 1000,
+          "irc-ring3-cross-log-negative": 1000
+        }
+      },
+      "files": {
+        "eval.jsonl": {
+          "bytes": 1252673,
+          "rows": 3000,
+          "sha256": "1a8636ae53bac843c82f8a4657dbfd96c8347baf1bc19febb1152d52d9cc03e3"
+        },
+        "heldout_test_eval.jsonl": {
+          "bytes": 1275796,
+          "rows": 3000,
+          "sha256": "4ebd5b4e277f565db838b65c4a81af15588a8333d66e87bc2ba9791923e0350f"
+        },
+        "heldout_test_threads.json": {
+          "sha256": "c191c1d45c5629e81764b8ce671e3491dcec6fa626d32a8176da3f84e2489cff"
+        },
+        "train.jsonl": {
+          "bytes": 32595727,
+          "rows": 75000,
+          "sha256": "2bc30c9fc3aac3b28de839f71ec8d3982aad07847e2d096fb738c4ccf0c33ced"
+        }
+      },
+      "gates": {
+        "logDisjoint": true,
+        "testHeldOut": true,
+        "threadDisjoint": true
+      },
+      "goldTestClusterCount": 961,
+      "heldoutTestPairs": {
+        "pools": {
+          "irc-ring0-same-thread-positive": 93622,
+          "irc-ring2-interleaved-window-negative": 57678,
+          "irc-ring3-cross-log-negative": 9765568
+        },
+        "sampled": {
+          "irc-ring0-same-thread-positive": 1000,
+          "irc-ring2-interleaved-window-negative": 1000,
+          "irc-ring3-cross-log-negative": 1000
+        }
+      },
+      "license": "CC BY 4.0",
+      "rawCommitSha": "82ed04f9627a45d0d6f2ec3c8683c88eb408a0d5",
+      "splits": {
+        "dev": {
+          "annotatedNodes": 2533,
+          "dagEdges": 2607,
+          "logs": 10,
+          "nonSystemUnits": 2360,
+          "systemMessagesSkipped": 173,
+          "threads": 330,
+          "totalLines": 12500
+        },
+        "test": {
+          "annotatedNodes": 5042,
+          "dagEdges": 5187,
+          "logs": 10,
+          "nonSystemUnits": 4661,
+          "systemMessagesSkipped": 381,
+          "threads": 583,
+          "totalLines": 15000
+        },
+        "train": {
+          "annotatedNodes": 68074,
+          "dagEdges": 69395,
+          "logs": 153,
+          "nonSystemUnits": 59957,
+          "systemMessagesSkipped": 8117,
+          "threads": 9234,
+          "totalLines": 220463
+        }
+      },
+      "trainPairs": {
+        "pools": {
+          "irc-ring0-same-thread-positive": 810542,
+          "irc-ring2-interleaved-window-negative": 760842,
+          "irc-ring3-cross-log-negative": 1783783629
+        },
+        "sampled": {
+          "irc-ring0-same-thread-positive": 25000,
+          "irc-ring2-interleaved-window-negative": 25000,
+          "irc-ring3-cross-log-negative": 25000
+        }
+      },
+      "url": "https://codeload.github.com/jkkummerfeld/irc-disentanglement/zip/refs/heads/master"
+    },
+    "weftV2RingDiet": {
+      "enronDir": "D:/enron-full/compiled/weft-enron-corpus-edrm",
+      "enronReceiptSha256": "d57538a3b3d75840788312f959109afea6065a6f44b12f8568ea7d34386c7f91",
+      "gates": {
+        "idsUniquePerSide": true,
+        "ircTestHeldOut": true,
+        "loadPairsContractVerified": true,
+        "seRing1SeparatedFromRing3": true,
+        "seSplitDisjoint": true
+      },
+      "kind": "weft-v2-ring-diet-v1",
+      "merged": {
+        "eval": {
+          "byPairType": {
+            "enron-different-user-negative": 2000,
+            "enron-same-thread-positive": 321,
+            "enron-same-user-different-thread-negative": 2000,
+            "irc-ring0-same-thread-positive": 1000,
+            "irc-ring2-interleaved-window-negative": 1000,
+            "irc-ring3-cross-log-negative": 1000,
+            "se-ring0-same-thread-positive": 2000,
+            "se-ring1-shared-raw-tag-peer-negative": 1000,
+            "se-ring2-same-theme-hard-negative": 2000,
+            "se-ring3-disjoint-theme-negative": 1000
+          },
+          "byRing": {
+            "0": 3321,
+            "1": 1000,
+            "2": 5000,
+            "3": 4000
+          },
+          "bySource": {
+            "enron-edrm": 4321,
+            "se-sqa": 6000,
+            "ubuntu-irc": 3000
+          },
+          "bytes": 25127707,
+          "rows": 13321,
+          "sha256": "c57b19a989b28d4c1cef84f4bd64b50eb574e678bbe0572054f89df4509d71e4"
+        },
+        "train": {
+          "byPairType": {
+            "enron-different-user-negative": 50000,
+            "enron-same-thread-positive": 38147,
+            "enron-same-user-different-thread-negative": 50000,
+            "irc-ring0-same-thread-positive": 25000,
+            "irc-ring2-interleaved-window-negative": 25000,
+            "irc-ring3-cross-log-negative": 25000,
+            "se-ring0-same-thread-positive": 50000,
+            "se-ring1-shared-raw-tag-peer-negative": 25000,
+            "se-ring2-same-theme-hard-negative": 50000,
+            "se-ring3-disjoint-theme-negative": 25000
+          },
+          "byRing": {
+            "0": 113147,
+            "1": 25000,
+            "2": 125000,
+            "3": 100000
+          },
+          "bySource": {
+            "enron-edrm": 138147,
+            "se-sqa": 150000,
+            "ubuntu-irc": 75000
+          },
+          "bytes": 686677646,
+          "rows": 363147,
+          "sha256": "8845a27586b626cdb42643454051e99a8f9d3a96c23b6b8b637a28def48c250a"
+        }
+      },
+      "schemaVersion": 1,
+      "sePostsSha256": "becafe0996839c75d9c579655d3e300006410eeeb62e8668ffb7f43400630942",
+      "seRingStats": {
+        "eval": {
+          "se-ring0-same-thread-positive": 2000,
+          "se-ring1-shared-raw-tag-peer-negative": 1000,
+          "se-ring2-same-theme-hard-negative": 2000,
+          "se-ring3-disjoint-theme-negative": 1000
+        },
+        "train": {
+          "se-ring0-same-thread-positive": 50000,
+          "se-ring1-shared-raw-tag-peer-negative": 25000,
+          "se-ring2-same-theme-hard-negative": 50000,
+          "se-ring3-disjoint-theme-negative": 25000
+        }
+      },
+      "seed": 20261203,
+      "trainerContract": {
+        "consumer": "scripts/train-weft-specialist.py load_pairs()",
+        "labelMapping": "label == 'positive' -> 1.0, otherwise 0.0",
+        "optionalFields": [
+          "pairType",
+          "provenance.ring",
+          "provenance.source"
+        ],
+        "requiredFields": [
+          "id",
+          "textA",
+          "textB",
+          "label",
+          "provenance.themes[2]"
+        ]
+      }
+    }
+  },
+  "freeGbAfterStage": 171.082,
+  "freeGbBeforeStage": 171.082,
+  "gates": {
+    "allHashesRecorded": true,
+    "ringDietLoadPairsVerified": true,
+    "ubuntuIrcSplitsClean": true,
+    "zeroUnitTextInReceipt": true
+  },
+  "kind": "weft-v2-corpora-stage-v1",
+  "outDir": "D:/weft-v2-corpora",
+  "schemaVersion": 1,
+  "seed": 20261203
+}

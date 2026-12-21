@@ -1,0 +1,9 @@
+From: bob@enron.example
+To: alice@enron.example
+Subject: Budget review
+Date: Tue, 02 Oct 2001 08:00:00 -0700
+Message-ID: <m4@enron.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+The budget review starts next week. Send me your line items.

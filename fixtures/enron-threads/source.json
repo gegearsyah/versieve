@@ -1,0 +1,8 @@
+{
+  "dataset": "Enron Email Dataset",
+  "publisher": "Carnegie Mellon University CALO Project",
+  "url": "https://www.cs.cmu.edu/~enron/",
+  "license": "Public records released during the FERC Enron investigation; CMU distribution terms apply",
+  "retrievedAt": "2026-12-01",
+  "redistribution": "Corpus artifacts carry third-party email text and must never be committed"
+}

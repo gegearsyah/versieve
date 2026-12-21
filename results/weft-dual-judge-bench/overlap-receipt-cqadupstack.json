@@ -1,0 +1,66 @@
+{
+ "queries": 13145,
+ "meanOverlap": 0.5058226428691212,
+ "arms": {
+  "lowQuarter": {
+   "dual_substrate_v2": {
+    "ap": 0.14660277633739893,
+    "aboveChance": 1.0
+   },
+   "encoder": {
+    "ap": 0.143527702487186,
+    "aboveChance": 1.0
+   },
+   "p1_s1_union_gated": {
+    "ap": 0.14349915610288794,
+    "aboveChance": 1.0
+   }
+  },
+  "lowHalf": {
+   "dual_substrate_v2": {
+    "ap": 0.2212667342014887,
+    "aboveChance": 1.0
+   },
+   "encoder": {
+    "ap": 0.21845552610020297,
+    "aboveChance": 1.0
+   },
+   "p1_s1_union_gated": {
+    "ap": 0.2182744535629223,
+    "aboveChance": 1.0
+   }
+  },
+  "highHalf": {
+   "dual_substrate_v2": {
+    "ap": 0.5241534439022173,
+    "aboveChance": 1.0
+   },
+   "encoder": {
+    "ap": 0.5206028179910797,
+    "aboveChance": 1.0
+   },
+   "p1_s1_union_gated": {
+    "ap": 0.5206028179910797,
+    "aboveChance": 1.0
+   }
+  }
+ },
+ "lowQuarter": {
+  "queries": 3286,
+  "minOverlap": 0.0,
+  "maxOverlap": 0.25,
+  "meanOverlap": 0.12241750518457606
+ },
+ "lowHalf": {
+  "queries": 6572,
+  "minOverlap": 0.0,
+  "maxOverlap": 0.5,
+  "meanOverlap": 0.24475099185610508
+ },
+ "highHalf": {
+  "queries": 6573,
+  "minOverlap": 0.5,
+  "maxOverlap": 1.0,
+  "meanOverlap": 0.7668545750853912
+ }
+}

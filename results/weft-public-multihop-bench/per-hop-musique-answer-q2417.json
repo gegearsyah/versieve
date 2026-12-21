@@ -1,0 +1,195 @@
+{
+  "kind": "weft-musique-answer-bench-per-hop",
+  "source": "scores-musique-answer-q2417.jsonl",
+  "sampleSeed": 20261203,
+  "all": {
+    "n": 2417,
+    "arms": {
+      "noContext": {
+        "exactMatch": 0.018204,
+        "f1": 0.071791,
+        "answerInContextRate": 0.0,
+        "meanContextTokens": 0.0
+      },
+      "flatCosine": {
+        "exactMatch": 0.105503,
+        "f1": 0.184378,
+        "answerInContextRate": 0.340091,
+        "meanContextTokens": 400.21
+      },
+      "ringWalk": {
+        "exactMatch": 0.134878,
+        "f1": 0.21085,
+        "answerInContextRate": 0.395118,
+        "meanContextTokens": 421.05
+      }
+    },
+    "ringWalkMinusFlat": {
+      "exactMatch": {
+        "n": 2417,
+        "resamples": 10000,
+        "meanDelta": 0.029375,
+        "ci95Low": 0.017377,
+        "ci95High": 0.041787,
+        "better": 149,
+        "worse": 78,
+        "tied": 2190,
+        "pValueOneSided": 0.0
+      },
+      "f1": {
+        "n": 2417,
+        "resamples": 10000,
+        "meanDelta": 0.026472,
+        "ci95Low": 0.014505,
+        "ci95High": 0.038579,
+        "better": 258,
+        "worse": 194,
+        "tied": 1965,
+        "pValueOneSided": 0.0
+      }
+    }
+  },
+  "perHop": {
+    "2": {
+      "n": 1252,
+      "arms": {
+        "noContext": {
+          "exactMatch": 0.019968,
+          "f1": 0.077578,
+          "answerInContextRate": 0.0,
+          "meanContextTokens": 0.0
+        },
+        "flatCosine": {
+          "exactMatch": 0.120607,
+          "f1": 0.20721,
+          "answerInContextRate": 0.32508,
+          "meanContextTokens": 387.31
+        },
+        "ringWalk": {
+          "exactMatch": 0.182907,
+          "f1": 0.263544,
+          "answerInContextRate": 0.450479,
+          "meanContextTokens": 408.0
+        }
+      },
+      "ringWalkMinusFlat": {
+        "exactMatch": {
+          "n": 1252,
+          "resamples": 10000,
+          "meanDelta": 0.0623,
+          "ci95Low": 0.042332,
+          "ci95High": 0.08147,
+          "better": 119,
+          "worse": 41,
+          "tied": 1092,
+          "pValueOneSided": 0.0
+        },
+        "f1": {
+          "n": 1252,
+          "resamples": 10000,
+          "meanDelta": 0.056333,
+          "ci95Low": 0.036906,
+          "ci95High": 0.07589,
+          "better": 180,
+          "worse": 101,
+          "tied": 971,
+          "pValueOneSided": 0.0
+        }
+      }
+    },
+    "3": {
+      "n": 760,
+      "arms": {
+        "noContext": {
+          "exactMatch": 0.014474,
+          "f1": 0.066803,
+          "answerInContextRate": 0.0,
+          "meanContextTokens": 0.0
+        },
+        "flatCosine": {
+          "exactMatch": 0.101316,
+          "f1": 0.174527,
+          "answerInContextRate": 0.398684,
+          "meanContextTokens": 417.91
+        },
+        "ringWalk": {
+          "exactMatch": 0.101316,
+          "f1": 0.172402,
+          "answerInContextRate": 0.372368,
+          "meanContextTokens": 440.9
+        }
+      },
+      "ringWalkMinusFlat": {
+        "exactMatch": {
+          "n": 760,
+          "resamples": 10000,
+          "meanDelta": 0.0,
+          "ci95Low": -0.018421,
+          "ci95High": 0.018421,
+          "better": 25,
+          "worse": 25,
+          "tied": 710,
+          "pValueOneSided": 0.525
+        },
+        "f1": {
+          "n": 760,
+          "resamples": 10000,
+          "meanDelta": -0.002126,
+          "ci95Low": -0.021097,
+          "ci95High": 0.016458,
+          "better": 56,
+          "worse": 62,
+          "tied": 642,
+          "pValueOneSided": 0.5827
+        }
+      }
+    },
+    "4": {
+      "n": 405,
+      "arms": {
+        "noContext": {
+          "exactMatch": 0.019753,
+          "f1": 0.06326,
+          "answerInContextRate": 0.0,
+          "meanContextTokens": 0.0
+        },
+        "flatCosine": {
+          "exactMatch": 0.066667,
+          "f1": 0.132277,
+          "answerInContextRate": 0.276543,
+          "meanContextTokens": 406.86
+        },
+        "ringWalk": {
+          "exactMatch": 0.049383,
+          "f1": 0.120104,
+          "answerInContextRate": 0.266667,
+          "meanContextTokens": 424.17
+        }
+      },
+      "ringWalkMinusFlat": {
+        "exactMatch": {
+          "n": 405,
+          "resamples": 10000,
+          "meanDelta": -0.017284,
+          "ci95Low": -0.037037,
+          "ci95High": 0.002469,
+          "better": 5,
+          "worse": 12,
+          "tied": 388,
+          "pValueOneSided": 0.9697
+        },
+        "f1": {
+          "n": 405,
+          "resamples": 10000,
+          "meanDelta": -0.012173,
+          "ci95Low": -0.033477,
+          "ci95High": 0.009241,
+          "better": 22,
+          "worse": 31,
+          "tied": 352,
+          "pValueOneSided": 0.874
+        }
+      }
+    }
+  }
+}

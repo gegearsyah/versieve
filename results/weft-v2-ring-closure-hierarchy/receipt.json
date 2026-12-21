@@ -1,0 +1,1542 @@
+{
+  "artifactsSha256": {
+    "se-sqa.json": "02da271b3d7f92790d16cce5563933531a2d773f8130f4c1b2c62a70e9cb1c25",
+    "v5-hospital-network.json": "c8ddae6ea2832ca91c2428281f1e05fb4444a24f296de12b7d1c43ede8e01d72",
+    "v5-municipal-office.json": "e01f78376b213bf1cecca16a1ec244f9596fff2c57419b2aa0670cc591cae43a",
+    "v5-regional-logistics.json": "a29f3bbd2c282c6c1febb3d9fd93e8ae8521417e19e9480b095c78fd265e1bd2"
+  },
+  "benchmarks": {
+    "se-sqa": {
+      "macroThemeDiscovery": {
+        "groundTruthCooccurrenceEdgesInThemeSet": 3140,
+        "groundTruthInducedTotalEdges": 5220,
+        "representations": {
+          "lsa_96d_raw_pivots": {
+            "average": {
+              "clusters": 67,
+              "edgeF1": 0.066606,
+              "edgePrecision": 0.819549,
+              "edgeRecall": 0.034713,
+              "gtCooccurrenceEdgesMatched": 109,
+              "predictedMacroEdges": 133,
+              "sizes": {
+                "clusterCount": 67,
+                "nonTrivialNGe5Count": 3,
+                "nonTrivialNGe5UnitShare": 0.123288,
+                "singletonUnitShare": 0.136986,
+                "singletons": 20,
+                "sizeMax": 6,
+                "sizeMedian": 2.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 3.0,
+                "sizeP90": 3.3999999999999986,
+                "units": 146
+              },
+              "threshold": 0.158063,
+              "vsRefComm16": {
+                "ari": 0.022298,
+                "nmi": 0.460651
+              },
+              "vsRefComm24": {
+                "ari": 0.049811,
+                "nmi": 0.597974
+              }
+            },
+            "complete": {
+              "clusters": 76,
+              "edgeF1": 0.043371,
+              "edgePrecision": 0.795455,
+              "edgeRecall": 0.022293,
+              "gtCooccurrenceEdgesMatched": 70,
+              "predictedMacroEdges": 88,
+              "sizes": {
+                "clusterCount": 76,
+                "nonTrivialNGe5Count": 0,
+                "nonTrivialNGe5UnitShare": 0.0,
+                "singletonUnitShare": 0.143836,
+                "singletons": 21,
+                "sizeMax": 4,
+                "sizeMedian": 2.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 2.0,
+                "sizeP90": 3.0,
+                "units": 146
+              },
+              "threshold": 0.158063,
+              "vsRefComm16": {
+                "ari": 0.01468,
+                "nmi": 0.458178
+              },
+              "vsRefComm24": {
+                "ari": 0.029596,
+                "nmi": 0.599989
+              }
+            },
+            "mknn_triangle": {
+              "clusters": 28,
+              "edgeF1": 0.417204,
+              "edgePrecision": 0.305097,
+              "edgeRecall": 0.659554,
+              "gtCooccurrenceEdgesMatched": 2071,
+              "predictedMacroEdges": 6788,
+              "sizes": {
+                "clusterCount": 28,
+                "nonTrivialNGe5Count": 1,
+                "nonTrivialNGe5UnitShare": 0.80137,
+                "singletonUnitShare": 0.171233,
+                "singletons": 25,
+                "sizeMax": 117,
+                "sizeMedian": 1.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 1.0,
+                "sizeP90": 1.3000000000000007,
+                "units": 146
+              },
+              "tauLatch": 0.102625,
+              "tauPivot": 0.158063,
+              "vsRefComm16": {
+                "ari": -0.111587,
+                "nmi": 0.1575
+              },
+              "vsRefComm24": {
+                "ari": -0.068308,
+                "nmi": 0.202587
+              }
+            },
+            "ring_closure": {
+              "clusters": 74,
+              "edgeF1": 0.066423,
+              "edgePrecision": 0.767606,
+              "edgeRecall": 0.034713,
+              "gtCooccurrenceEdgesMatched": 109,
+              "predictedMacroEdges": 142,
+              "sizes": {
+                "clusterCount": 74,
+                "nonTrivialNGe5Count": 6,
+                "nonTrivialNGe5UnitShare": 0.232877,
+                "singletonUnitShare": 0.260274,
+                "singletons": 38,
+                "sizeMax": 7,
+                "sizeMedian": 1.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 2.0,
+                "sizeP90": 4.0,
+                "units": 146
+              },
+              "tauLatch": 0.135201,
+              "tauPivot": 0.158063,
+              "vsRefComm16": {
+                "ari": 0.022817,
+                "nmi": 0.459669
+              },
+              "vsRefComm24": {
+                "ari": 0.048012,
+                "nmi": 0.598323
+              }
+            },
+            "single": {
+              "clusters": 2,
+              "edgeF1": 0.458468,
+              "edgePrecision": 0.29818,
+              "edgeRecall": 0.991401,
+              "gtCooccurrenceEdgesMatched": 3113,
+              "predictedMacroEdges": 10440,
+              "sizes": {
+                "clusterCount": 2,
+                "nonTrivialNGe5Count": 1,
+                "nonTrivialNGe5UnitShare": 0.993151,
+                "singletonUnitShare": 0.006849,
+                "singletons": 1,
+                "sizeMax": 145,
+                "sizeMedian": 73.0,
+                "sizeMin": 1,
+                "sizeP25": 37.0,
+                "sizeP75": 109.0,
+                "sizeP90": 130.6,
+                "units": 146
+              },
+              "threshold": 0.135201,
+              "vsRefComm16": {
+                "ari": 0.012281,
+                "nmi": 0.026011
+              },
+              "vsRefComm24": {
+                "ari": 0.003224,
+                "nmi": 0.018125
+              }
+            }
+          },
+          "tfidf_1_2gram_raw_pivots": {
+            "average": {
+              "clusters": 64,
+              "edgeF1": 0.134812,
+              "edgePrecision": 0.630319,
+              "edgeRecall": 0.075478,
+              "gtCooccurrenceEdgesMatched": 237,
+              "predictedMacroEdges": 376,
+              "sizes": {
+                "clusterCount": 64,
+                "nonTrivialNGe5Count": 5,
+                "nonTrivialNGe5UnitShare": 0.328767,
+                "singletonUnitShare": 0.226027,
+                "singletons": 33,
+                "sizeMax": 23,
+                "sizeMedian": 1.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 2.0,
+                "sizeP90": 4.0,
+                "units": 146
+              },
+              "threshold": 0.07596,
+              "vsRefComm16": {
+                "ari": 0.037105,
+                "nmi": 0.464657
+              },
+              "vsRefComm24": {
+                "ari": 0.071818,
+                "nmi": 0.592759
+              }
+            },
+            "complete": {
+              "clusters": 76,
+              "edgeF1": 0.05895,
+              "edgePrecision": 0.820513,
+              "edgeRecall": 0.030573,
+              "gtCooccurrenceEdgesMatched": 96,
+              "predictedMacroEdges": 117,
+              "sizes": {
+                "clusterCount": 76,
+                "nonTrivialNGe5Count": 4,
+                "nonTrivialNGe5UnitShare": 0.150685,
+                "singletonUnitShare": 0.219178,
+                "singletons": 32,
+                "sizeMax": 6,
+                "sizeMedian": 2.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 2.0,
+                "sizeP90": 3.0,
+                "units": 146
+              },
+              "threshold": 0.07596,
+              "vsRefComm16": {
+                "ari": 0.015882,
+                "nmi": 0.455615
+              },
+              "vsRefComm24": {
+                "ari": 0.045129,
+                "nmi": 0.607661
+              }
+            },
+            "mknn_triangle": {
+              "clusters": 27,
+              "edgeF1": 0.370899,
+              "edgePrecision": 0.2727,
+              "edgeRecall": 0.579618,
+              "gtCooccurrenceEdgesMatched": 1820,
+              "predictedMacroEdges": 6674,
+              "sizes": {
+                "clusterCount": 27,
+                "nonTrivialNGe5Count": 1,
+                "nonTrivialNGe5UnitShare": 0.794521,
+                "singletonUnitShare": 0.150685,
+                "singletons": 22,
+                "sizeMax": 116,
+                "sizeMedian": 1.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 1.0,
+                "sizeP90": 2.0,
+                "units": 146
+              },
+              "tauLatch": 0.054013,
+              "tauPivot": 0.07596,
+              "vsRefComm16": {
+                "ari": 0.005866,
+                "nmi": 0.228064
+              },
+              "vsRefComm24": {
+                "ari": -0.0202,
+                "nmi": 0.246036
+              }
+            },
+            "ring_closure": {
+              "clusters": 63,
+              "edgeF1": 0.132307,
+              "edgePrecision": 0.632153,
+              "edgeRecall": 0.073885,
+              "gtCooccurrenceEdgesMatched": 232,
+              "predictedMacroEdges": 367,
+              "sizes": {
+                "clusterCount": 63,
+                "nonTrivialNGe5Count": 7,
+                "nonTrivialNGe5UnitShare": 0.39726,
+                "singletonUnitShare": 0.239726,
+                "singletons": 35,
+                "sizeMax": 22,
+                "sizeMedian": 1.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 2.5,
+                "sizeP90": 4.800000000000004,
+                "units": 146
+              },
+              "tauLatch": 0.065951,
+              "tauPivot": 0.07596,
+              "vsRefComm16": {
+                "ari": 0.029008,
+                "nmi": 0.45101
+              },
+              "vsRefComm24": {
+                "ari": 0.052325,
+                "nmi": 0.572971
+              }
+            },
+            "single": {
+              "clusters": 10,
+              "edgeF1": 0.430475,
+              "edgePrecision": 0.287784,
+              "edgeRecall": 0.853822,
+              "gtCooccurrenceEdgesMatched": 2681,
+              "predictedMacroEdges": 9316,
+              "sizes": {
+                "clusterCount": 10,
+                "nonTrivialNGe5Count": 1,
+                "nonTrivialNGe5UnitShare": 0.938356,
+                "singletonUnitShare": 0.061644,
+                "singletons": 9,
+                "sizeMax": 137,
+                "sizeMedian": 1.0,
+                "sizeMin": 1,
+                "sizeP25": 1.0,
+                "sizeP75": 1.0,
+                "sizeP90": 14.599999999999952,
+                "units": 146
+              },
+              "threshold": 0.07596,
+              "vsRefComm16": {
+                "ari": -0.00476,
+                "nmi": 0.093762
+              },
+              "vsRefComm24": {
+                "ari": -0.009372,
+                "nmi": 0.09691
+              }
+            }
+          }
+        },
+        "tagLeakage": false,
+        "themeCount": 146
+      },
+      "tunedSummary": {
+        "average": {
+          "eval": {
+            "ari": 0.294638,
+            "nmi": 0.798044,
+            "observedPairs": 6617,
+            "operativePurity": 0.427535,
+            "pairwiseF1": 0.308607,
+            "pairwisePrecision": 0.427535,
+            "pairwiseRecall": 0.241444,
+            "sameThreadPairs": 2829,
+            "sizes": {
+              "clusterCount": 3956,
+              "nonTrivialNGe5Count": 143,
+              "nonTrivialNGe5UnitShare": 0.126494,
+              "singletonUnitShare": 0.258359,
+              "singletons": 1924,
+              "sizeMax": 18,
+              "sizeMedian": 2.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 3.0,
+              "units": 7447
+            },
+            "trueThreadPairs": 11717
+          },
+          "train": {
+            "ari": 0.30648,
+            "nmi": 0.74526,
+            "observedPairs": 318448,
+            "operativePurity": 0.331398,
+            "pairwiseF1": 0.314468,
+            "pairwisePrecision": 0.331398,
+            "pairwiseRecall": 0.299184,
+            "sameThreadPairs": 105533,
+            "sizes": {
+              "clusterCount": 18115,
+              "nonTrivialNGe5Count": 3799,
+              "nonTrivialNGe5UnitShare": 0.544453,
+              "singletonUnitShare": 0.067131,
+              "singletons": 4495,
+              "sizeMax": 139,
+              "sizeMedian": 2.0,
+              "sizeMin": 1,
+              "sizeP25": 2.0,
+              "sizeP75": 4.0,
+              "sizeP90": 7.0,
+              "units": 66959
+            },
+            "trueThreadPairs": 352736
+          },
+          "tunedParam": {
+            "threshold": 0.85
+          }
+        },
+        "complete": {
+          "eval": {
+            "ari": 0.317606,
+            "nmi": 0.773719,
+            "observedPairs": 9713,
+            "operativePurity": 0.369093,
+            "pairwiseF1": 0.334578,
+            "pairwisePrecision": 0.369093,
+            "pairwiseRecall": 0.305966,
+            "sameThreadPairs": 3585,
+            "sizes": {
+              "clusterCount": 2833,
+              "nonTrivialNGe5Count": 273,
+              "nonTrivialNGe5UnitShare": 0.227877,
+              "singletonUnitShare": 0.079629,
+              "singletons": 593,
+              "sizeMax": 19,
+              "sizeMedian": 2.0,
+              "sizeMin": 1,
+              "sizeP25": 2.0,
+              "sizeP75": 3.0,
+              "sizeP90": 4.0,
+              "units": 7447
+            },
+            "trueThreadPairs": 11717
+          },
+          "train": {
+            "ari": 0.285897,
+            "nmi": 0.727439,
+            "observedPairs": 260749,
+            "operativePurity": 0.344995,
+            "pairwiseF1": 0.293266,
+            "pairwisePrecision": 0.344995,
+            "pairwiseRecall": 0.255026,
+            "sameThreadPairs": 89957,
+            "sizes": {
+              "clusterCount": 13285,
+              "nonTrivialNGe5Count": 5526,
+              "nonTrivialNGe5UnitShare": 0.682821,
+              "singletonUnitShare": 0.011081,
+              "singletons": 742,
+              "sizeMax": 112,
+              "sizeMedian": 4.0,
+              "sizeMin": 1,
+              "sizeP25": 3.0,
+              "sizeP75": 6.0,
+              "sizeP90": 9.0,
+              "units": 66959
+            },
+            "trueThreadPairs": 352736
+          },
+          "tunedParam": {
+            "threshold": 0.3
+          }
+        },
+        "mknn_triangle": {
+          "eval": {
+            "ari": 0.01204,
+            "nmi": 0.605319,
+            "observedPairs": 167800,
+            "operativePurity": 0.033546,
+            "pairwiseF1": 0.062713,
+            "pairwisePrecision": 0.033546,
+            "pairwiseRecall": 0.480413,
+            "sameThreadPairs": 5629,
+            "sizes": {
+              "clusterCount": 2713,
+              "nonTrivialNGe5Count": 197,
+              "nonTrivialNGe5UnitShare": 0.514838,
+              "singletonUnitShare": 0.233114,
+              "singletons": 1736,
+              "sizeMax": 343,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 4.0,
+              "units": 7447
+            },
+            "trueThreadPairs": 11717
+          },
+          "train": {
+            "ari": 0.000901,
+            "nmi": 0.241923,
+            "observedPairs": 22850844,
+            "operativePurity": 0.012585,
+            "pairwiseF1": 0.024787,
+            "pairwisePrecision": 0.012585,
+            "pairwiseRecall": 0.81527,
+            "sameThreadPairs": 287575,
+            "sizes": {
+              "clusterCount": 7243,
+              "nonTrivialNGe5Count": 294,
+              "nonTrivialNGe5UnitShare": 0.876462,
+              "singletonUnitShare": 0.088965,
+              "singletons": 5957,
+              "sizeMax": 2138,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 2.0,
+              "units": 66959
+            },
+            "trueThreadPairs": 352736
+          },
+          "tunedParam": {
+            "k": 8,
+            "min_witness": 1,
+            "tau_latch": 0.7,
+            "tau_pivot": 0.9
+          }
+        },
+        "ring_closure": {
+          "eval": {
+            "ari": 0.273131,
+            "nmi": 0.78452,
+            "observedPairs": 8446,
+            "operativePurity": 0.345963,
+            "pairwiseF1": 0.289838,
+            "pairwisePrecision": 0.345963,
+            "pairwiseRecall": 0.249381,
+            "sameThreadPairs": 2922,
+            "sizes": {
+              "clusterCount": 3890,
+              "nonTrivialNGe5Count": 223,
+              "nonTrivialNGe5UnitShare": 0.203975,
+              "singletonUnitShare": 0.29099,
+              "singletons": 2167,
+              "sizeMax": 27,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 4.0,
+              "units": 7447
+            },
+            "trueThreadPairs": 11717
+          },
+          "train": {
+            "ari": 0.292385,
+            "nmi": 0.724754,
+            "observedPairs": 472392,
+            "operativePurity": 0.263944,
+            "pairwiseF1": 0.30222,
+            "pairwisePrecision": 0.263944,
+            "pairwiseRecall": 0.35348,
+            "sameThreadPairs": 124685,
+            "sizes": {
+              "clusterCount": 15807,
+              "nonTrivialNGe5Count": 3980,
+              "nonTrivialNGe5UnitShare": 0.648203,
+              "singletonUnitShare": 0.070625,
+              "singletons": 4729,
+              "sizeMax": 259,
+              "sizeMedian": 2.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 5.0,
+              "sizeP90": 9.0,
+              "units": 66959
+            },
+            "trueThreadPairs": 352736
+          },
+          "tunedParam": {
+            "min_witness": 2,
+            "rho_latch": 0.8,
+            "rho_pivot": 0.25,
+            "tau_latch": 0.5,
+            "tau_pivot": 0.8
+          }
+        },
+        "single": {
+          "eval": {
+            "ari": 0.000243,
+            "nmi": 0.488174,
+            "observedPairs": 253154,
+            "operativePurity": 0.027556,
+            "pairwiseF1": 0.052675,
+            "pairwisePrecision": 0.027556,
+            "pairwiseRecall": 0.595374,
+            "sameThreadPairs": 6976,
+            "sizes": {
+              "clusterCount": 2126,
+              "nonTrivialNGe5Count": 187,
+              "nonTrivialNGe5UnitShare": 0.647375,
+              "singletonUnitShare": 0.197798,
+              "singletons": 1473,
+              "sizeMax": 364,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 4.0,
+              "units": 7447
+            },
+            "trueThreadPairs": 11717
+          },
+          "train": {
+            "ari": 0.000116,
+            "nmi": 0.065709,
+            "observedPairs": 28179848,
+            "operativePurity": 0.012196,
+            "pairwiseF1": 0.02409,
+            "pairwisePrecision": 0.012196,
+            "pairwiseRecall": 0.974315,
+            "sameThreadPairs": 343676,
+            "sizes": {
+              "clusterCount": 1819,
+              "nonTrivialNGe5Count": 174,
+              "nonTrivialNGe5UnitShare": 0.971221,
+              "singletonUnitShare": 0.021625,
+              "singletons": 1448,
+              "sizeMax": 2380,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 4.0,
+              "units": 66959
+            },
+            "trueThreadPairs": 352736
+          },
+          "tunedParam": {
+            "threshold": 0.95
+          }
+        },
+        "strict_latch_ring_closure": {
+          "eval": {
+            "ari": 0.298317,
+            "nmi": 0.767332,
+            "observedPairs": 10886,
+            "operativePurity": 0.328955,
+            "pairwiseF1": 0.316861,
+            "pairwisePrecision": 0.328955,
+            "pairwiseRecall": 0.305624,
+            "sameThreadPairs": 3581,
+            "sizes": {
+              "clusterCount": 3085,
+              "nonTrivialNGe5Count": 373,
+              "nonTrivialNGe5UnitShare": 0.316772,
+              "singletonUnitShare": 0.18343,
+              "singletons": 1366,
+              "sizeMax": 25,
+              "sizeMedian": 2.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 3.0,
+              "sizeP90": 5.0,
+              "units": 7447
+            },
+            "trueThreadPairs": 11717
+          },
+          "train": {
+            "ari": 0.294102,
+            "nmi": 0.71909,
+            "observedPairs": 309215,
+            "operativePurity": 0.323367,
+            "pairwiseF1": 0.302107,
+            "pairwisePrecision": 0.323367,
+            "pairwiseRecall": 0.28347,
+            "sameThreadPairs": 99990,
+            "sizes": {
+              "clusterCount": 12617,
+              "nonTrivialNGe5Count": 5370,
+              "nonTrivialNGe5UnitShare": 0.730895,
+              "singletonUnitShare": 0.028152,
+              "singletons": 1885,
+              "sizeMax": 92,
+              "sizeMedian": 4.0,
+              "sizeMin": 1,
+              "sizeP25": 2.0,
+              "sizeP75": 7.0,
+              "sizeP90": 10.0,
+              "units": 66959
+            },
+            "trueThreadPairs": 352736
+          },
+          "tunedParam": {
+            "min_witness": 1,
+            "tau_latch": 0.1,
+            "tau_pivot": 0.55
+          }
+        }
+      }
+    },
+    "v5-hospital-network": {
+      "tunedSummary": {
+        "average": {
+          "eval": {
+            "ari": 0.001969,
+            "nmi": 0.192087,
+            "observedPairs": 752335,
+            "operativePurity": 0.047163,
+            "pairwiseF1": 0.089054,
+            "pairwisePrecision": 0.047163,
+            "pairwiseRecall": 0.796757,
+            "sameThreadPairs": 35482,
+            "sizes": {
+              "clusterCount": 296,
+              "nonTrivialNGe5Count": 24,
+              "nonTrivialNGe5UnitShare": 0.911852,
+              "singletonUnitShare": 0.04179,
+              "singletons": 183,
+              "sizeMax": 457,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 3.0,
+              "units": 4379
+            },
+            "trueThreadPairs": 44533
+          },
+          "train": {
+            "ari": 0.003418,
+            "nmi": 0.178071,
+            "observedPairs": 791478,
+            "operativePurity": 0.042125,
+            "pairwiseF1": 0.08025,
+            "pairwisePrecision": 0.042125,
+            "pairwiseRecall": 0.845039,
+            "sameThreadPairs": 33341,
+            "sizes": {
+              "clusterCount": 280,
+              "nonTrivialNGe5Count": 21,
+              "nonTrivialNGe5UnitShare": 0.919128,
+              "singletonUnitShare": 0.042026,
+              "singletons": 185,
+              "sizeMax": 466,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 3.0,
+              "units": 4402
+            },
+            "trueThreadPairs": 39455
+          },
+          "tunedParam": {
+            "threshold": 0.85
+          }
+        },
+        "complete": {
+          "eval": {
+            "ari": -0.007976,
+            "nmi": 0.419021,
+            "observedPairs": 73221,
+            "operativePurity": 0.040166,
+            "pairwiseF1": 0.049952,
+            "pairwisePrecision": 0.040166,
+            "pairwiseRecall": 0.066041,
+            "sameThreadPairs": 2941,
+            "sizes": {
+              "clusterCount": 511,
+              "nonTrivialNGe5Count": 201,
+              "nonTrivialNGe5UnitShare": 0.867093,
+              "singletonUnitShare": 0.032427,
+              "singletons": 142,
+              "sizeMax": 125,
+              "sizeMedian": 3.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 9.0,
+              "sizeP90": 22.0,
+              "units": 4379
+            },
+            "trueThreadPairs": 44533
+          },
+          "train": {
+            "ari": -0.002496,
+            "nmi": 0.414349,
+            "observedPairs": 91457,
+            "operativePurity": 0.038783,
+            "pairwiseF1": 0.054189,
+            "pairwisePrecision": 0.038783,
+            "pairwiseRecall": 0.0899,
+            "sameThreadPairs": 3547,
+            "sizes": {
+              "clusterCount": 498,
+              "nonTrivialNGe5Count": 180,
+              "nonTrivialNGe5UnitShare": 0.859836,
+              "singletonUnitShare": 0.034303,
+              "singletons": 151,
+              "sizeMax": 158,
+              "sizeMedian": 3.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 8.0,
+              "sizeP90": 23.0,
+              "units": 4402
+            },
+            "trueThreadPairs": 39455
+          },
+          "tunedParam": {
+            "threshold": 0.6
+          }
+        },
+        "mknn_triangle": {
+          "eval": {
+            "ari": 0.044101,
+            "nmi": 0.716025,
+            "observedPairs": 46087,
+            "operativePurity": 0.08753,
+            "pairwiseF1": 0.089031,
+            "pairwisePrecision": 0.08753,
+            "pairwiseRecall": 0.090585,
+            "sameThreadPairs": 4034,
+            "sizes": {
+              "clusterCount": 3403,
+              "nonTrivialNGe5Count": 15,
+              "nonTrivialNGe5UnitShare": 0.210094,
+              "singletonUnitShare": 0.762274,
+              "singletons": 3338,
+              "sizeMax": 172,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 1.0,
+              "units": 4379
+            },
+            "trueThreadPairs": 44533
+          },
+          "train": {
+            "ari": 0.024262,
+            "nmi": 0.704532,
+            "observedPairs": 51636,
+            "operativePurity": 0.060888,
+            "pairwiseF1": 0.06903,
+            "pairwisePrecision": 0.060888,
+            "pairwiseRecall": 0.079686,
+            "sameThreadPairs": 3144,
+            "sizes": {
+              "clusterCount": 3309,
+              "nonTrivialNGe5Count": 17,
+              "nonTrivialNGe5UnitShare": 0.233303,
+              "singletonUnitShare": 0.734666,
+              "singletons": 3234,
+              "sizeMax": 143,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 1.0,
+              "units": 4402
+            },
+            "trueThreadPairs": 39455
+          },
+          "tunedParam": {
+            "k": 12,
+            "min_witness": 1,
+            "tau_latch": 0.75,
+            "tau_pivot": 0.95
+          }
+        },
+        "ring_closure": {
+          "eval": {
+            "ari": 0.000998,
+            "nmi": 0.213287,
+            "observedPairs": 717316,
+            "operativePurity": 0.046695,
+            "pairwiseF1": 0.087931,
+            "pairwisePrecision": 0.046695,
+            "pairwiseRecall": 0.752139,
+            "sameThreadPairs": 33495,
+            "sizes": {
+              "clusterCount": 318,
+              "nonTrivialNGe5Count": 29,
+              "nonTrivialNGe5UnitShare": 0.902261,
+              "singletonUnitShare": 0.042019,
+              "singletons": 184,
+              "sizeMax": 451,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 4.0,
+              "units": 4379
+            },
+            "trueThreadPairs": 44533
+          },
+          "train": {
+            "ari": 0.003508,
+            "nmi": 0.191516,
+            "observedPairs": 774739,
+            "operativePurity": 0.04217,
+            "pairwiseF1": 0.080254,
+            "pairwisePrecision": 0.04217,
+            "pairwiseRecall": 0.828057,
+            "sameThreadPairs": 32671,
+            "sizes": {
+              "clusterCount": 301,
+              "nonTrivialNGe5Count": 20,
+              "nonTrivialNGe5UnitShare": 0.908905,
+              "singletonUnitShare": 0.041118,
+              "singletons": 181,
+              "sizeMax": 462,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 3.0,
+              "units": 4402
+            },
+            "trueThreadPairs": 39455
+          },
+          "tunedParam": {
+            "min_witness": 2,
+            "rho_latch": 0.8,
+            "rho_pivot": 0.25,
+            "tau_latch": 0.7,
+            "tau_pivot": 0.9
+          }
+        },
+        "single": {
+          "eval": {
+            "ari": 0.002597,
+            "nmi": 0.053691,
+            "observedPairs": 931294,
+            "operativePurity": 0.047451,
+            "pairwiseF1": 0.090571,
+            "pairwisePrecision": 0.047451,
+            "pairwiseRecall": 0.99232,
+            "sameThreadPairs": 44191,
+            "sizes": {
+              "clusterCount": 84,
+              "nonTrivialNGe5Count": 10,
+              "nonTrivialNGe5UnitShare": 0.983101,
+              "singletonUnitShare": 0.016899,
+              "singletons": 74,
+              "sizeMax": 502,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 394.30000000000007,
+              "units": 4379
+            },
+            "trueThreadPairs": 44533
+          },
+          "train": {
+            "ari": 0.002122,
+            "nmi": 0.049642,
+            "observedPairs": 946026,
+            "operativePurity": 0.041488,
+            "pairwiseF1": 0.079655,
+            "pairwisePrecision": 0.041488,
+            "pairwiseRecall": 0.994779,
+            "sameThreadPairs": 39249,
+            "sizes": {
+              "clusterCount": 78,
+              "nonTrivialNGe5Count": 10,
+              "nonTrivialNGe5UnitShare": 0.984552,
+              "singletonUnitShare": 0.015448,
+              "singletons": 68,
+              "sizeMax": 504,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 402.79999999999995,
+              "units": 4402
+            },
+            "trueThreadPairs": 39455
+          },
+          "tunedParam": {
+            "threshold": 0.99
+          }
+        }
+      }
+    },
+    "v5-municipal-office": {
+      "tunedSummary": {
+        "average": {
+          "eval": {
+            "ari": 0.00236,
+            "nmi": 0.157592,
+            "observedPairs": 950620,
+            "operativePurity": 0.036001,
+            "pairwiseF1": 0.069137,
+            "pairwisePrecision": 0.036001,
+            "pairwiseRecall": 0.868979,
+            "sameThreadPairs": 34223,
+            "sizes": {
+              "clusterCount": 282,
+              "nonTrivialNGe5Count": 17,
+              "nonTrivialNGe5UnitShare": 0.928617,
+              "singletonUnitShare": 0.044351,
+              "singletons": 210,
+              "sizeMax": 493,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 3.0,
+              "units": 4735
+            },
+            "trueThreadPairs": 39383
+          },
+          "train": {
+            "ari": 0.002516,
+            "nmi": 0.166291,
+            "observedPairs": 690476,
+            "operativePurity": 0.034423,
+            "pairwiseF1": 0.066215,
+            "pairwisePrecision": 0.034423,
+            "pairwiseRecall": 0.866591,
+            "sameThreadPairs": 23768,
+            "sizes": {
+              "clusterCount": 259,
+              "nonTrivialNGe5Count": 17,
+              "nonTrivialNGe5UnitShare": 0.923516,
+              "singletonUnitShare": 0.04743,
+              "singletons": 191,
+              "sizeMax": 459,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 3.0,
+              "units": 4027
+            },
+            "trueThreadPairs": 27427
+          },
+          "tunedParam": {
+            "threshold": 0.8
+          }
+        },
+        "complete": {
+          "eval": {
+            "ari": -0.000119,
+            "nmi": 0.404068,
+            "observedPairs": 88490,
+            "operativePurity": 0.034772,
+            "pairwiseF1": 0.048126,
+            "pairwisePrecision": 0.034772,
+            "pairwiseRecall": 0.07813,
+            "sameThreadPairs": 3077,
+            "sizes": {
+              "clusterCount": 524,
+              "nonTrivialNGe5Count": 197,
+              "nonTrivialNGe5UnitShare": 0.883421,
+              "singletonUnitShare": 0.039493,
+              "singletons": 187,
+              "sizeMax": 132,
+              "sizeMedian": 2.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 8.0,
+              "sizeP90": 25.0,
+              "units": 4735
+            },
+            "trueThreadPairs": 39383
+          },
+          "train": {
+            "ari": 0.002366,
+            "nmi": 0.453006,
+            "observedPairs": 65229,
+            "operativePurity": 0.0348,
+            "pairwiseF1": 0.048998,
+            "pairwisePrecision": 0.0348,
+            "pairwiseRecall": 0.082765,
+            "sameThreadPairs": 2270,
+            "sizes": {
+              "clusterCount": 490,
+              "nonTrivialNGe5Count": 184,
+              "nonTrivialNGe5UnitShare": 0.864167,
+              "singletonUnitShare": 0.043208,
+              "singletons": 174,
+              "sizeMax": 136,
+              "sizeMedian": 3.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 8.0,
+              "sizeP90": 21.100000000000023,
+              "units": 4027
+            },
+            "trueThreadPairs": 27427
+          },
+          "tunedParam": {
+            "threshold": 0.6
+          }
+        },
+        "mknn_triangle": {
+          "eval": {
+            "ari": 0.01461,
+            "nmi": 0.708109,
+            "observedPairs": 53381,
+            "operativePurity": 0.047039,
+            "pairwiseF1": 0.054137,
+            "pairwisePrecision": 0.047039,
+            "pairwiseRecall": 0.063758,
+            "sameThreadPairs": 2511,
+            "sizes": {
+              "clusterCount": 3648,
+              "nonTrivialNGe5Count": 16,
+              "nonTrivialNGe5UnitShare": 0.217107,
+              "singletonUnitShare": 0.754382,
+              "singletons": 3572,
+              "sizeMax": 152,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 1.0,
+              "units": 4735
+            },
+            "trueThreadPairs": 39383
+          },
+          "train": {
+            "ari": 0.029981,
+            "nmi": 0.736157,
+            "observedPairs": 42397,
+            "operativePurity": 0.056891,
+            "pairwiseF1": 0.069088,
+            "pairwisePrecision": 0.056891,
+            "pairwiseRecall": 0.087943,
+            "sameThreadPairs": 2412,
+            "sizes": {
+              "clusterCount": 3076,
+              "nonTrivialNGe5Count": 20,
+              "nonTrivialNGe5UnitShare": 0.226223,
+              "singletonUnitShare": 0.746958,
+              "singletons": 3008,
+              "sizeMax": 148,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 1.0,
+              "units": 4027
+            },
+            "trueThreadPairs": 27427
+          },
+          "tunedParam": {
+            "k": 12,
+            "min_witness": 1,
+            "tau_latch": 0.75,
+            "tau_pivot": 0.95
+          }
+        },
+        "ring_closure": {
+          "eval": {
+            "ari": 0.000193,
+            "nmi": 0.274851,
+            "observedPairs": 711974,
+            "operativePurity": 0.034949,
+            "pairwiseF1": 0.066235,
+            "pairwisePrecision": 0.034949,
+            "pairwiseRecall": 0.631821,
+            "sameThreadPairs": 24883,
+            "sizes": {
+              "clusterCount": 500,
+              "nonTrivialNGe5Count": 45,
+              "nonTrivialNGe5UnitShare": 0.853221,
+              "singletonUnitShare": 0.061668,
+              "singletons": 292,
+              "sizeMax": 443,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 4.0,
+              "units": 4735
+            },
+            "trueThreadPairs": 39383
+          },
+          "train": {
+            "ari": 0.002842,
+            "nmi": 0.308389,
+            "observedPairs": 485707,
+            "operativePurity": 0.034605,
+            "pairwiseF1": 0.065511,
+            "pairwisePrecision": 0.034605,
+            "pairwiseRecall": 0.612827,
+            "sameThreadPairs": 16808,
+            "sizes": {
+              "clusterCount": 467,
+              "nonTrivialNGe5Count": 53,
+              "nonTrivialNGe5UnitShare": 0.841073,
+              "singletonUnitShare": 0.065806,
+              "singletons": 265,
+              "sizeMax": 417,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 5.0,
+              "units": 4027
+            },
+            "trueThreadPairs": 27427
+          },
+          "tunedParam": {
+            "min_witness": 2,
+            "rho_latch": 0.9,
+            "rho_pivot": 0.5,
+            "tau_latch": 0.9,
+            "tau_pivot": 0.99
+          }
+        },
+        "single": {
+          "eval": {
+            "ari": 0.001651,
+            "nmi": 0.043024,
+            "observedPairs": 1100766,
+            "operativePurity": 0.035652,
+            "pairwiseF1": 0.06884,
+            "pairwisePrecision": 0.035652,
+            "pairwiseRecall": 0.996471,
+            "sameThreadPairs": 39244,
+            "sizes": {
+              "clusterCount": 72,
+              "nonTrivialNGe5Count": 10,
+              "nonTrivialNGe5UnitShare": 0.986906,
+              "singletonUnitShare": 0.013094,
+              "singletons": 62,
+              "sizeMax": 529,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 431.9,
+              "units": 4735
+            },
+            "trueThreadPairs": 39383
+          },
+          "train": {
+            "ari": 0.001804,
+            "nmi": 0.04411,
+            "observedPairs": 804780,
+            "operativePurity": 0.034071,
+            "pairwiseF1": 0.065897,
+            "pairwisePrecision": 0.034071,
+            "pairwiseRecall": 0.999745,
+            "sameThreadPairs": 27420,
+            "sizes": {
+              "clusterCount": 64,
+              "nonTrivialNGe5Count": 10,
+              "nonTrivialNGe5UnitShare": 0.986591,
+              "singletonUnitShare": 0.013409,
+              "singletons": 54,
+              "sizeMax": 485,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 364.1,
+              "units": 4027
+            },
+            "trueThreadPairs": 27427
+          },
+          "tunedParam": {
+            "threshold": 0.7
+          }
+        }
+      }
+    },
+    "v5-regional-logistics": {
+      "tunedSummary": {
+        "average": {
+          "eval": {
+            "ari": 0.006404,
+            "nmi": 0.178882,
+            "observedPairs": 731042,
+            "operativePurity": 0.056093,
+            "pairwiseF1": 0.105384,
+            "pairwisePrecision": 0.056093,
+            "pairwiseRecall": 0.869103,
+            "sameThreadPairs": 41006,
+            "sizes": {
+              "clusterCount": 273,
+              "nonTrivialNGe5Count": 16,
+              "nonTrivialNGe5UnitShare": 0.917927,
+              "singletonUnitShare": 0.046556,
+              "singletons": 194,
+              "sizeMax": 459,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 3.0,
+              "units": 4167
+            },
+            "trueThreadPairs": 47182
+          },
+          "train": {
+            "ari": 0.004807,
+            "nmi": 0.155581,
+            "observedPairs": 902894,
+            "operativePurity": 0.05459,
+            "pairwiseF1": 0.102927,
+            "pairwisePrecision": 0.05459,
+            "pairwiseRecall": 0.898614,
+            "sameThreadPairs": 49289,
+            "sizes": {
+              "clusterCount": 260,
+              "nonTrivialNGe5Count": 15,
+              "nonTrivialNGe5UnitShare": 0.929427,
+              "singletonUnitShare": 0.043276,
+              "singletons": 195,
+              "sizeMax": 578,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.25,
+              "sizeP90": 3.0,
+              "units": 4506
+            },
+            "trueThreadPairs": 54850
+          },
+          "tunedParam": {
+            "threshold": 0.7
+          }
+        },
+        "complete": {
+          "eval": {
+            "ari": -7.3e-05,
+            "nmi": 0.450078,
+            "observedPairs": 50645,
+            "operativePurity": 0.052957,
+            "pairwiseF1": 0.054831,
+            "pairwisePrecision": 0.052957,
+            "pairwiseRecall": 0.056844,
+            "sameThreadPairs": 2682,
+            "sizes": {
+              "clusterCount": 618,
+              "nonTrivialNGe5Count": 198,
+              "nonTrivialNGe5UnitShare": 0.808975,
+              "singletonUnitShare": 0.047036,
+              "singletons": 196,
+              "sizeMax": 86,
+              "sizeMedian": 3.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 6.0,
+              "sizeP90": 18.0,
+              "units": 4167
+            },
+            "trueThreadPairs": 47182
+          },
+          "train": {
+            "ari": -0.00127,
+            "nmi": 0.437439,
+            "observedPairs": 55948,
+            "operativePurity": 0.051101,
+            "pairwiseF1": 0.051607,
+            "pairwisePrecision": 0.051101,
+            "pairwiseRecall": 0.052124,
+            "sameThreadPairs": 2859,
+            "sizes": {
+              "clusterCount": 640,
+              "nonTrivialNGe5Count": 231,
+              "nonTrivialNGe5UnitShare": 0.825344,
+              "singletonUnitShare": 0.042832,
+              "singletons": 193,
+              "sizeMax": 110,
+              "sizeMedian": 3.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 7.0,
+              "sizeP90": 19.0,
+              "units": 4506
+            },
+            "trueThreadPairs": 54850
+          },
+          "tunedParam": {
+            "threshold": 0.6
+          }
+        },
+        "mknn_triangle": {
+          "eval": {
+            "ari": 0.030867,
+            "nmi": 0.668501,
+            "observedPairs": 84403,
+            "operativePurity": 0.075448,
+            "pairwiseF1": 0.096789,
+            "pairwisePrecision": 0.075448,
+            "pairwiseRecall": 0.134967,
+            "sameThreadPairs": 6368,
+            "sizes": {
+              "clusterCount": 2871,
+              "nonTrivialNGe5Count": 11,
+              "nonTrivialNGe5UnitShare": 0.289897,
+              "singletonUnitShare": 0.667627,
+              "singletons": 2782,
+              "sizeMax": 217,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 1.0,
+              "units": 4167
+            },
+            "trueThreadPairs": 47182
+          },
+          "train": {
+            "ari": 0.024558,
+            "nmi": 0.67075,
+            "observedPairs": 78081,
+            "operativePurity": 0.071913,
+            "pairwiseF1": 0.08448,
+            "pairwisePrecision": 0.071913,
+            "pairwiseRecall": 0.10237,
+            "sameThreadPairs": 5615,
+            "sizes": {
+              "clusterCount": 3233,
+              "nonTrivialNGe5Count": 16,
+              "nonTrivialNGe5UnitShare": 0.264092,
+              "singletonUnitShare": 0.696849,
+              "singletons": 3140,
+              "sizeMax": 209,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 1.0,
+              "units": 4506
+            },
+            "trueThreadPairs": 54850
+          },
+          "tunedParam": {
+            "k": 12,
+            "min_witness": 1,
+            "tau_latch": 0.75,
+            "tau_pivot": 0.95
+          }
+        },
+        "ring_closure": {
+          "eval": {
+            "ari": 0.006454,
+            "nmi": 0.288227,
+            "observedPairs": 559359,
+            "operativePurity": 0.05618,
+            "pairwiseF1": 0.10362,
+            "pairwisePrecision": 0.05618,
+            "pairwiseRecall": 0.666038,
+            "sameThreadPairs": 31425,
+            "sizes": {
+              "clusterCount": 480,
+              "nonTrivialNGe5Count": 34,
+              "nonTrivialNGe5UnitShare": 0.844732,
+              "singletonUnitShare": 0.069834,
+              "singletons": 291,
+              "sizeMax": 391,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 4.0,
+              "units": 4167
+            },
+            "trueThreadPairs": 47182
+          },
+          "train": {
+            "ari": 0.005958,
+            "nmi": 0.263527,
+            "observedPairs": 701201,
+            "operativePurity": 0.055192,
+            "pairwiseF1": 0.102377,
+            "pairwisePrecision": 0.055192,
+            "pairwiseRecall": 0.705579,
+            "sameThreadPairs": 38701,
+            "sizes": {
+              "clusterCount": 459,
+              "nonTrivialNGe5Count": 39,
+              "nonTrivialNGe5UnitShare": 0.863293,
+              "singletonUnitShare": 0.057479,
+              "singletons": 259,
+              "sizeMax": 527,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 2.0,
+              "sizeP90": 4.0,
+              "units": 4506
+            },
+            "trueThreadPairs": 54850
+          },
+          "tunedParam": {
+            "min_witness": 2,
+            "rho_latch": 0.8,
+            "rho_pivot": 0.25,
+            "tau_latch": 0.75,
+            "tau_pivot": 0.95
+          }
+        },
+        "single": {
+          "eval": {
+            "ari": 0.00381,
+            "nmi": 0.065184,
+            "observedPairs": 853543,
+            "operativePurity": 0.054831,
+            "pairwiseF1": 0.103919,
+            "pairwisePrecision": 0.054831,
+            "pairwiseRecall": 0.991925,
+            "sameThreadPairs": 46801,
+            "sizes": {
+              "clusterCount": 95,
+              "nonTrivialNGe5Count": 10,
+              "nonTrivialNGe5UnitShare": 0.979602,
+              "singletonUnitShare": 0.020398,
+              "singletons": 85,
+              "sizeMax": 501,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 177.4000000000025,
+              "units": 4167
+            },
+            "trueThreadPairs": 47182
+          },
+          "train": {
+            "ari": 0.003101,
+            "nmi": 0.057944,
+            "observedPairs": 1016113,
+            "operativePurity": 0.053764,
+            "pairwiseF1": 0.10202,
+            "pairwisePrecision": 0.053764,
+            "pairwiseRecall": 0.995989,
+            "sameThreadPairs": 54630,
+            "sizes": {
+              "clusterCount": 90,
+              "nonTrivialNGe5Count": 10,
+              "nonTrivialNGe5UnitShare": 0.982246,
+              "singletonUnitShare": 0.017754,
+              "singletons": 80,
+              "sizeMax": 593,
+              "sizeMedian": 1.0,
+              "sizeMin": 1,
+              "sizeP25": 1.0,
+              "sizeP75": 1.0,
+              "sizeP90": 328.40000000000003,
+              "units": 4506
+            },
+            "trueThreadPairs": 54850
+          },
+          "tunedParam": {
+            "threshold": 0.99
+          }
+        }
+      }
+    }
+  },
+  "kind": "weft-v2-ring-closure-hierarchy-v1",
+  "scriptSha256": "be4ac9c6c4a44b30a9c37580908f8520e7fe69e3a0e154e8fb9540f4f8c3961d",
+  "seed": 20261203,
+  "zeroTorchImport": true,
+  "zeroUnitTextStored": true
+}

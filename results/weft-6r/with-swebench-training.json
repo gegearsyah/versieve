@@ -1,0 +1,66 @@
+{
+  "kind": "weft-6r-training-receipt-v1",
+  "seed": 20261204,
+  "device": "cuda",
+  "gpuName": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "excludeDomain": null,
+  "includeSwebenchTrain": true,
+  "unfreezeLayers": 3,
+  "l2SpWeight": 0.005,
+  "bucketCounts": {
+    "basis-6r": 35200,
+    "musique": 22000,
+    "ring-diet": 44000,
+    "se-answers": 10199,
+    "se-duplicates": 3387,
+    "se-revisions": 22000,
+    "swebench-answers": 14250,
+    "synthetic-v5": 22000
+  },
+  "totalTrainPairs": 173036,
+  "totalValPairs": 5967,
+  "trainWallSec": 1156.412,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.64228,
+      "bce": 0.35214,
+      "rel": 0.33689,
+      "inv": 0.40859,
+      "l2Sp": 2.77804
+    },
+    {
+      "epoch": 2,
+      "loss": 0.50634,
+      "bce": 0.28952,
+      "rel": 0.17409,
+      "inv": 0.35342,
+      "l2Sp": 4.8002
+    },
+    {
+      "epoch": 3,
+      "loss": 0.44668,
+      "bce": 0.25576,
+      "rel": 0.13693,
+      "inv": 0.32865,
+      "l2Sp": 5.17893
+    },
+    {
+      "epoch": 4,
+      "loss": 0.40776,
+      "bce": 0.23154,
+      "rel": 0.12339,
+      "inv": 0.31341,
+      "l2Sp": 5.17854
+    }
+  ],
+  "validation": {
+    "f1": 0.8387665198237886,
+    "threshold": 0.5275103449821472,
+    "precision": 0.8157669237360754,
+    "recall": 0.8631006346328196
+  },
+  "modelSha256": "ef2152d1571049a4fa3bd059293db4247ae359551d70faec0304952627362c79",
+  "onnxInt4": null
+}

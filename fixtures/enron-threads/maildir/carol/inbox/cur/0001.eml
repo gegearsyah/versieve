@@ -1,0 +1,10 @@
+From: carol@enron.example
+To: bob@enron.example
+Subject: Re: Project X kickoff
+Date: Mon, 01 Oct 2001 11:30:00 -0700
+Message-ID: <m3@enron.example>
+References: <m1@enron.example> <m2@enron.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Sounds good, I will own the risk register.

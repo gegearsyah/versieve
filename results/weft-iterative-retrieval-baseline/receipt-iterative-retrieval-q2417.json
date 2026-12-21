@@ -1,0 +1,369 @@
+{
+  "apiEndpoint": "https://api.mistral.ai/v1/chat/completions",
+  "behavior": {
+    "completionTokens": 57239,
+    "fractionStoppedByModel": 0.133637,
+    "meanModelCalls": 2.5052,
+    "meanSteps": 2.8159,
+    "promptTokens": 9136891,
+    "questions": 2417,
+    "stopReasonCounts": {
+      "cap": 751,
+      "model": 323,
+      "repeat": 1343
+    },
+    "totalCalls": 6055
+  },
+  "costGuard": {
+    "maxCalls": 12000,
+    "maxPromptTokens": 7000000
+  },
+  "inputs": {
+    "dataSha256": "ddbcf1202563812fe840252d336f7b810536e786d673320a5ead8f5333ba4d82",
+    "scriptSha256": "66db8e334e137bffc8e1372242763f8cd2e347fa00602dfae4e36ab4e6f146b7"
+  },
+  "instruction": "You are writing search queries for a retrieval system. Read the question and the passages retrieved so far. If the passages are enough to answer the question, reply with the single word STOP. Otherwise reply with one short search query (one line, no quotes) for the information you still need.",
+  "instructionSha256": "b492ca265c1367d4d9b197ca7827d254beb0df77fc0ab37356ae727552454e27",
+  "kind": "weft-iterative-retrieval-baseline-v1",
+  "maxCharsPerPassage": 600,
+  "maxExtraSteps": 3,
+  "maxTokensPerCall": 50,
+  "metrics": {
+    "bm25_okapi": {
+      "flatRecomputed": {
+        "k10": {
+          "allHopsHitRate": 0.1324,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.234,
+              "count": 1252,
+              "supportRecall": 0.5607
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0342,
+              "count": 760,
+              "supportRecall": 0.4654
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0025,
+              "count": 405,
+              "supportRecall": 0.3006
+            }
+          },
+          "supportRecall": 0.4871
+        },
+        "k5": {
+          "allHopsHitRate": 0.0918,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.1717,
+              "count": 1252,
+              "supportRecall": 0.4984
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0092,
+              "count": 760,
+              "supportRecall": 0.3789
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0,
+              "count": 405,
+              "supportRecall": 0.2451
+            }
+          },
+          "supportRecall": 0.4184
+        }
+      },
+      "iterative": {
+        "k10": {
+          "allHopsHitRate": 0.3165,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.5248,
+              "count": 1252,
+              "supportRecall": 0.7252
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.1329,
+              "count": 760,
+              "supportRecall": 0.5487
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0173,
+              "count": 405,
+              "supportRecall": 0.4099
+            }
+          },
+          "supportRecall": 0.6169
+        },
+        "k5": {
+          "allHopsHitRate": 0.2263,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.4073,
+              "count": 1252,
+              "supportRecall": 0.651
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0474,
+              "count": 760,
+              "supportRecall": 0.4368
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0025,
+              "count": 405,
+              "supportRecall": 0.3302
+            }
+          },
+          "supportRecall": 0.5299
+        }
+      },
+      "pairedBootstrap": {
+        "allHopsAt10": {
+          "better": 499,
+          "ci95High": 0.201903,
+          "ci95Low": 0.166736,
+          "meanDelta": 0.184113,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1864,
+          "worse": 54
+        },
+        "byHopAllHopsAt10": {
+          "2-hop": {
+            "better": 397,
+            "ci95High": 0.31869,
+            "ci95Low": 0.26278,
+            "meanDelta": 0.290735,
+            "n": 1252,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 822,
+            "worse": 33
+          },
+          "3-hop": {
+            "better": 95,
+            "ci95High": 0.126316,
+            "ci95Low": 0.072368,
+            "meanDelta": 0.098684,
+            "n": 760,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 645,
+            "worse": 20
+          },
+          "4-hop": {
+            "better": 7,
+            "ci95High": 0.02963,
+            "ci95Low": 0.002469,
+            "meanDelta": 0.014815,
+            "n": 405,
+            "pValueOneSided": 0.0161,
+            "resamples": 10000,
+            "tied": 397,
+            "worse": 1
+          }
+        },
+        "supportRecallAt10": {
+          "better": 871,
+          "ci95High": 0.140222,
+          "ci95Low": 0.119018,
+          "meanDelta": 0.129741,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1375,
+          "worse": 171
+        },
+        "supportRecallAt5": {
+          "better": 767,
+          "ci95High": 0.121673,
+          "ci95Low": 0.101296,
+          "meanDelta": 0.111502,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1482,
+          "worse": 168
+        }
+      }
+    },
+    "minilm_l6": {
+      "flatRecomputed": {
+        "k10": {
+          "allHopsHitRate": 0.1758,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.2939,
+              "count": 1252,
+              "supportRecall": 0.615
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.075,
+              "count": 760,
+              "supportRecall": 0.5145
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0,
+              "count": 405,
+              "supportRecall": 0.2988
+            }
+          },
+          "supportRecall": 0.5304
+        },
+        "k5": {
+          "allHopsHitRate": 0.1158,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.2061,
+              "count": 1252,
+              "supportRecall": 0.5455
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0289,
+              "count": 760,
+              "supportRecall": 0.4268
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0,
+              "count": 405,
+              "supportRecall": 0.2426
+            }
+          },
+          "supportRecall": 0.4574
+        }
+      },
+      "iterative": {
+        "k10": {
+          "allHopsHitRate": 0.3012,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.492,
+              "count": 1252,
+              "supportRecall": 0.7173
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.1395,
+              "count": 760,
+              "supportRecall": 0.5798
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0148,
+              "count": 405,
+              "supportRecall": 0.3833
+            }
+          },
+          "supportRecall": 0.6181
+        },
+        "k5": {
+          "allHopsHitRate": 0.216,
+          "byHop": {
+            "2-hop": {
+              "allHopsHitRate": 0.3882,
+              "count": 1252,
+              "supportRecall": 0.645
+            },
+            "3-hop": {
+              "allHopsHitRate": 0.0474,
+              "count": 760,
+              "supportRecall": 0.4618
+            },
+            "4-hop": {
+              "allHopsHitRate": 0.0,
+              "count": 405,
+              "supportRecall": 0.3006
+            }
+          },
+          "supportRecall": 0.5297
+        }
+      },
+      "pairedBootstrap": {
+        "allHopsAt10": {
+          "better": 392,
+          "ci95High": 0.142739,
+          "ci95Low": 0.108399,
+          "meanDelta": 0.125362,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1936,
+          "worse": 89
+        },
+        "byHopAllHopsAt10": {
+          "2-hop": {
+            "better": 307,
+            "ci95High": 0.226038,
+            "ci95Low": 0.170128,
+            "meanDelta": 0.198083,
+            "n": 1252,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 886,
+            "worse": 59
+          },
+          "3-hop": {
+            "better": 79,
+            "ci95High": 0.090789,
+            "ci95Low": 0.038158,
+            "meanDelta": 0.064474,
+            "n": 760,
+            "pValueOneSided": 0.0,
+            "resamples": 10000,
+            "tied": 651,
+            "worse": 30
+          },
+          "4-hop": {
+            "better": 6,
+            "ci95High": 0.02716,
+            "ci95Low": 0.004938,
+            "meanDelta": 0.014815,
+            "n": 405,
+            "pValueOneSided": 0.0022,
+            "resamples": 10000,
+            "tied": 399,
+            "worse": 0
+          }
+        },
+        "supportRecallAt10": {
+          "better": 700,
+          "ci95High": 0.097849,
+          "ci95Low": 0.077609,
+          "meanDelta": 0.087678,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1507,
+          "worse": 210
+        },
+        "supportRecallAt5": {
+          "better": 620,
+          "ci95High": 0.081954,
+          "ci95Low": 0.062543,
+          "meanDelta": 0.072266,
+          "n": 2417,
+          "pValueOneSided": 0.0,
+          "resamples": 10000,
+          "tied": 1580,
+          "worse": 217
+        }
+      }
+    }
+  },
+  "model": "mistral-small-latest",
+  "rrfK": 60,
+  "schemaVersion": 1,
+  "sharedContext": "unique passages retrieved so far by either proposer, first-retrieval order",
+  "smokeCheck": {
+    "completionTokens": 75,
+    "estimatedPoolCalls": 5317.0,
+    "estimatedPoolPromptTokens": 5580239.0,
+    "meanCallsPerQuestion": 2.2,
+    "meanPromptTokensPerCall": 1049.43,
+    "promptTokens": 12280,
+    "questions": 5,
+    "totalCalls": 11
+  },
+  "step1K": 5,
+  "temperature": 0.0
+}

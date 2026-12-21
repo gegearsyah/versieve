@@ -1,0 +1,16 @@
+{
+ "receiptA": "receipt-musique.json",
+ "receiptB": "receipt-musique.json",
+ "armA": "encoder",
+ "armB": "dual_substrate_v2",
+ "maxOverlap": 1.0,
+ "questions": 6404,
+ "meanChange": 0.05589,
+ "ci95": [
+  0.05323,
+  0.05866
+ ],
+ "better": 4515,
+ "worse": 855,
+ "same": 1034
+}
